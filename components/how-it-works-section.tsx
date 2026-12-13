@@ -3,7 +3,7 @@ import Link from "next/link";
 export function HowItWorksSection() {
   return (
     <section className="relative w-full bg-[#111111] text-white py-10 sm:py-16 lg:py-20 overflow-hidden">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 relative z-10">
+      <div className="w-full px-4 sm:px-6 lg:px-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 relative z-10">
         <div className="max-w-2xl">
           <span className="text-xs uppercase tracking-widest text-amber-500 font-bold block mb-2">
             PINDAHAN KOS ATAU MAU WISUDA?

@@ -101,7 +101,7 @@ export default async function ProdukDetailPage({
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:py-10 sm:px-6 lg:px-8">
+    <div className="w-full px-4 py-6 sm:py-10 sm:px-6 lg:px-10">
       {checkoutError && (
         <div className="mb-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-700 dark:bg-amber-950 dark:text-amber-400">
           {checkoutError}

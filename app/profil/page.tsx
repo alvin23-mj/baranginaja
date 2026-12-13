@@ -45,8 +45,8 @@ export default async function ProfilPage() {
     "-";
 
   return (
-    <div className="min-h-screen bg-zinc-50/50 dark:bg-[#0f0f11] py-8 sm:py-12 px-4 sm:px-6 lg:px-8 transition-colors">
-      <div className="mx-auto w-full max-w-4xl">
+    <div className="min-h-screen bg-zinc-50/50 dark:bg-[#0f0f11] py-8 sm:py-12 px-4 sm:px-6 lg:px-10 transition-colors">
+      <div className="w-full">
         <ProfileTabsClient
           user={user}
           districts={districts}

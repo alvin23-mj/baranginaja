@@ -100,7 +100,7 @@ export default async function ProdukPage({ searchParams }: PageProps<"/produk">)
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-12 sm:pb-16">
+      <div className="w-full px-3 sm:px-6 lg:px-10 pt-4 sm:pt-6 pb-12 sm:pb-16">
         {items.length === 0 ? (
           <div className="py-16 text-center">
             <p className="text-base font-normal text-zinc-500 dark:text-zinc-400">

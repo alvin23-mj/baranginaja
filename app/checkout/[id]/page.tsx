@@ -62,7 +62,7 @@ export default async function CheckoutPage({
   );
 
   return (
-    <div className="mx-auto w-full max-w-lg px-4 py-10">
+    <div className="w-full px-4 sm:px-6 lg:px-10 py-10">
       <h1 className="mb-6 text-2xl font-semibold text-zinc-950 dark:text-zinc-50">
         Checkout
       </h1>

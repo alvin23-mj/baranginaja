@@ -84,7 +84,7 @@ export function CategoryShowcase({ categories = [] }: CategoryShowcaseProps) {
 
   return (
     <section className="w-full bg-white py-10 sm:py-16 lg:py-20">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-10">
         {/* Header Section */}
         <div className="mb-8 sm:mb-12">
           <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
