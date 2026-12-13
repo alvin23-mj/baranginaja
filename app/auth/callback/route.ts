@@ -2,10 +2,14 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const host = request.headers.get("x-forwarded-host") || request.headers.get("host") || "";
-  const isLocalDev = host.includes("localhost") && process.env.NODE_ENV === "development";
-  const origin = isLocalDev ? "http://localhost:3000" : "https://baranginaja.site";
+  const { searchParams, origin: requestOrigin } = new URL(request.url);
+  const forwardedHost = request.headers.get("x-forwarded-host");
+  const forwardedProto = request.headers.get("x-forwarded-proto") || "https";
+  const isLocalDev = process.env.NODE_ENV === "development";
+  const origin =
+    !isLocalDev && forwardedHost
+      ? `${forwardedProto}://${forwardedHost}`
+      : requestOrigin;
   const code = searchParams.get("code");
   const next = searchParams.get("next") ?? "/";
 
