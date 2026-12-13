@@ -209,7 +209,7 @@ export function NavbarClient({
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white border-b border-zinc-200 shadow-sm">
-      <div className="w-full relative flex h-16 items-center justify-between px-4 sm:px-6 lg:px-10">
+      <div className="container mx-auto relative flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* ========================================================================= */}
         {/* KIRI: Logo baranginaja (tulisan kecil semua)                              */}
         {/* ========================================================================= */}
@@ -582,20 +582,9 @@ export function NavbarClient({
               }
               router.push("/jual/tambah");
             }}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-4 py-2 text-xs sm:text-sm font-normal text-zinc-700 hover:text-zinc-950 transition-colors duration-150 cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center bg-zinc-900 text-white hover:bg-zinc-700 active:scale-95 transition-all duration-150 text-xs sm:text-sm font-semibold px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg shadow-sm cursor-pointer shrink-0"
           >
-            <svg
-              className="h-4 w-4 shrink-0"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={1.8}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M12 5v14m-7-7h14" />
-            </svg>
-            <span>Jual Barang</span>
+            Jual Barang
           </button>
 
           {/* Mobile Hamburger Toggle Button */}
