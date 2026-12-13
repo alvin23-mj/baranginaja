@@ -287,20 +287,20 @@ export function NavbarClient({
                       className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
                     >
                       <svg
-                        className="mt-0.5 h-[22px] w-[22px] shrink-0 text-zinc-950"
+                        className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
-                        strokeWidth={1.9}
+                        strokeWidth={1.6}
                       >
                         <rect x="5" y="3" width="14" height="18" rx="2.5" />
                         <path strokeLinecap="round" d="M9 8h6M9 12h6M9 16h3.5" />
                       </svg>
                       <div>
-                        <p className="text-[15px] font-semibold leading-snug text-zinc-950">
+                        <p className="text-[15px] font-medium leading-snug text-zinc-900">
                           Cara Membeli
                         </p>
-                        <p className="mt-1.5 text-[14px] leading-snug text-zinc-500 whitespace-nowrap">
+                        <p className="mt-1.5 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
                           Belanja barang bekas aman di Surabaya
                         </p>
                       </div>
@@ -312,25 +312,25 @@ export function NavbarClient({
                       className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
                     >
                       <svg
-                        className="mt-0.5 h-[22px] w-[22px] shrink-0 text-zinc-950"
+                        className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
-                        strokeWidth={1.9}
+                        strokeWidth={1.6}
                       >
                         <rect x="3" y="7" width="18" height="13" rx="2.5" />
                         <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" />
                       </svg>
                       <div>
                         <div className="flex items-center gap-2.5">
-                          <p className="text-[15px] font-semibold leading-snug text-zinc-950">
+                          <p className="text-[15px] font-medium leading-snug text-zinc-900">
                             Cara Menjual
                           </p>
-                          <span className="inline-flex items-center rounded-lg border border-amber-400 bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-800 shadow-xs whitespace-nowrap">
+                          <span className="inline-flex items-center rounded-lg border border-amber-400 bg-amber-100 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-800 shadow-xs whitespace-nowrap">
                             Populer
                           </span>
                         </div>
-                        <p className="mt-1.5 text-[14px] leading-snug text-zinc-500 whitespace-nowrap">
+                        <p className="mt-1.5 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
                           Pasang barang kosmu dan cairkan dana
                         </p>
                       </div>
@@ -342,20 +342,20 @@ export function NavbarClient({
                       className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
                     >
                       <svg
-                        className="mt-0.5 h-[22px] w-[22px] shrink-0 text-zinc-950"
+                        className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
-                        strokeWidth={1.9}
+                        strokeWidth={1.6}
                       >
                         <path strokeLinecap="round" strokeLinejoin="round" d="M18 11V5.5A2.5 2.5 0 0015.5 3h-8A2.5 2.5 0 005 5.5v13A2.5 2.5 0 007.5 21H12" />
                         <path strokeLinecap="round" strokeLinejoin="round" d="M17 15v6m-3-3h6" />
                       </svg>
                       <div>
-                        <p className="text-[15px] font-semibold leading-snug text-zinc-950">
+                        <p className="text-[15px] font-medium leading-snug text-zinc-900">
                           Daftar Jadi Penjual
                         </p>
-                        <p className="mt-1.5 text-[14px] leading-snug text-zinc-500 whitespace-nowrap">
+                        <p className="mt-1.5 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
                           Verifikasi akun untuk mulai berjualan
                         </p>
                       </div>
@@ -374,7 +374,7 @@ export function NavbarClient({
                         key={link.href}
                         href={link.href}
                         onClick={closeDropdowns}
-                        className="group inline-flex items-center gap-1.5 whitespace-nowrap text-[15px] font-semibold text-zinc-950 transition-opacity hover:opacity-70"
+                        className="group inline-flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium text-zinc-900 transition-opacity hover:opacity-70"
                       >
                         <span>{link.label}</span>
                         <svg
@@ -382,7 +382,7 @@ export function NavbarClient({
                           fill="none"
                           viewBox="0 0 24 24"
                           stroke="currentColor"
-                          strokeWidth={2.2}
+                          strokeWidth={1.75}
                         >
                           <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
                         </svg>
@@ -393,7 +393,7 @@ export function NavbarClient({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={closeDropdowns}
-                      className="group inline-flex items-center gap-1.5 whitespace-nowrap text-[15px] font-semibold text-zinc-950 transition-opacity hover:opacity-70"
+                      className="group inline-flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium text-zinc-900 transition-opacity hover:opacity-70"
                     >
                       <span>Beri Semangat</span>
                       <svg
@@ -401,7 +401,7 @@ export function NavbarClient({
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
-                        strokeWidth={2.2}
+                        strokeWidth={1.75}
                       >
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
                       </svg>
