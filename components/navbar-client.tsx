@@ -582,7 +582,7 @@ export function NavbarClient({
               }
               router.push("/jual/tambah");
             }}
-            className="inline-flex items-center justify-center border border-zinc-300 bg-white text-zinc-800 hover:border-zinc-900 hover:text-zinc-950 hover:bg-zinc-50 active:scale-95 transition-all duration-150 text-xs sm:text-sm font-normal px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center border border-zinc-300 bg-white text-zinc-800 active:scale-95 transition-transform duration-150 text-xs sm:text-sm font-normal px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg cursor-pointer shrink-0"
           >
             Jual Barang
           </button>
