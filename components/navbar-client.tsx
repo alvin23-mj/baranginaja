@@ -269,7 +269,7 @@ export function NavbarClient({
             </svg>
           </button>
 
-          {/* Dropdown Bantuan (left-aligned mega-dropdown bergaya clean card) */}
+          {/* Dropdown Bantuan (left-aligned mega-dropdown bergaya Dribbble) */}
           {activeDropdown === "help" && (
             <div
               ref={userDropdownRef}
@@ -277,26 +277,31 @@ export function NavbarClient({
               onMouseLeave={handleDropdownBarMouseLeave}
               className="absolute left-0 top-full pt-3 z-50"
             >
-              <div className="w-[540px] max-w-[calc(100vw-2rem)] rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.12)]">
-                <div className="grid grid-cols-12 gap-6">
-                  {/* Kolom Kiri: 3 Panduan Utama dengan Ikon & Deskripsi */}
-                  <div className="col-span-7 flex flex-col gap-4">
+              <div className="w-[600px] max-w-[calc(100vw-2rem)] rounded-2xl border border-zinc-200/70 bg-white px-9 pt-8 pb-6 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.13)]">
+                <div className="flex items-start justify-between gap-10">
+                  {/* Kolom Kiri: 3 Panduan Utama dengan Ikon & Deskripsi 1 Baris */}
+                  <div className="flex flex-col gap-6">
                     <Link
                       href="/panduan/cara-membeli"
                       onClick={closeDropdowns}
-                      className="group flex items-start gap-3.5 rounded-xl p-2 -m-2 transition-colors hover:bg-zinc-50"
+                      className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
                     >
-                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-zinc-700 group-hover:text-zinc-950">
-                        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                      </span>
+                      <svg
+                        className="mt-0.5 h-[22px] w-[22px] shrink-0 text-zinc-950"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={1.9}
+                      >
+                        <rect x="5" y="3" width="14" height="18" rx="2.5" />
+                        <path strokeLinecap="round" d="M9 8h6M9 12h6M9 16h3.5" />
+                      </svg>
                       <div>
-                        <p className="text-[14px] font-semibold text-zinc-900 group-hover:text-zinc-950">
+                        <p className="text-[15px] font-semibold leading-snug text-zinc-950">
                           Cara Membeli
                         </p>
-                        <p className="mt-0.5 text-[13px] text-zinc-500">
-                          Langkah belanja aman di sekitar Surabaya
+                        <p className="mt-1.5 text-[14px] leading-snug text-zinc-500 whitespace-nowrap">
+                          Belanja barang bekas aman di Surabaya
                         </p>
                       </div>
                     </Link>
@@ -304,24 +309,29 @@ export function NavbarClient({
                     <Link
                       href="/panduan/cara-menjual"
                       onClick={closeDropdowns}
-                      className="group flex items-start gap-3.5 rounded-xl p-2 -m-2 transition-colors hover:bg-zinc-50"
+                      className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
                     >
-                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-zinc-700 group-hover:text-zinc-950">
-                        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                        </svg>
-                      </span>
+                      <svg
+                        className="mt-0.5 h-[22px] w-[22px] shrink-0 text-zinc-950"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={1.9}
+                      >
+                        <rect x="3" y="7" width="18" height="13" rx="2.5" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" />
+                      </svg>
                       <div>
-                        <div className="flex items-center gap-2">
-                          <p className="text-[14px] font-semibold text-zinc-900 group-hover:text-zinc-950">
+                        <div className="flex items-center gap-2.5">
+                          <p className="text-[15px] font-semibold leading-snug text-zinc-950">
                             Cara Menjual
                           </p>
-                          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-800">
+                          <span className="rounded-full bg-[#ea4c89] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white leading-tight">
                             Populer
                           </span>
                         </div>
-                        <p className="mt-0.5 text-[13px] text-zinc-500">
-                          Pasang barang bekasmu &amp; cairkan dana
+                        <p className="mt-1.5 text-[14px] leading-snug text-zinc-500 whitespace-nowrap">
+                          Pasang barang kosmu dan cairkan dana
                         </p>
                       </div>
                     </Link>
@@ -329,82 +339,103 @@ export function NavbarClient({
                     <Link
                       href="/panduan/daftar-penjual"
                       onClick={closeDropdowns}
-                      className="group flex items-start gap-3.5 rounded-xl p-2 -m-2 transition-colors hover:bg-zinc-50"
+                      className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
                     >
-                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-zinc-700 group-hover:text-zinc-950">
-                        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                      </span>
+                      <svg
+                        className="mt-0.5 h-[22px] w-[22px] shrink-0 text-zinc-950"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={1.9}
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M18 11V5.5A2.5 2.5 0 0015.5 3h-8A2.5 2.5 0 005 5.5v13A2.5 2.5 0 007.5 21H12" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M17 15v6m-3-3h6" />
+                      </svg>
                       <div>
-                        <p className="text-[14px] font-semibold text-zinc-900 group-hover:text-zinc-950">
+                        <p className="text-[15px] font-semibold leading-snug text-zinc-950">
                           Daftar Jadi Penjual
                         </p>
-                        <p className="mt-0.5 text-[13px] text-zinc-500">
-                          Verifikasi akun kampus untuk mulai jualan
+                        <p className="mt-1.5 text-[14px] leading-snug text-zinc-500 whitespace-nowrap">
+                          Verifikasi akun untuk mulai berjualan
                         </p>
                       </div>
                     </Link>
                   </div>
 
-                  {/* Kolom Kanan: Tautan Cepat dengan Panah */}
-                  <div className="col-span-5 flex flex-col gap-3 pt-0.5">
-                    <Link
-                      href="/panduan/tarif-ongkir"
+                  {/* Kolom Kanan: Tautan Cepat 1 Baris dengan Panah */}
+                  <div className="flex flex-col gap-4 pt-0.5 shrink-0">
+                    {[
+                      { href: "/panduan/tarif-ongkir", label: "Tarif & Ongkir" },
+                      { href: "/panduan/keamanan-cod", label: "Keamanan & COD" },
+                      { href: "/faq", label: "Tanya Jawab (FAQ)" },
+                      { href: "/ulasan", label: "Rating Kepuasan" },
+                    ].map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={closeDropdowns}
+                        className="group inline-flex items-center gap-1.5 whitespace-nowrap text-[15px] font-semibold text-zinc-950 transition-opacity hover:opacity-70"
+                      >
+                        <span>{link.label}</span>
+                        <svg
+                          className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={2.2}
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
+                        </svg>
+                      </Link>
+                    ))}
+                    <a
+                      href="https://saweria.co"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       onClick={closeDropdowns}
-                      className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-zinc-900 transition-colors hover:text-amber-700"
+                      className="group inline-flex items-center gap-1.5 whitespace-nowrap text-[15px] font-semibold text-zinc-950 transition-opacity hover:opacity-70"
                     >
-                      <span>Tarif &amp; Ongkir</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                    <Link
-                      href="/panduan/keamanan-cod"
-                      onClick={closeDropdowns}
-                      className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-zinc-900 transition-colors hover:text-amber-700"
-                    >
-                      <span>Keamanan &amp; COD</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                    <Link
-                      href="/faq"
-                      onClick={closeDropdowns}
-                      className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-zinc-900 transition-colors hover:text-amber-700"
-                    >
-                      <span>Pertanyaan Umum (FAQ)</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                    <Link
-                      href="/ulasan"
-                      onClick={closeDropdowns}
-                      className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-zinc-900 transition-colors hover:text-amber-700"
-                    >
-                      <span>Rating Kepuasan</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
+                      <span>Beri Semangat</span>
+                      <svg
+                        className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2.2}
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
+                      </svg>
+                    </a>
                   </div>
                 </div>
 
-                {/* Footer Dropdown */}
-                <div className="mt-5 flex items-center justify-between gap-4 border-t border-zinc-100 pt-4">
+                {/* Footer Dropdown: 1 Baris di Kiri Persis Referensi */}
+                <div className="mt-7 border-t border-zinc-200/80 pt-5">
                   <Link
                     href="/bantuan"
                     onClick={closeDropdowns}
-                    className="inline-flex items-center gap-2 text-[13px] font-medium text-zinc-500 transition-colors hover:text-zinc-900"
+                    className="group inline-flex items-center gap-2.5 text-[14px] font-normal text-zinc-500 transition-colors hover:text-zinc-900"
                   >
-                    <svg className="h-4 w-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                    <svg
+                      className="h-[18px] w-[18px] shrink-0 text-zinc-500 transition-colors group-hover:text-zinc-900"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={1.7}
+                    >
                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
-                    <span>Pelajari di Pusat Bantuan →</span>
+                    <span>Pelajari lebih lanjut di Pusat Bantuan</span>
+                    <svg
+                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={1.8}
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
+                    </svg>
                   </Link>
-                  <a
-                    href="https://saweria.co"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={closeDropdowns}
-                    className="text-[13px] font-medium text-zinc-500 transition-colors hover:text-zinc-900"
-                  >
-                    Beri Kami Semangat →
-                  </a>
                 </div>
               </div>
             </div>
@@ -459,8 +490,8 @@ export function NavbarClient({
                 {user.name ? user.name.split(" ").slice(0, 2).join(" ") : "Akun"}
               </span>
               <svg
-                className={`h-3.5 w-3.5 transition-colors duration-150 ${
-                  activeDropdown === "user" ? "text-zinc-900" : "text-zinc-400"
+                className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                  activeDropdown === "user" ? "rotate-180 text-zinc-900" : "text-zinc-400"
                 }`}
                 fill="none"
                 viewBox="0 0 24 24"
@@ -469,8 +500,7 @@ export function NavbarClient({
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                <path d="m7 9 5-5 5 5" />
-                <path d="m7 15 5 5 5-5" />
+                <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
 
