@@ -71,7 +71,7 @@ export function BuyerOrdersList({ orders }: { orders: OrderListItem[] }) {
       </div>
 
       {displayedOrders.length === 0 ? (
-        <div className="py-14 text-center rounded-xl border border-dashed border-zinc-200 bg-white/60 p-8 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="py-14 text-center rounded-3xl border border-zinc-200/80 bg-white p-8 shadow-sm">
           <p className="text-sm text-zinc-500 font-normal dark:text-zinc-400">
             {filter === "semua"
               ? "Belum ada transaksi pesanan pembelian."
@@ -82,7 +82,7 @@ export function BuyerOrdersList({ orders }: { orders: OrderListItem[] }) {
         </div>
       ) : (
         /* Tabel Pesanan Pembelian */
-        <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="overflow-x-auto rounded-3xl border border-zinc-200/80 bg-white shadow-sm">
           <table className="w-full text-left text-sm font-normal min-w-[580px]">
             <thead className="border-b border-zinc-200 bg-zinc-50/75 text-sm font-normal text-zinc-500 dark:border-zinc-800 dark:bg-zinc-800/60 dark:text-zinc-400">
               <tr>
@@ -199,7 +199,7 @@ export function BuyerOrdersList({ orders }: { orders: OrderListItem[] }) {
                           <button
                             type="button"
                             onClick={() => setSelectedOrder(order)}
-                            className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-2.5 py-1 text-sm font-normal text-white hover:bg-blue-700 transition-colors shadow-2xs cursor-pointer"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 px-3 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800 transition-colors cursor-pointer"
                           >
                             <CreditCard className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
                             Bayar Sekarang
@@ -208,7 +208,7 @@ export function BuyerOrdersList({ orders }: { orders: OrderListItem[] }) {
                           <button
                             type="button"
                             onClick={() => setSelectedOrder(order)}
-                            className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-2.5 py-1 text-sm font-normal text-white hover:bg-blue-700 transition-colors shadow-2xs cursor-pointer"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 hover:bg-zinc-50 transition-colors cursor-pointer"
                           >
                             <Eye className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
                             Lihat Detail

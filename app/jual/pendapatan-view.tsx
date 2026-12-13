@@ -30,7 +30,7 @@ export function PendapatanView({ payouts, bankInfo }: PendapatanViewProps) {
       {/* 3 Metric Stat Cards matching Dashboard design */}
       <div className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-3">
         {/* Card 1: Pendapatan Diterima */}
-        <div className="group relative overflow-hidden rounded-xl bg-white p-3.5 sm:p-5 shadow-md hover:shadow-lg transition-all dark:bg-zinc-900 block">
+        <div className="group relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-sm block">
           {/* Large partially-visible watermark icon */}
           <div className="absolute -top-3 -right-3 text-zinc-400 opacity-50 dark:text-zinc-600 pointer-events-none">
             <svg className="h-20 w-20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.25}>
@@ -56,7 +56,7 @@ export function PendapatanView({ payouts, bankInfo }: PendapatanViewProps) {
         </div>
 
         {/* Card 2: Menunggu Pencairan */}
-        <div className="group relative overflow-hidden rounded-xl bg-white p-3.5 sm:p-5 shadow-md hover:shadow-lg transition-all dark:bg-zinc-900 block">
+        <div className="group relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-sm block">
           {/* Large partially-visible watermark icon */}
           <div className="absolute -top-3 -right-3 text-zinc-400 opacity-50 dark:text-zinc-600 pointer-events-none">
             <svg className="h-20 w-20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.25}>
@@ -84,7 +84,7 @@ export function PendapatanView({ payouts, bankInfo }: PendapatanViewProps) {
         {/* Card 3: Rekening Pencairan (Detail yang sebelumnya ada di bawah) */}
         <Link
           href="/profil"
-          className="group relative overflow-hidden rounded-xl bg-white p-3.5 sm:p-5 shadow-md hover:shadow-lg transition-all dark:bg-zinc-900 block"
+          className="group relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-sm hover:border-zinc-300 transition-all block"
           title="Ubah rekening pencairan di profil"
         >
           {/* Large partially-visible watermark icon */}
@@ -132,7 +132,7 @@ export function PendapatanView({ payouts, bankInfo }: PendapatanViewProps) {
 
 
       {/* Tabel Riwayat Pencairan */}
-      <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="overflow-x-auto rounded-3xl border border-zinc-200/80 bg-white shadow-sm">
         <div className="p-5 pb-3 border-b border-zinc-100 dark:border-zinc-800">
           <h2 className="text-sm font-normal text-zinc-950 dark:text-zinc-50">
             Riwayat Pencairan Dana

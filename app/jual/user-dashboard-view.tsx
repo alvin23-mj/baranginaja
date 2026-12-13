@@ -156,29 +156,43 @@ export function UserDashboardView({
 
   return (
     <>
-      {/* ─── Hero Section ─── */}
-      <section className="w-full bg-zinc-950 text-white">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <p className="text-sm font-normal text-zinc-400 tracking-wide uppercase mb-3">
-            Akun Saya
-          </p>
-          <h1
-            className="text-[28px] sm:text-[48px] lg:text-[56px] tracking-tight leading-[1.1] text-white break-words"
-            style={{
-              fontFamily: '"Reckless Neue", Didot, "Bodoni MT", serif',
-              fontWeight: 300,
-            }}
-          >
-            Halo, {userName}!
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
-            Kelola produk jualan, pantau pesanan pembelian, dan cek saldo pendapatan kamu di BaranginAja.
-          </p>
+      {/* ─── Header Section (Senada dengan Jual Barang) ─── */}
+      <section className="w-full bg-[#f0f0f0] pt-8 sm:pt-12 pb-6">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div>
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
+              Akun Saya
+            </p>
+            <h1 className="mt-1 text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight text-zinc-950 break-words">
+              Halo, {userName}!
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm sm:text-base text-zinc-500 leading-relaxed">
+              Kelola produk jualan, pantau pesanan pembelian, dan cek saldo pendapatan kamu di BaranginAja.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            {isSeller && (
+              <Link
+                href="/jual/tambah"
+                className="inline-flex items-center gap-2 rounded-xl bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-zinc-800"
+              >
+                <span>Pasang Barang</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={2} />
+              </Link>
+            )}
+            <Link
+              href="/profil"
+              className="inline-flex items-center justify-center rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-100"
+            >
+              Pengaturan Profil
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* ─── Tab Navigation (Pills) ─── */}
-      <div className="sticky top-[64px] z-20 bg-[#f0f0f0] dark:bg-[#0e0e10] border-b border-zinc-200 dark:border-zinc-800">
+      {/* ─── Tab Navigation ─── */}
+      <div className="sticky top-[64px] z-20 bg-[#f0f0f0]/95 backdrop-blur-xs border-b border-zinc-200/90">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav className="flex gap-1 overflow-x-auto -mb-px py-0 scrollbar-hide" aria-label="Navigasi akun">
             {TABS.map((tab) => {
@@ -224,7 +238,7 @@ export function UserDashboardView({
               <button
                 type="button"
                 onClick={() => setActiveTab("penjual")}
-                className="group relative overflow-hidden rounded-xl bg-white p-3.5 sm:p-5 shadow-md hover:shadow-lg transition-all dark:bg-zinc-900 block text-left w-full cursor-pointer"
+                className="group relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-sm hover:border-zinc-300 transition-all block text-left w-full cursor-pointer"
               >
                 <div className="absolute -top-2 -right-2 text-zinc-400 opacity-40 dark:text-zinc-600 pointer-events-none">
                   <Store className="h-14 w-14 sm:h-20 sm:w-20" strokeWidth={1} />
@@ -250,7 +264,7 @@ export function UserDashboardView({
               <button
                 type="button"
                 onClick={() => setActiveTab("pembeli")}
-                className="group relative overflow-hidden rounded-xl bg-white p-3.5 sm:p-5 shadow-md hover:shadow-lg transition-all dark:bg-zinc-900 block text-left w-full cursor-pointer"
+                className="group relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-sm hover:border-zinc-300 transition-all block text-left w-full cursor-pointer"
               >
                 <div className="absolute -top-2 -right-2 text-zinc-400 opacity-40 dark:text-zinc-600 pointer-events-none">
                   <ShoppingBag className="h-14 w-14 sm:h-20 sm:w-20" strokeWidth={1} />
@@ -276,7 +290,7 @@ export function UserDashboardView({
               <button
                 type="button"
                 onClick={() => setActiveTab("pendapatan")}
-                className="group relative overflow-hidden rounded-xl bg-white p-3.5 sm:p-5 shadow-md hover:shadow-lg transition-all dark:bg-zinc-900 block text-left w-full cursor-pointer"
+                className="group relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-sm hover:border-zinc-300 transition-all block text-left w-full cursor-pointer"
               >
                 <div className="absolute -top-2 -right-2 text-zinc-400 opacity-40 dark:text-zinc-600 pointer-events-none">
                   <Wallet className="h-14 w-14 sm:h-20 sm:w-20" strokeWidth={1} />
@@ -301,7 +315,7 @@ export function UserDashboardView({
               {/* Card 4: Wilayah / Status Akun */}
               <Link
                 href="/profil"
-                className="group relative overflow-hidden rounded-xl bg-white p-3.5 sm:p-5 shadow-md hover:shadow-lg transition-all dark:bg-zinc-900 block"
+                className="group relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-sm hover:border-zinc-300 transition-all block"
               >
                 <div className="absolute -top-2 -right-2 text-zinc-400 opacity-40 dark:text-zinc-600 pointer-events-none">
                   <svg className="h-14 w-14 sm:h-20 sm:w-20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.25}>
@@ -377,7 +391,7 @@ export function UserDashboardView({
 
             {/* Section 1: Produk Penjualan */}
             {(dashboardTab === "semua" || dashboardTab === "penjual") && (
-              <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="overflow-x-auto rounded-3xl border border-zinc-200/80 bg-white shadow-sm">
                 <div className="flex items-center justify-between p-5 pb-3.5 border-b border-zinc-100 dark:border-zinc-800">
                   <div className="flex items-center gap-2">
                     <h3 className="text-sm font-normal text-zinc-950 dark:text-zinc-50">
@@ -484,7 +498,7 @@ export function UserDashboardView({
                           <td className="px-5 py-3.5 text-center whitespace-nowrap text-sm font-normal">
                             <Link
                               href={`/produk/${product.id}`}
-                              className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-2.5 py-1 text-sm font-normal text-white hover:bg-blue-700 transition-colors shadow-2xs"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 hover:bg-zinc-50 transition-colors"
                             >
                               <Eye className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
                               Lihat Detail
@@ -500,7 +514,7 @@ export function UserDashboardView({
 
             {/* Section 2: Pesanan Pembelian */}
             {(dashboardTab === "semua" || dashboardTab === "pembeli") && (
-              <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="overflow-x-auto rounded-3xl border border-zinc-200/80 bg-white shadow-sm">
                 <div className="flex items-center justify-between p-5 pb-3.5 border-b border-zinc-100 dark:border-zinc-800">
                   <div className="flex items-center gap-2">
                     <h3 className="text-sm font-normal text-zinc-950 dark:text-zinc-50">
@@ -623,7 +637,7 @@ export function UserDashboardView({
                               <button
                                 type="button"
                                 onClick={() => setSelectedBuyerOrder(order)}
-                                className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-2.5 py-1 text-sm font-normal text-white hover:bg-blue-700 transition-colors shadow-2xs cursor-pointer"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 hover:bg-zinc-50 transition-colors cursor-pointer"
                               >
                                 <Eye className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
                                 Lihat Detail
@@ -640,7 +654,7 @@ export function UserDashboardView({
 
             {/* Section 3: Riwayat Pendapatan */}
             {(dashboardTab === "semua" || dashboardTab === "pendapatan") && (
-              <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="overflow-x-auto rounded-3xl border border-zinc-200/80 bg-white shadow-sm">
                 <div className="flex items-center justify-between p-5 pb-3.5 border-b border-zinc-100 dark:border-zinc-800">
                   <div className="flex items-center gap-2">
                     <h3 className="text-sm font-normal text-zinc-950 dark:text-zinc-50">
@@ -738,18 +752,19 @@ export function UserDashboardView({
             </div>
 
             {!isSeller ? (
-              <div className="py-14 text-center rounded-2xl border border-dashed border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900/40">
-                <p className="text-base font-semibold text-zinc-950 dark:text-zinc-50">
+              <div className="py-14 text-center rounded-3xl border border-zinc-200/80 bg-white p-8 shadow-sm">
+                <p className="text-base font-medium text-zinc-950">
                   Mode Penjual Belum Aktif
                 </p>
-                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1 text-sm text-zinc-500">
                   Lengkapi informasi tokomu di profil untuk mulai menjual barang ke sesama mahasiswa di Surabaya.
                 </p>
                 <Link
                   href="/profil"
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition-colors shadow-xs"
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-zinc-950 px-6 py-3 text-sm font-semibold text-white hover:bg-zinc-800 transition-colors shadow-sm"
                 >
-                  Buka Profil & Aktifkan Penjual
+                  <span>Buka Profil &amp; Aktifkan Penjual</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={2} />
                 </Link>
               </div>
             ) : (
@@ -787,18 +802,19 @@ export function UserDashboardView({
             </div>
 
             {!isSeller ? (
-              <div className="py-14 text-center rounded-2xl border border-dashed border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900/40">
-                <p className="text-base font-semibold text-zinc-950 dark:text-zinc-50">
+              <div className="py-14 text-center rounded-3xl border border-zinc-200/80 bg-white p-8 shadow-sm">
+                <p className="text-base font-medium text-zinc-950">
                   Mode Penjual Belum Aktif
                 </p>
-                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1 text-sm text-zinc-500">
                   Fitur riwayat pendapatan dan pencairan dana hanya tersedia untuk akun penjual. Aktifkan akun penjual melalui profil Anda.
                 </p>
                 <Link
                   href="/profil"
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition-colors shadow-xs"
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-zinc-950 px-6 py-3 text-sm font-semibold text-white hover:bg-zinc-800 transition-colors shadow-sm"
                 >
-                  Buka Profil & Aktifkan Penjual
+                  <span>Buka Profil &amp; Aktifkan Penjual</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={2} />
                 </Link>
               </div>
             ) : (
