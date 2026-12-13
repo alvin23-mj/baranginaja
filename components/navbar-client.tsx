@@ -582,9 +582,20 @@ export function NavbarClient({
               }
               router.push("/jual/tambah");
             }}
-            className="inline-flex items-center justify-center rounded-xl border border-zinc-300 bg-white px-4 py-2 text-xs sm:text-sm font-normal text-zinc-700 hover:text-zinc-950 transition-colors duration-150 cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-4 py-2 text-xs sm:text-sm font-normal text-zinc-700 hover:text-zinc-950 transition-colors duration-150 cursor-pointer shrink-0"
           >
-            Jual Barang
+            <svg
+              className="h-4 w-4 shrink-0"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 5v14m-7-7h14" />
+            </svg>
+            <span>Jual Barang</span>
           </button>
 
           {/* Mobile Hamburger Toggle Button */}
