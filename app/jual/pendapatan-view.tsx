@@ -5,7 +5,6 @@ import { Check, Clock } from "lucide-react";
 import { formatRupiah } from "@/lib/pricing";
 import { PAYOUT_STATUS_LABEL } from "@/lib/payouts";
 import type { SellerPayoutListItem } from "@/lib/types/database";
-import { CardSparkline } from "./user-dashboard-view";
 
 interface PendapatanViewProps {
   payouts: SellerPayoutListItem[];
@@ -46,13 +45,6 @@ export function PendapatanView({ payouts, bankInfo }: PendapatanViewProps) {
           <p className="relative z-10 mt-2 text-2xl font-normal text-zinc-950 dark:text-zinc-50">
             {formatRupiah(totalDiterima)}
           </p>
-          <div className="relative z-10 mt-3">
-            <CardSparkline
-              id="chart-pendapatan-diterima"
-              color="emerald"
-              data={[150000, 300000, 250000, 600000, 500000, 850000, Math.max(totalDiterima, 1000000)]}
-            />
-          </div>
         </div>
 
         {/* Card 2: Menunggu Pencairan */}
@@ -72,13 +64,6 @@ export function PendapatanView({ payouts, bankInfo }: PendapatanViewProps) {
           <p className="relative z-10 mt-2 text-2xl font-normal text-zinc-950 dark:text-zinc-50">
             {formatRupiah(totalMenunggu)}
           </p>
-          <div className="relative z-10 mt-3">
-            <CardSparkline
-              id="chart-pendapatan-menunggu"
-              color="amber"
-              data={[0, 100000, 0, 150000, 50000, 0, Math.max(totalMenunggu, 0)]}
-            />
-          </div>
         </div>
 
         {/* Card 3: Rekening Pencairan (Detail yang sebelumnya ada di bawah) */}
@@ -119,14 +104,6 @@ export function PendapatanView({ payouts, bankInfo }: PendapatanViewProps) {
               </p>
             </div>
           )}
-
-          <div className="relative z-10 mt-3">
-            <CardSparkline
-              id="chart-pendapatan-rekening"
-              color="purple"
-              data={[3, 5, 4, 7, 6, 8, 9]}
-            />
-          </div>
         </Link>
       </div>
 

@@ -30,104 +30,6 @@ interface UserDashboardViewProps {
   districtName: string | null;
 }
 
-export function CardSparkline({
-  data,
-  color,
-  id,
-}: {
-  data: number[];
-  color: "blue" | "amber" | "emerald" | "purple";
-  id: string;
-}) {
-  const width = 120;
-  const height = 36;
-  const padding = 2;
-  const min = Math.min(...data);
-  const max = Math.max(...data);
-  const range = max - min || 1;
-
-  const points = data.map((val, i) => {
-    const x = padding + (i / (data.length - 1)) * (width - padding * 2);
-    const y =
-      max === min
-        ? height / 2
-        : height - padding - ((val - min) / range) * (height - padding * 2);
-    return { x, y };
-  });
-
-  let pathD = `M ${points[0].x.toFixed(1)},${points[0].y.toFixed(1)}`;
-  for (let i = 0; i < points.length - 1; i++) {
-    const p0 = points[i === 0 ? 0 : i - 1];
-    const p1 = points[i];
-    const p2 = points[i + 1];
-    const p3 = points[i + 2] || p2;
-
-    const cp1x = p1.x + (p2.x - p0.x) / 6;
-    const cp1y = p1.y + (p2.y - p0.y) / 6;
-    const cp2x = p2.x - (p3.x - p1.x) / 6;
-    const cp2y = p2.y - (p3.y - p1.y) / 6;
-
-    pathD += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
-  }
-
-  const lastPoint = points[points.length - 1];
-  const firstPoint = points[0];
-  const areaD = `${pathD} L ${lastPoint.x.toFixed(1)},${height} L ${firstPoint.x.toFixed(1)},${height} Z`;
-
-  const colorConfig = {
-    blue: {
-      stroke: "#2563eb",
-      stop: "#3b82f6",
-    },
-    amber: {
-      stroke: "#d97706",
-      stop: "#f59e0b",
-    },
-    emerald: {
-      stroke: "#059669",
-      stop: "#10b981",
-    },
-    purple: {
-      stroke: "#7c3aed",
-      stop: "#8b5cf6",
-    },
-  };
-
-  const c = colorConfig[color];
-
-  return (
-    <div className="w-full h-8 overflow-hidden">
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        className="w-full h-full overflow-visible"
-        preserveAspectRatio="none"
-      >
-        <defs>
-          <linearGradient id={`spark-${id}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={c.stop} stopOpacity="0.25" />
-            <stop offset="100%" stopColor={c.stop} stopOpacity="0.0" />
-          </linearGradient>
-        </defs>
-        <path d={areaD} fill={`url(#spark-${id})`} />
-        <path
-          d={pathD}
-          fill="none"
-          stroke={c.stroke}
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle
-          cx={lastPoint.x}
-          cy={lastPoint.y}
-          r="2.5"
-          fill={c.stroke}
-        />
-      </svg>
-    </div>
-  );
-}
-
 type TabKey = "ringkasan" | "penjual" | "pembeli" | "pendapatan";
 
 const TABS: { key: TabKey; label: string; icon: typeof LayoutDashboard; sellerOnly?: boolean }[] = [
@@ -158,7 +60,7 @@ export function UserDashboardView({
     <>
       {/* ─── Header Section (Senada dengan Jual Barang) ─── */}
       <section className="w-full bg-[#f0f0f0] pt-8 sm:pt-12 pb-6">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div className="w-full px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
               Akun Saya
@@ -193,7 +95,7 @@ export function UserDashboardView({
 
       {/* ─── Tab Navigation ─── */}
       <div className="sticky top-[64px] z-20 bg-[#f0f0f0]/95 backdrop-blur-xs border-b border-zinc-200/90">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-10">
           <nav className="flex gap-1 overflow-x-auto -mb-px py-0 scrollbar-hide" aria-label="Navigasi akun">
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -227,7 +129,7 @@ export function UserDashboardView({
       </div>
 
       {/* ─── Tab Content ─── */}
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
+      <div className="w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-10 lg:py-12">
 
         {/* ── TAB: Ringkasan ── */}
         {activeTab === "ringkasan" && (
@@ -251,13 +153,6 @@ export function UserDashboardView({
                 <p className="relative z-10 mt-1.5 sm:mt-2 text-base sm:text-2xl font-bold sm:font-normal text-zinc-950 dark:text-zinc-50">
                   {products.length} Barang
                 </p>
-                <div className="relative z-10 mt-3">
-                  <CardSparkline
-                    id="chart-produk"
-                    color="blue"
-                    data={[1, 1, 2, 2, 3, 2, Math.max(products.length, 2)]}
-                  />
-                </div>
               </button>
 
               {/* Card 2: Pesanan Pembelian */}
@@ -277,13 +172,6 @@ export function UserDashboardView({
                 <p className="relative z-10 mt-1.5 sm:mt-2 text-base sm:text-2xl font-bold sm:font-normal text-zinc-950 dark:text-zinc-50">
                   {buyerOrders.length} Pesanan
                 </p>
-                <div className="relative z-10 mt-3">
-                  <CardSparkline
-                    id="chart-pesanan"
-                    color="amber"
-                    data={[0, 1, 0, 2, 1, 1, Math.max(buyerOrders.length, 0)]}
-                  />
-                </div>
               </button>
 
               {/* Card 3: Saldo Dicairkan */}
@@ -303,13 +191,6 @@ export function UserDashboardView({
                 <p className="relative z-10 mt-1.5 sm:mt-2 text-base sm:text-2xl font-bold sm:font-normal text-zinc-950 dark:text-zinc-50 truncate">
                   {formatRupiah(totalDiterima)}
                 </p>
-                <div className="relative z-10 mt-3">
-                  <CardSparkline
-                    id="chart-pendapatan"
-                    color="emerald"
-                    data={[150000, 300000, 250000, 600000, 500000, 850000, Math.max(totalDiterima, 1000000)]}
-                  />
-                </div>
               </button>
 
               {/* Card 4: Wilayah / Status Akun */}
@@ -331,13 +212,6 @@ export function UserDashboardView({
                 <p className="relative z-10 mt-1.5 sm:mt-2 text-base sm:text-xl font-bold sm:font-normal text-zinc-950 dark:text-zinc-50 truncate">
                   {districtName ? `Kec. ${districtName}` : "Surabaya"}
                 </p>
-                <div className="relative z-10 mt-3">
-                  <CardSparkline
-                    id="chart-profil"
-                    color="purple"
-                    data={[3, 5, 4, 7, 6, 8, 9]}
-                  />
-                </div>
               </Link>
             </div>
 
