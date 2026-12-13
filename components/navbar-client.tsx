@@ -209,7 +209,7 @@ export function NavbarClient({
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white border-b border-zinc-200 shadow-sm">
-      <div className="container mx-auto relative flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="w-full relative flex h-16 items-center justify-between px-4 sm:px-6 lg:px-10">
         {/* ========================================================================= */}
         {/* KIRI: Logo baranginaja (tulisan kecil semua)                              */}
         {/* ========================================================================= */}
