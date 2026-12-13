@@ -36,7 +36,6 @@ export function NavbarClient({
   // Dropdown & modal states (activeDropdown is mutually exclusive: "user" | "help" | null)
   const [activeDropdown, setActiveDropdown] = useState<"user" | "help" | null>(null);
   const [lockedDropdown, setLockedDropdown] = useState<"user" | "help" | null>(null);
-  const [userDropdownPos, setUserDropdownPos] = useState({ top: 0, right: 0 });
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [helpModalOpen, setHelpModalOpen] = useState(false);
@@ -53,7 +52,6 @@ export function NavbarClient({
   const userBarRef = useRef<HTMLDivElement>(null);
   const userToggleRef = useRef<HTMLButtonElement>(null);
   const helpToggleRef = useRef<HTMLButtonElement>(null);
-  const userDropdownPanelRef = useRef<HTMLDivElement>(null);
 
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -73,13 +71,6 @@ export function NavbarClient({
   // User menu handlers
   const handleUserMouseEnter = () => {
     clearDropdownTimeout();
-    if (userToggleRef.current) {
-      const rect = userToggleRef.current.getBoundingClientRect();
-      setUserDropdownPos({
-        top: rect.bottom + window.scrollY + 8,
-        right: window.innerWidth - rect.right,
-      });
-    }
     setActiveDropdown("user");
   };
 
@@ -96,13 +87,6 @@ export function NavbarClient({
     if (activeDropdown === "user" && lockedDropdown === "user") {
       closeDropdowns();
     } else {
-      if (userToggleRef.current) {
-        const rect = userToggleRef.current.getBoundingClientRect();
-        setUserDropdownPos({
-          top: rect.bottom + window.scrollY + 8,
-          right: window.innerWidth - rect.right,
-        });
-      }
       setActiveDropdown("user");
       setLockedDropdown("user");
     }
@@ -254,6 +238,7 @@ export function NavbarClient({
           <Link href="/tentang-kami" className={navLinkClass("/tentang-kami")}>
             Tentang Kami
           </Link>
+          <div className="relative">
           <button
             suppressHydrationWarning
             ref={helpToggleRef}
@@ -284,6 +269,60 @@ export function NavbarClient({
               <path d="m7 15 5 5 5-5" />
             </svg>
           </button>
+
+          {/* Dropdown Bantuan (dropdown biasa) */}
+          {activeDropdown === "help" && (
+            <div
+              ref={userDropdownRef}
+              onMouseEnter={handleDropdownBarMouseEnter}
+              onMouseLeave={handleDropdownBarMouseLeave}
+              className="absolute left-1/2 -translate-x-1/2 top-full pt-3 z-50"
+            >
+              <div className="w-60 rounded-xl border border-zinc-200 bg-white py-1.5 shadow-lg">
+                {[
+                  [
+                    { href: "/panduan/cara-membeli", label: "Cara Membeli" },
+                    { href: "/panduan/cara-menjual", label: "Cara Menjual" },
+                    { href: "/panduan/daftar-penjual", label: "Daftar Jadi Penjual" },
+                  ],
+                  [
+                    { href: "/panduan/tarif-ongkir", label: "Tarif & Ongkir" },
+                    { href: "/panduan/keamanan-cod", label: "Keamanan & COD" },
+                  ],
+                  [
+                    { href: "/bantuan", label: "Pusat Bantuan" },
+                    { href: "/faq", label: "Pertanyaan Umum (FAQ)" },
+                    { href: "/ulasan", label: "Rating Kepuasan Website" },
+                  ],
+                ].map((group, gi) => (
+                  <div key={gi} className={gi > 0 ? "border-t border-zinc-100 mt-1.5 pt-1.5" : ""}>
+                    {group.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={closeDropdowns}
+                        className="block px-4 py-2 text-sm text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                ))}
+                <div className="border-t border-zinc-100 mt-1.5 pt-1.5">
+                  <a
+                    href="https://saweria.co"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={closeDropdowns}
+                    className="block px-4 py-2 text-sm text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition-colors"
+                  >
+                    Beri Kami Semangat
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
+          </div>
         </nav>
 
         {/* ========================================================================= */}
@@ -314,6 +353,7 @@ export function NavbarClient({
 
           {/* Masuk / Menu Pengguna */}
           {user ? (
+            <div className="relative hidden sm:block">
             <button
               suppressHydrationWarning
               ref={userToggleRef}
@@ -346,6 +386,61 @@ export function NavbarClient({
                 <path d="m7 15 5 5 5-5" />
               </svg>
             </button>
+
+            {/* Dropdown Pengguna (dropdown biasa) */}
+            {activeDropdown === "user" && (
+              <div
+                ref={userBarRef}
+                onMouseEnter={() => clearDropdownTimeout()}
+                onMouseLeave={handleUserMouseLeave}
+                className="absolute right-0 top-full pt-3 z-50"
+              >
+                <div className="w-60 rounded-xl border border-zinc-200 bg-white py-1.5 shadow-lg">
+                  <div className="px-4 py-2.5 border-b border-zinc-100">
+                    <p className="text-sm font-semibold text-zinc-900 truncate">
+                      {user.name || "Pengguna"}
+                    </p>
+                    <p className="text-xs text-zinc-400 truncate">{user.email}</p>
+                  </div>
+                  <div className="pt-1.5">
+                    <Link
+                      href="/profil"
+                      onClick={closeDropdowns}
+                      className="block px-4 py-2 text-sm text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition-colors"
+                    >
+                      Profil Saya
+                    </Link>
+                    <Link
+                      href="/jual"
+                      onClick={closeDropdowns}
+                      className="block px-4 py-2 text-sm text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition-colors"
+                    >
+                      Akun Saya
+                    </Link>
+                    {isAdmin && (
+                      <Link
+                        href="/admin"
+                        onClick={closeDropdowns}
+                        className="block px-4 py-2 text-sm text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition-colors"
+                      >
+                        Panel Admin
+                      </Link>
+                    )}
+                  </div>
+                  <div className="border-t border-zinc-100 mt-1.5 pt-1.5">
+                    <button
+                      type="button"
+                      onClick={handleDirectLogout}
+                      disabled={logoutLoading}
+                      className="block w-full px-4 py-2 text-left text-sm text-red-500 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer disabled:opacity-60"
+                    >
+                      {logoutLoading ? "Memproses Keluar..." : "Keluar dari Akun"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+            </div>
           ) : (
             <Link
               href="/login"
@@ -395,208 +490,6 @@ export function NavbarClient({
           </button>
         </div>
       </div>
-
-      {/* ========================================================================= */}
-      {/* DROPDOWN BAR: BANTUAN (full-width bar)                                    */}
-      {/* ========================================================================= */}
-      <div
-        ref={userDropdownRef}
-        onMouseEnter={handleDropdownBarMouseEnter}
-        onMouseLeave={handleDropdownBarMouseLeave}
-        className={`w-full overflow-hidden transition-all duration-300 ease-in-out bg-white border-t border-zinc-100 ${
-          activeDropdown === "help"
-            ? "max-h-64 opacity-100 pt-6 pb-5 sm:pt-7 sm:pb-6"
-            : "max-h-0 opacity-0 pt-0 pb-0 pointer-events-none"
-        }`}
-      >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Dropdown Bantuan: 4 Kolom */}
-          {activeDropdown === "help" && (
-            <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-zinc-200 w-full animate-in fade-in duration-150">
-              {/* Kolom 1: Panduan Transaksi */}
-              <div className="py-2 pr-4 sm:pr-6 flex flex-col items-start gap-2.5">
-                <span className="text-[15px] font-semibold text-zinc-900">
-                  Panduan Transaksi
-                </span>
-                <div className="flex flex-col items-start gap-2 w-full">
-                  <Link
-                    href="/panduan/cara-membeli"
-                    onClick={closeDropdowns}
-                    className="py-1 text-[14px] font-medium text-zinc-500 hover:text-zinc-900 transition-colors duration-150 cursor-pointer text-left"
-                  >
-                    Cara Membeli
-                  </Link>
-
-                  <Link
-                    href="/panduan/cara-menjual"
-                    onClick={closeDropdowns}
-                    className="py-1 text-[14px] font-medium text-zinc-500 hover:text-zinc-900 transition-colors duration-150 cursor-pointer text-left"
-                  >
-                    Cara Menjual
-                  </Link>
-
-                  <Link
-                    href="/panduan/daftar-penjual"
-                    onClick={closeDropdowns}
-                    className="py-1 text-[14px] font-medium text-zinc-500 hover:text-zinc-900 transition-colors duration-150 cursor-pointer text-left"
-                  >
-                    Daftar Jadi Penjual
-                  </Link>
-                </div>
-              </div>
-
-              {/* Kolom 2: Pengiriman & Keamanan */}
-              <div className="py-2 px-4 sm:px-6 flex flex-col items-start gap-2.5">
-                <span className="text-[15px] font-semibold text-zinc-900">
-                  Pengiriman & Keamanan
-                </span>
-                <div className="flex flex-col items-start gap-2 w-full">
-                  <Link
-                    href="/panduan/tarif-ongkir"
-                    onClick={closeDropdowns}
-                    className="py-1 text-[14px] font-medium text-zinc-500 hover:text-zinc-900 transition-colors duration-150 cursor-pointer text-left"
-                  >
-                    Tarif & Ongkir
-                  </Link>
-
-                  <Link
-                    href="/panduan/keamanan-cod"
-                    onClick={closeDropdowns}
-                    className="py-1 text-[14px] font-medium text-zinc-500 hover:text-zinc-900 transition-colors duration-150 cursor-pointer text-left"
-                  >
-                    Keamanan & COD
-                  </Link>
-                </div>
-              </div>
-
-              {/* Kolom 3: Layanan Bantuan */}
-              <div className="py-2 px-4 sm:px-6 flex flex-col items-start gap-2.5">
-                <span className="text-[15px] font-semibold text-zinc-900">
-                  Layanan Bantuan
-                </span>
-                <div className="flex flex-col items-start gap-2 w-full">
-                  <Link
-                    href="/bantuan"
-                    onClick={closeDropdowns}
-                    className="py-1 text-[14px] font-medium text-zinc-500 hover:text-zinc-900 transition-colors duration-150 cursor-pointer"
-                  >
-                    Pusat Bantuan
-                  </Link>
-
-                  <Link
-                    href="/faq"
-                    onClick={closeDropdowns}
-                    className="py-1 text-[14px] font-medium text-zinc-500 hover:text-zinc-900 transition-colors duration-150 cursor-pointer"
-                  >
-                    Pertanyaan Umum (FAQ)
-                  </Link>
-                </div>
-              </div>
-
-              {/* Kolom 4: Dukungan & Ulasan */}
-              <div className="py-2 pl-4 sm:pl-6 flex flex-col items-start gap-2.5">
-                <span className="text-[15px] font-semibold text-zinc-900">
-                  Dukungan & Ulasan
-                </span>
-                <div className="flex flex-col items-start gap-2 w-full">
-                  <a
-                    href="https://saweria.co"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={closeDropdowns}
-                    className="py-1 text-[14px] font-medium text-zinc-500 hover:text-zinc-900 transition-colors duration-150 cursor-pointer"
-                  >
-                    Beri Kami Semangat
-                  </a>
-
-                  <Link
-                    href="/ulasan"
-                    onClick={closeDropdowns}
-                    className="py-1 text-[14px] font-medium text-zinc-500 hover:text-zinc-900 transition-colors duration-150 cursor-pointer text-left"
-                  >
-                    Rating Kepuasan Website
-                  </Link>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-
-
-      {/* ========================================================================= */}
-      {/* DROPDOWN USER: Full-width bar (seperti Bantuan)                           */}
-      {/* ========================================================================= */}
-      {user && (
-        <div
-          ref={userBarRef}
-          onMouseEnter={() => clearDropdownTimeout()}
-          onMouseLeave={handleUserMouseLeave}
-          className={`w-full overflow-hidden transition-all duration-300 ease-in-out bg-white border-t border-zinc-100 ${
-            activeDropdown === "user"
-              ? "max-h-72 opacity-100 pt-6 pb-5 sm:pt-7 sm:pb-6"
-              : "max-h-0 opacity-0 pt-0 pb-0 pointer-events-none"
-          }`}
-        >
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            {activeDropdown === "user" && (
-              <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-200 w-full animate-in fade-in duration-150">
-
-                {/* Kolom 1: Info Pengguna */}
-                <div className="py-2 pr-4 sm:pr-6 flex flex-col items-start gap-2">
-                  <span className="text-[15px] font-semibold text-zinc-900">
-                    {user.name || "Pengguna"}
-                  </span>
-                  <p className="text-[14px] text-zinc-400">{user.email}</p>
-                </div>
-
-                {/* Kolom 2: Akun Saya */}
-                <div className="py-2 px-4 sm:px-6 flex flex-col items-start gap-2.5">
-                  <span className="text-[15px] font-semibold text-zinc-900">
-                    Akun Saya
-                  </span>
-                  <div className="flex flex-col items-start gap-2 w-full">
-                    <Link
-                      href="/profil"
-                      onClick={closeDropdowns}
-                      className="py-1 text-[14px] font-medium text-zinc-500 hover:text-zinc-900 transition-colors duration-150 cursor-pointer text-left"
-                    >
-                      Profil Saya
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Kolom 3: Lainnya */}
-                <div className="py-2 pl-4 sm:pl-6 flex flex-col items-start gap-2.5">
-                  <span className="text-[15px] font-semibold text-zinc-900">
-                    Lainnya
-                  </span>
-                  <div className="flex flex-col items-start gap-2 w-full">
-                    {isAdmin && (
-                      <Link
-                        href="/admin"
-                        onClick={closeDropdowns}
-                        className="py-1 text-[14px] font-medium text-zinc-500 hover:text-zinc-900 transition-colors duration-150 cursor-pointer text-left"
-                      >
-                        Panel Admin
-                      </Link>
-                    )}
-                    <button
-                      type="button"
-                      onClick={handleDirectLogout}
-                      disabled={logoutLoading}
-                      className="py-1 text-[14px] font-medium text-red-500 hover:text-red-700 transition-colors duration-150 cursor-pointer text-left"
-                    >
-                      {logoutLoading ? "Memproses Keluar..." : "Keluar dari Akun"}
-                    </button>
-                  </div>
-                </div>
-
-              </div>
-            )}
-          </div>
-        </div>
-      )}
 
       {/* ========================================================================= */}
       {/* MOBILE DRAWER MENU                                                        */}
