@@ -269,13 +269,13 @@ export function NavbarClient({
             </svg>
           </button>
 
-          {/* Dropdown Bantuan (left-aligned mega-dropdown bergaya Dribbble) */}
+          {/* Dropdown Bantuan (right-aligned mega-dropdown bergaya Dribbble) */}
           {activeDropdown === "help" && (
             <div
               ref={userDropdownRef}
               onMouseEnter={handleDropdownBarMouseEnter}
               onMouseLeave={handleDropdownBarMouseLeave}
-              className="absolute left-0 top-full pt-3 z-50"
+              className="absolute right-0 top-full pt-3 z-50"
             >
               <div className="w-[600px] max-w-[calc(100vw-2rem)] rounded-2xl border border-zinc-200/70 bg-white px-9 pt-8 pb-6 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.13)]">
                 <div className="flex items-start justify-between gap-10">
