@@ -289,7 +289,7 @@ export function AdminSidebar({ adminName, adminEmail }: AdminSidebarProps) {
   return (
     <>
       {/* Mobile Top Header */}
-      <div className="sticky top-0 z-30 flex h-14 w-full items-center justify-between border-b border-zinc-200 bg-white px-4 md:hidden dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="fixed top-0 left-0 right-0 z-30 flex h-14 w-full items-center justify-between border-b border-zinc-200 bg-white px-4 md:hidden dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex items-center gap-2.5">
           <button
             type="button"
@@ -330,6 +330,8 @@ export function AdminSidebar({ adminName, adminEmail }: AdminSidebarProps) {
           </div>
         </div>
       </div>
+      {/* Spacer for fixed mobile header */}
+      <div className="h-14 shrink-0 md:hidden" aria-hidden="true" />
 
       {/* Mobile Backdrop & Drawer */}
       {mobileOpen && (
@@ -432,8 +434,11 @@ export function AdminSidebar({ adminName, adminEmail }: AdminSidebarProps) {
         </div>
       )}
 
+      {/* Desktop Sidebar Layout Spacer */}
+      <div className="hidden md:block md:w-64 md:shrink-0" aria-hidden="true" />
+
       {/* Desktop Persistent Sidebar */}
-      <aside className="hidden md:flex md:w-64 md:shrink-0 md:flex-col md:justify-between border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 sticky top-0 h-screen overflow-y-auto">
+      <aside className="hidden md:fixed md:inset-y-0 md:left-0 md:z-30 md:flex md:w-64 md:flex-col md:justify-between border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 overflow-y-auto">
         <div className="p-5">
           {/* Brand Header */}
           <div className="flex items-center gap-3 pb-5 border-b border-zinc-200 dark:border-zinc-800">
