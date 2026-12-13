@@ -65,20 +65,20 @@ export default async function ProdukDetailPage({
   let ongkirNode: React.ReactNode;
   if (!authUser || buyerProfile?.lat == null || buyerProfile?.lng == null) {
     ongkirNode = (
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="text-sm text-zinc-600">
         <Link
           href={authUser ? "/profil" : `/login?redirectTo=/produk/${item.id}`}
-          className="font-medium text-zinc-950 underline dark:text-zinc-50"
+          className="font-medium text-zinc-950 underline hover:text-amber-700"
         >
-          {authUser ? "Lengkapi profil" : "Login & lengkapi profil"}
+          {authUser ? "Lengkapi alamat profil" : "Login & lengkapi profil"}
         </Link>{" "}
-        untuk lihat estimasi ongkir.
+        untuk melihat estimasi ongkir kurir.
       </p>
     );
   } else if (item.lat == null || item.lng == null) {
     ongkirNode = (
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
-        Lokasi produk belum tersedia, estimasi ongkir tidak dapat dihitung.
+      <p className="text-sm text-zinc-500">
+        Lokasi produk belum tersedia, estimasi ongkir kurir tidak dapat dihitung.
       </p>
     );
   } else {
@@ -90,145 +90,184 @@ export default async function ProdukDetailPage({
     );
     const { ongkirFinal } = calculateOngkir(jarakKm, item.berat_kg);
     ongkirNode = (
-      <p className="text-sm text-zinc-700 dark:text-zinc-300">
-        Estimasi ongkir kurir:{" "}
-        <span className="font-medium text-zinc-950 dark:text-zinc-50">
+      <div className="flex items-center justify-between gap-2 text-sm">
+        <span className="text-zinc-600">
+          Estimasi ongkir kurir <span className="text-zinc-400">(~{jarakKm.toFixed(1)} km)</span>
+        </span>
+        <span className="font-semibold text-zinc-950">
           {formatRupiah(ongkirFinal)}
-        </span>{" "}
-        (jarak ~{jarakKm.toFixed(1)} km)
-      </p>
+        </span>
+      </div>
     );
   }
 
+  const sellerDistrict = (() => {
+    const dName =
+      item.seller?.kecamatan?.nama_kecamatan ||
+      findDistrictName(item.seller?.kecamatan_id) ||
+      findDistrictName(item.seller?.kampus_id) ||
+      item.seller?.kampus?.nama_kampus;
+    return dName ? `Kec. ${dName}, Surabaya` : "Surabaya";
+  })();
+
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:py-10 sm:px-6 lg:px-8">
-      {checkoutError && (
-        <div className="mb-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-700 dark:bg-amber-950 dark:text-amber-400">
-          {checkoutError}
-        </div>
-      )}
+    <div className="w-full bg-[#f0f0f0]">
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
+        <Link
+          href="/produk"
+          className="mb-6 inline-flex items-center gap-1.5 text-sm text-zinc-500 transition-colors hover:text-zinc-900"
+        >
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          Kembali ke Katalog
+        </Link>
 
-      <div className="grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-2 lg:gap-14">
-        <ProductGallery photos={item.foto_urls} alt={item.nama_barang} />
+        {checkoutError && (
+          <div className="mb-6 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-3.5 text-sm text-amber-800">
+            {checkoutError}
+          </div>
+        )}
 
-        <div className="flex flex-col gap-5">
-          {/* Nama & Harga */}
-          <div>
-            <h1 className="text-xl sm:text-2xl font-bold leading-snug text-zinc-900 dark:text-zinc-50">
-              {item.nama_barang}
-            </h1>
-            <p className="mt-1.5 sm:mt-2 text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-50">
-              {formatRupiah(item.harga_jual)}
-            </p>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+          {/* Kolom Kiri: Galeri Foto dalam Card Putih */}
+          <div className="lg:col-span-6 xl:col-span-7">
+            <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-4 sm:p-6">
+              <ProductGallery photos={item.foto_urls} alt={item.nama_barang} />
+            </div>
           </div>
 
-          {/* Badge kondisi, kategori, berat */}
-          <div className="flex flex-wrap gap-2">
-            <span className="rounded-full border border-zinc-200 bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-              {item.kondisi}
-            </span>
-            {item.kategori && (
-              <span className="rounded-full border border-zinc-200 bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-                {item.kategori.nama_kategori}
-              </span>
-            )}
-            <span className="rounded-full border border-zinc-200 bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-              {item.berat_kg} kg
-            </span>
-          </div>
+          {/* Kolom Kanan: Informasi Produk & Pembelian */}
+          <div className="lg:col-span-6 xl:col-span-5 lg:sticky lg:top-24 space-y-6">
+            <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+              {/* Eyebrow & Nama & Harga */}
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700">
+                  {item.kategori?.nama_kategori ?? "Detail Produk"}
+                </p>
+                <h1 className="mt-1.5 text-xl sm:text-2xl font-normal leading-snug tracking-tight text-zinc-950">
+                  {item.nama_barang}
+                </h1>
+                <p className="mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950">
+                  {formatRupiah(item.harga_jual)}
+                </p>
+              </div>
 
-          {/* Deskripsi */}
-          {item.deskripsi && (
-            <p className="whitespace-pre-line text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-              {item.deskripsi}
-            </p>
-          )}
-
-          <hr className="border-zinc-200 dark:border-zinc-800" />
-
-          {/* Seller Card */}
-          <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900">
-            <div>
-              <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-                {item.seller ? formatSellerName(item.seller.nama_lengkap) : "Penjual"}
-              </p>
-              <div className="mt-0.5 flex flex-wrap items-center gap-2">
-                <span className="flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
-                  <svg
-                    className="h-3.5 w-3.5 shrink-0"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={1.5}
-                    stroke="currentColor"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-                  </svg>
-                  {(() => {
-                    const dName =
-                      item.seller?.kecamatan?.nama_kecamatan ||
-                      findDistrictName(item.seller?.kecamatan_id) ||
-                      findDistrictName(item.seller?.kampus_id) ||
-                      item.seller?.kampus?.nama_kampus;
-                    return dName ? `Kec. ${dName}, Surabaya` : "Surabaya";
-                  })()}
+              {/* Badge kondisi, kategori, berat */}
+              <div className="flex flex-wrap gap-2">
+                <span className="inline-flex items-center rounded-lg border border-amber-400 bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800">
+                  {item.kondisi}
+                </span>
+                {item.kategori && (
+                  <span className="inline-flex items-center rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-normal text-zinc-600">
+                    {item.kategori.nama_kategori}
+                  </span>
+                )}
+                <span className="inline-flex items-center rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-normal text-zinc-600">
+                  Berat {item.berat_kg} kg
                 </span>
               </div>
+
+              {/* Deskripsi */}
+              {item.deskripsi && (
+                <div className="border-t border-zinc-100 pt-4">
+                  <p className="mb-1.5 text-xs font-medium uppercase tracking-wider text-zinc-400">
+                    Deskripsi Barang
+                  </p>
+                  <p className="whitespace-pre-line text-sm leading-relaxed text-zinc-600">
+                    {item.deskripsi}
+                  </p>
+                </div>
+              )}
+
+              {/* Seller & Ongkir Box */}
+              <div className="space-y-3 border-t border-zinc-100 pt-4">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-zinc-200/90 bg-zinc-50/60 px-4 py-3">
+                  <div>
+                    <p className="text-sm font-medium text-zinc-900">
+                      {item.seller ? formatSellerName(item.seller.nama_lengkap) : "Penjual"}
+                    </p>
+                    <span className="mt-0.5 flex items-center gap-1 text-xs text-zinc-500">
+                      <svg
+                        className="h-3.5 w-3.5 shrink-0 text-zinc-400"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        strokeWidth={1.75}
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                      </svg>
+                      {sellerDistrict}
+                    </span>
+                  </div>
+                  {item.seller?.status_verifikasi === "verified" && (
+                    <span className="shrink-0 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+                      ✓ Terverifikasi
+                    </span>
+                  )}
+                </div>
+
+                <div className="rounded-xl border border-zinc-200/90 bg-white px-4 py-3">
+                  {ongkirNode}
+                </div>
+              </div>
+
+              {/* Status tidak tersedia */}
+              {!isAvailable && (
+                <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                  Produk ini sudah tidak tersedia.
+                </div>
+              )}
+
+              {/* CTA Button */}
+              <div className="pt-1">
+                {isOwnProduct ? (
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Link
+                      href={`/jual/edit/${item.id}`}
+                      className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
+                    >
+                      <span>Edit Produk Ini</span>
+                      <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </Link>
+                  </div>
+                ) : !isAvailable ? (
+                  <button
+                    type="button"
+                    disabled
+                    className="w-full cursor-not-allowed rounded-xl bg-zinc-200 px-6 py-3.5 text-sm font-medium text-zinc-500"
+                  >
+                    Stok Tidak Tersedia
+                  </button>
+                ) : (
+                  <Link
+                    href={authUser ? `/checkout/${item.id}` : `/login?redirectTo=/produk/${item.id}`}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-zinc-800"
+                  >
+                    <span>Pesan Sekarang</span>
+                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </Link>
+                )}
+              </div>
             </div>
-            {item.seller?.status_verifikasi === "verified" && (
-              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400">
-                ✓ Terverifikasi
-              </span>
-            )}
-          </div>
 
-          {/* Estimasi Ongkir */}
-          <div className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900">
-            {ongkirNode}
-          </div>
-
-          {/* Status tidak tersedia */}
-          {!isAvailable && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-400">
-              Produk ini sudah tidak tersedia.
+            {/* Kartu Jaminan Transaksi Aman */}
+            <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-6 sm:p-7">
+              <h2 className="text-base font-medium text-zinc-900 tracking-tight">
+                Jaminan Belanja Aman
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">
+                Pembayaran ditahan sementara di rekening bersama BaranginAja dan baru diteruskan ke penjual setelah barang kamu terima dengan sesuai. Tersedia opsi <strong>COD Gratis</strong> maupun <strong>Kurir Platform</strong>.
+              </p>
             </div>
-          )}
-
-          {/* CTA Button */}
-          {isOwnProduct ? (
-            <button
-              type="button"
-              disabled
-              title="Ini produk kamu sendiri"
-              className="h-12 w-full cursor-not-allowed rounded-xl bg-zinc-200 text-sm font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-500"
-            >
-              Ini produk kamu sendiri
-            </button>
-          ) : !isAvailable ? (
-            <button
-              type="button"
-              disabled
-              className="h-12 w-full cursor-not-allowed rounded-xl bg-zinc-200 text-sm font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-500"
-            >
-              Pesan Sekarang
-            </button>
-          ) : !authUser ? (
-            <Link
-              href={`/login?redirectTo=/produk/${item.id}`}
-              className="flex h-12 w-full items-center justify-center rounded-xl bg-zinc-900 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-zinc-800 active:scale-95 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
-            >
-              Pesan Sekarang
-            </Link>
-          ) : (
-            <Link
-              href={`/checkout/${item.id}`}
-              className="flex h-12 w-full items-center justify-center rounded-xl bg-zinc-900 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-zinc-800 active:scale-95 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
-            >
-              Pesan Sekarang
-            </Link>
-          )}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
