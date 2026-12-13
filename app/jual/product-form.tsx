@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -241,215 +241,138 @@ export function ProductForm({
     router.push("/jual?updated=1");
   }
 
+  const inputClass = (hasError?: boolean) =>
+    `w-full rounded-xl border bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-1 transition-all ${
+      hasError
+        ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500"
+        : "border-zinc-300 focus:border-zinc-900 focus:ring-zinc-900"
+    }`;
+
+  const labelClass = "block text-sm font-medium text-zinc-700 mb-1.5";
+  const errorClass = "mt-1.5 text-xs text-rose-600";
+
+  const ChevronIcon = (
+    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-zinc-500">
+      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+      </svg>
+    </div>
+  );
+
   return (
     <>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-        {/* SECTION 1: INFORMASI PRODUK */}
-        <div>
-          <p className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
-            Informasi Produk
-          </p>
-          <div className="overflow-hidden rounded-xl border border-zinc-200/90 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:divide-zinc-800">
-            {/* Nama barang */}
-            <div
-              className={`group flex items-center gap-3 px-4 min-h-[46px] transition-colors ${
-                errors.namaBarang
-                  ? "bg-red-50/70 dark:bg-red-950/20"
-                  : "focus-within:bg-blue-50/30 dark:focus-within:bg-blue-950/10"
-              }`}
-            >
-              <label
-                htmlFor="nama_barang"
-                className={`w-28 sm:w-32 shrink-0 text-[13px] font-medium transition-colors ${
-                  errors.namaBarang
-                    ? "text-red-600 dark:text-red-400"
-                    : "text-zinc-500 group-focus-within:text-blue-600 dark:text-zinc-400 dark:group-focus-within:text-blue-400"
-                }`}
-              >
-                Nama barang
-              </label>
-              <input
-                id="nama_barang"
-                type="text"
-                placeholder="Contoh: Keyboard Mechanical"
-                value={namaBarang}
-                onChange={(e) => setNamaBarang(e.target.value)}
-                className="h-11 flex-1 bg-transparent text-sm text-zinc-950 placeholder:text-zinc-400 outline-none dark:text-zinc-50 dark:placeholder:text-zinc-500"
-              />
-            </div>
+      <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-6 sm:p-10">
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-normal text-zinc-900 tracking-tight">
+              {mode === "create" ? "Detail Produk" : "Ubah Detail Produk"}
+            </h2>
+            <p className="text-sm text-zinc-500 mt-1">
+              Isi formulir berikut agar barangmu segera tampil di katalog.
+            </p>
+          </div>
 
-            {/* Kategori */}
-            <div
-              className={`group flex items-center gap-3 px-4 min-h-[46px] transition-colors ${
-                errors.kategoriId
-                  ? "bg-red-50/70 dark:bg-red-950/20"
-                  : "focus-within:bg-blue-50/30 dark:focus-within:bg-blue-950/10"
-              }`}
-            >
-              <label
-                htmlFor="kategori_id"
-                className={`w-28 sm:w-32 shrink-0 text-[13px] font-medium transition-colors ${
-                  errors.kategoriId
-                    ? "text-red-600 dark:text-red-400"
-                    : "text-zinc-500 group-focus-within:text-blue-600 dark:text-zinc-400 dark:group-focus-within:text-blue-400"
-                }`}
-              >
-                Kategori
-              </label>
-              <select
-                id="kategori_id"
-                value={kategoriId}
-                onChange={(e) => setKategoriId(e.target.value)}
-                className={`h-11 flex-1 cursor-pointer bg-transparent text-sm outline-none dark:bg-zinc-900 ${
-                  kategoriId
-                    ? "text-zinc-950 dark:text-zinc-50"
-                    : "text-zinc-400 dark:text-zinc-500"
-                }`}
-              >
-                <option value="" disabled>
-                  Pilih kategori
-                </option>
-                {categories.map((category) => (
-                  <option key={category.id} value={category.id} className="text-zinc-950 dark:text-zinc-50">
-                    {category.nama_kategori}
-                  </option>
-                ))}
-              </select>
-            </div>
+          {/* Nama Barang */}
+          <div>
+            <label htmlFor="nama_barang" className={labelClass}>
+              Nama Barang <span className="text-rose-500">*</span>
+            </label>
+            <input
+              id="nama_barang"
+              type="text"
+              placeholder="Contoh: Kipas Angin Miyako 16 inch"
+              value={namaBarang}
+              onChange={(e) => setNamaBarang(e.target.value)}
+              className={inputClass(Boolean(errors.namaBarang))}
+            />
+            {errors.namaBarang && <p className={errorClass}>{errors.namaBarang}</p>}
+          </div>
 
-            {/* Kondisi */}
-            <div
-              className={`group flex items-center gap-3 px-4 min-h-[46px] transition-colors ${
-                errors.kondisi
-                  ? "bg-red-50/70 dark:bg-red-950/20"
-                  : "focus-within:bg-blue-50/30 dark:focus-within:bg-blue-950/10"
-              }`}
-            >
-              <label
-                htmlFor="kondisi"
-                className={`w-28 sm:w-32 shrink-0 text-[13px] font-medium transition-colors ${
-                  errors.kondisi
-                    ? "text-red-600 dark:text-red-400"
-                    : "text-zinc-500 group-focus-within:text-blue-600 dark:text-zinc-400 dark:group-focus-within:text-blue-400"
-                }`}
-              >
-                Kondisi
+          {/* Kategori & Kondisi */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="kategori_id" className={labelClass}>
+                Kategori <span className="text-rose-500">*</span>
               </label>
-              <select
-                id="kondisi"
-                value={kondisi}
-                onChange={(e) => setKondisi(e.target.value as ProductCondition)}
-                className={`h-11 flex-1 cursor-pointer bg-transparent text-sm outline-none dark:bg-zinc-900 ${
-                  kondisi
-                    ? "text-zinc-950 dark:text-zinc-50"
-                    : "text-zinc-400 dark:text-zinc-500"
-                }`}
-              >
-                <option value="" disabled>
-                  Pilih kondisi
-                </option>
-                {KONDISI_OPTIONS.map((option) => (
-                  <option key={option} value={option} className="text-zinc-950 dark:text-zinc-50">
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Deskripsi */}
-            <div className="group flex items-start gap-3 px-4 py-3 transition-colors focus-within:bg-blue-50/30 dark:focus-within:bg-blue-950/10">
-              <div className="w-28 sm:w-32 shrink-0 pt-0.5">
-                <label
-                  htmlFor="deskripsi"
-                  className="block text-[13px] font-medium text-zinc-500 transition-colors group-focus-within:text-blue-600 dark:text-zinc-400 dark:group-focus-within:text-blue-400"
+              <div className="relative">
+                <select
+                  id="kategori_id"
+                  value={kategoriId}
+                  onChange={(e) => setKategoriId(e.target.value)}
+                  className={`${inputClass(Boolean(errors.kategoriId))} appearance-none pr-11 cursor-pointer ${
+                    kategoriId ? "" : "text-zinc-400"
+                  }`}
                 >
-                  Deskripsi
-                </label>
-                <span className="text-[11px] text-zinc-400 dark:text-zinc-500">Opsional</span>
+                  <option value="" disabled>
+                    Pilih kategori
+                  </option>
+                  {categories.map((category) => (
+                    <option key={category.id} value={category.id} className="text-zinc-900">
+                      {category.nama_kategori}
+                    </option>
+                  ))}
+                </select>
+                {ChevronIcon}
               </div>
-              <textarea
-                id="deskripsi"
-                rows={3}
-                placeholder="Jelaskan kondisi, kelengkapan, atau minus barang..."
-                value={deskripsi}
-                onChange={(e) => setDeskripsi(e.target.value)}
-                className="flex-1 resize-y bg-transparent text-sm text-zinc-950 placeholder:text-zinc-400 outline-none dark:text-zinc-50 dark:placeholder:text-zinc-500"
-              />
+              {errors.kategoriId && <p className={errorClass}>{errors.kategoriId}</p>}
+            </div>
+
+            <div>
+              <label htmlFor="kondisi" className={labelClass}>
+                Kondisi <span className="text-rose-500">*</span>
+              </label>
+              <div className="relative">
+                <select
+                  id="kondisi"
+                  value={kondisi}
+                  onChange={(e) => setKondisi(e.target.value as ProductCondition)}
+                  className={`${inputClass(Boolean(errors.kondisi))} appearance-none pr-11 cursor-pointer ${
+                    kondisi ? "" : "text-zinc-400"
+                  }`}
+                >
+                  <option value="" disabled>
+                    Pilih kondisi
+                  </option>
+                  {KONDISI_OPTIONS.map((option) => (
+                    <option key={option} value={option} className="text-zinc-900">
+                      {option}
+                    </option>
+                  ))}
+                </select>
+                {ChevronIcon}
+              </div>
+              {errors.kondisi && <p className={errorClass}>{errors.kondisi}</p>}
             </div>
           </div>
 
-          {(errors.namaBarang || errors.kategoriId || errors.kondisi) && (
-            <div className="mt-1.5 flex flex-col gap-0.5 px-1">
-              {errors.namaBarang && (
-                <p className="text-xs text-red-600 dark:text-red-400">{errors.namaBarang}</p>
-              )}
-              {errors.kategoriId && (
-                <p className="text-xs text-red-600 dark:text-red-400">{errors.kategoriId}</p>
-              )}
-              {errors.kondisi && (
-                <p className="text-xs text-red-600 dark:text-red-400">{errors.kondisi}</p>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* SECTION 2: HARGA & BERAT */}
-        <div>
-          <p className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
-            Harga & Berat
-          </p>
-          <div className="overflow-hidden rounded-xl border border-zinc-200/90 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:divide-zinc-800">
-            {/* Harga kamu */}
-            <div
-              className={`group flex items-center gap-3 px-4 min-h-[46px] transition-colors ${
-                errors.hargaInput
-                  ? "bg-red-50/70 dark:bg-red-950/20"
-                  : "focus-within:bg-blue-50/30 dark:focus-within:bg-blue-950/10"
-              }`}
-            >
-              <label
-                htmlFor="harga_input"
-                className={`w-28 sm:w-32 shrink-0 text-[13px] font-medium transition-colors ${
-                  errors.hargaInput
-                    ? "text-red-600 dark:text-red-400"
-                    : "text-zinc-500 group-focus-within:text-blue-600 dark:text-zinc-400 dark:group-focus-within:text-blue-400"
-                }`}
-              >
-                Harga kamu
+          {/* Harga & Berat */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="harga_input" className={labelClass}>
+                Harga Kamu <span className="text-rose-500">*</span>
               </label>
-              <div className="flex flex-1 items-center gap-1.5">
-                <span className="text-sm font-medium text-zinc-400 dark:text-zinc-500">Rp</span>
+              <div className="relative">
+                <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-sm text-zinc-500">
+                  Rp
+                </span>
                 <input
                   id="harga_input"
                   type="text"
                   inputMode="numeric"
-                  placeholder="0"
+                  placeholder="50.000"
                   value={hargaInputDisplay}
                   onChange={(e) => handleHargaChange(e.target.value)}
-                  className="h-11 w-full bg-transparent text-sm text-zinc-950 placeholder:text-zinc-400 outline-none dark:text-zinc-50 dark:placeholder:text-zinc-500"
+                  className={`${inputClass(Boolean(errors.hargaInput))} pl-11`}
                 />
               </div>
+              {errors.hargaInput && <p className={errorClass}>{errors.hargaInput}</p>}
             </div>
 
-            {/* Berat */}
-            <div
-              className={`group flex items-center gap-3 px-4 min-h-[46px] transition-colors ${
-                errors.beratKg
-                  ? "bg-red-50/70 dark:bg-red-950/20"
-                  : "focus-within:bg-blue-50/30 dark:focus-within:bg-blue-950/10"
-              }`}
-            >
-              <label
-                htmlFor="berat_kg"
-                className={`w-28 sm:w-32 shrink-0 text-[13px] font-medium transition-colors ${
-                  errors.beratKg
-                    ? "text-red-600 dark:text-red-400"
-                    : "text-zinc-500 group-focus-within:text-blue-600 dark:text-zinc-400 dark:group-focus-within:text-blue-400"
-                }`}
-              >
-                Berat
+            <div>
+              <label htmlFor="berat_kg" className={labelClass}>
+                Berat <span className="text-rose-500">*</span>
               </label>
-              <div className="flex flex-1 items-center gap-1.5">
+              <div className="relative">
                 <input
                   id="berat_kg"
                   type="number"
@@ -458,69 +381,66 @@ export function ProductForm({
                   placeholder="0.5"
                   value={beratKg}
                   onChange={(e) => setBeratKg(e.target.value)}
-                  className="h-11 w-full bg-transparent text-sm text-zinc-950 placeholder:text-zinc-400 outline-none dark:text-zinc-50 dark:placeholder:text-zinc-500"
+                  className={`${inputClass(Boolean(errors.beratKg))} pr-12`}
                 />
-                <span className="text-xs font-medium text-zinc-400 dark:text-zinc-500">kg</span>
+                <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-sm text-zinc-500">
+                  kg
+                </span>
               </div>
+              {errors.beratKg && <p className={errorClass}>{errors.beratKg}</p>}
             </div>
           </div>
 
-          {(errors.hargaInput || errors.beratKg) && (
-            <div className="mt-1.5 flex flex-col gap-0.5 px-1">
-              {errors.hargaInput && (
-                <p className="text-xs text-red-600 dark:text-red-400">{errors.hargaInput}</p>
-              )}
-              {errors.beratKg && (
-                <p className="text-xs text-red-600 dark:text-red-400">{errors.beratKg}</p>
-              )}
-            </div>
-          )}
-
           {hargaInput > 0 && (
-            <div className="mt-2.5 flex items-center justify-between rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3 text-xs text-zinc-600 dark:border-blue-900/60 dark:bg-blue-950/30 dark:text-zinc-300">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-zinc-700">
               <span>
-                Harga kamu {formatRupiah(breakdown.hargaInput)} + Markup {Math.round(breakdown.markupRate * 100)}% ({formatRupiah(breakdown.markupAmount)})
+                Harga kamu {formatRupiah(breakdown.hargaInput)} + biaya platform{" "}
+                {Math.round(breakdown.markupRate * 100)}% ({formatRupiah(breakdown.markupAmount)})
               </span>
-              <span className="shrink-0 font-semibold text-blue-700 dark:text-blue-300">
+              <span className="shrink-0 text-sm font-semibold text-zinc-900">
                 {formatRupiah(breakdown.hargaJual)}
               </span>
             </div>
           )}
-        </div>
 
-        {/* SECTION 3: FOTO PRODUK */}
-        <div>
-          <p className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
-            Media
-          </p>
-          <div className="rounded-xl border border-zinc-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-zinc-800 dark:bg-zinc-900">
-            <PhotoPicker
-              existingUrls={existingUrls}
-              onRemoveExisting={(url) => setExistingUrls((prev) => prev.filter((u) => u !== url))}
-              newFiles={newFiles}
-              onAddFiles={(files) => setNewFiles((prev) => [...prev, ...files])}
-              onRemoveNewFile={(index) => setNewFiles((prev) => prev.filter((_, i) => i !== index))}
-              error={errors.photos}
+          {/* Deskripsi */}
+          <div>
+            <label htmlFor="deskripsi" className={labelClass}>
+              Deskripsi <span className="font-normal text-zinc-400">(opsional)</span>
+            </label>
+            <textarea
+              id="deskripsi"
+              rows={4}
+              placeholder="Jelaskan kondisi, kelengkapan, lama pemakaian, atau minus barang secara detail di sini..."
+              value={deskripsi}
+              onChange={(e) => setDeskripsi(e.target.value)}
+              className={`${inputClass()} resize-y min-h-[100px]`}
             />
           </div>
-        </div>
 
-        {/* SECTION 4: LOKASI PENJUAL */}
-        <div>
-          <p className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
-            Lokasi Penjual
-          </p>
-          <div className="overflow-hidden rounded-xl border border-zinc-200/90 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:divide-zinc-800">
-            <div className="flex flex-col sm:flex-row divide-y sm:divide-y-0 sm:divide-x divide-zinc-100 dark:divide-zinc-800">
+          {/* Foto Produk */}
+          <PhotoPicker
+            existingUrls={existingUrls}
+            onRemoveExisting={(url) => setExistingUrls((prev) => prev.filter((u) => u !== url))}
+            newFiles={newFiles}
+            onAddFiles={(files) => setNewFiles((prev) => [...prev, ...files])}
+            onRemoveNewFile={(index) => setNewFiles((prev) => prev.filter((_, i) => i !== index))}
+            error={errors.photos}
+          />
+
+          {/* Lokasi Penjual */}
+          <div>
+            <span className={labelClass}>Lokasi Penjual</span>
+            <div className="flex flex-col sm:flex-row gap-3">
               <button
                 suppressHydrationWarning
                 type="button"
                 onClick={handleAmbilLokasi}
                 disabled={locating}
-                className="flex h-11 flex-1 items-center justify-center gap-2 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 disabled:opacity-60 dark:text-zinc-300 dark:hover:bg-zinc-800/70"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-50 disabled:opacity-60 cursor-pointer"
               >
-                <svg className="h-4 w-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg className="h-4 w-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 2v3m0 14v3m10-10h-3M5 12H2m15 0a5 5 0 11-10 0 5 5 0 0110 0z" />
                 </svg>
                 {locating ? "Mengambil lokasi..." : "Ambil Lokasi Saya"}
               </button>
@@ -528,59 +448,78 @@ export function ProductForm({
                 suppressHydrationWarning
                 type="button"
                 onClick={() => setMapModalOpen(true)}
-                className="flex h-11 flex-1 items-center justify-center gap-2 px-4 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-50/60 dark:text-blue-400 dark:hover:bg-blue-950/30 cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-50 cursor-pointer"
               >
-                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="h-4 w-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <span>Pilih dari Maps</span>
+                Pilih dari Maps
               </button>
             </div>
             {lat !== null && lng !== null && (
-              <div className="flex items-center justify-between bg-zinc-50/70 px-4 py-2.5 text-xs dark:bg-zinc-800/40">
-                <span className="text-zinc-500 dark:text-zinc-400">Koordinat tersimpan</span>
-                <span className="font-mono text-zinc-700 dark:text-zinc-300">
+              <p className="mt-2 text-xs text-zinc-500">
+                Koordinat tersimpan:{" "}
+                <span className="font-mono text-zinc-700">
                   {lat.toFixed(6)}, {lng.toFixed(6)}
                 </span>
-              </div>
+              </p>
             )}
+            {locationError && <p className={errorClass}>{locationError}</p>}
           </div>
-          {locationError && (
-            <p className="mt-1.5 px-1 text-xs text-red-600 dark:text-red-400">{locationError}</p>
+
+          {errors.submit && (
+            <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">
+              {errors.submit}
+            </div>
           )}
-        </div>
 
-        {errors.submit && (
-          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300">
-            {errors.submit}
+          {/* Tombol Aksi */}
+          <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-zinc-800 disabled:opacity-70 shadow-sm cursor-pointer"
+            >
+              {loading ? (
+                <>
+                  <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                  </svg>
+                  <span>Menyimpan...</span>
+                </>
+              ) : (
+                <>
+                  <span>{mode === "create" ? "Simpan Produk" : "Simpan Perubahan"}</span>
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => router.push("/jual")}
+              className="w-full sm:w-auto rounded-xl border border-zinc-300 px-6 py-3.5 text-sm font-medium text-zinc-800 hover:bg-zinc-100 transition-colors cursor-pointer"
+            >
+              Batal
+            </button>
           </div>
-        )}
+        </form>
+      </div>
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="h-11 w-full rounded-xl bg-blue-600 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-700 disabled:opacity-60 cursor-pointer"
-        >
-          {loading
-            ? "Menyimpan..."
-            : mode === "create"
-              ? "Simpan Produk"
-              : "Simpan Perubahan"}
-        </button>
-      </form>
-
-    <MapPickerModal
-      isOpen={mapModalOpen}
-      onClose={() => setMapModalOpen(false)}
-      initialLat={lat}
-      initialLng={lng}
-      onSelectLocation={(newLat, newLng) => {
-        setLat(newLat);
-        setLng(newLng);
-        setLocationError(null);
-      }}
-    />
-  </>
+      <MapPickerModal
+        isOpen={mapModalOpen}
+        onClose={() => setMapModalOpen(false)}
+        initialLat={lat}
+        initialLng={lng}
+        onSelectLocation={(newLat, newLng) => {
+          setLat(newLat);
+          setLng(newLng);
+          setLocationError(null);
+        }}
+      />
+    </>
   );
 }

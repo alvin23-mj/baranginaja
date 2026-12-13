@@ -75,15 +75,16 @@ export function PhotoPicker({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-sm font-medium text-zinc-950 dark:text-zinc-50">
-        Foto produk (maks. {MAX_PHOTOS_PER_PRODUCT})
+      <span className="block text-sm font-medium text-zinc-700">
+        Foto Produk <span className="text-rose-500">*</span>{" "}
+        <span className="font-normal text-zinc-400">(maks. {MAX_PHOTOS_PER_PRODUCT})</span>
       </span>
 
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
         {existingUrls.map((url) => (
           <div
             key={url}
-            className="relative aspect-square overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800"
+            className="relative aspect-square overflow-hidden rounded-xl border border-zinc-300"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={url} alt="" className="h-full w-full object-cover" />
@@ -101,7 +102,7 @@ export function PhotoPicker({
         {newFiles.map((file, index) => (
           <div
             key={`${file.name}-${index}`}
-            className="relative aspect-square overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800"
+            className="relative aspect-square overflow-hidden rounded-xl border border-zinc-300"
           >
             {previewUrls[index] && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -126,7 +127,7 @@ export function PhotoPicker({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="flex aspect-square flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-zinc-300 text-xs text-zinc-500 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-900"
+            className="flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-zinc-300 bg-white text-xs text-zinc-500 transition-colors hover:border-zinc-900 hover:text-zinc-900 cursor-pointer"
           >
             <span className="text-xl leading-none">+</span>
             Tambah foto
@@ -143,12 +144,12 @@ export function PhotoPicker({
         onChange={(e) => handleFilesSelected(e.target.files)}
       />
 
-      <p className="text-xs text-zinc-500 dark:text-zinc-400">
+      <p className="text-xs text-zinc-400">
         Format JPG/PNG/WEBP, maks. {MAX_PHOTO_SIZE_BYTES / (1024 * 1024)}MB per foto.
       </p>
 
       {(pickError || error) && (
-        <p className="text-sm text-red-600 dark:text-red-400">{pickError ?? error}</p>
+        <p className="text-xs text-rose-600">{pickError ?? error}</p>
       )}
     </div>
   );
