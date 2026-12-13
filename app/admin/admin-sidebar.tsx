@@ -93,9 +93,8 @@ export function AdminSidebar({ adminName, adminEmail }: AdminSidebarProps) {
       exact: true,
       icon: (active) => (
         <svg
-          className={`h-5 w-5 transition-colors ${
-            active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100"
-          }`}
+          className={`h-5 w-5 transition-colors ${active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100"
+            }`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -114,9 +113,8 @@ export function AdminSidebar({ adminName, adminEmail }: AdminSidebarProps) {
       href: "/admin/users",
       icon: (active) => (
         <svg
-          className={`h-5 w-5 transition-colors ${
-            active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100"
-          }`}
+          className={`h-5 w-5 transition-colors ${active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100"
+            }`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -135,9 +133,8 @@ export function AdminSidebar({ adminName, adminEmail }: AdminSidebarProps) {
       href: "/admin/products",
       icon: (active) => (
         <svg
-          className={`h-5 w-5 transition-colors ${
-            active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100"
-          }`}
+          className={`h-5 w-5 transition-colors ${active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100"
+            }`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -156,9 +153,8 @@ export function AdminSidebar({ adminName, adminEmail }: AdminSidebarProps) {
       href: "/admin/logs",
       icon: (active) => (
         <svg
-          className={`h-5 w-5 transition-colors ${
-            active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100"
-          }`}
+          className={`h-5 w-5 transition-colors ${active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100"
+            }`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -180,9 +176,8 @@ export function AdminSidebar({ adminName, adminEmail }: AdminSidebarProps) {
       href: "/admin/order",
       icon: (active) => (
         <svg
-          className={`h-5 w-5 transition-colors ${
-            active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100"
-          }`}
+          className={`h-5 w-5 transition-colors ${active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100"
+            }`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -201,9 +196,8 @@ export function AdminSidebar({ adminName, adminEmail }: AdminSidebarProps) {
       href: "/admin/payout",
       icon: (active) => (
         <svg
-          className={`h-5 w-5 transition-colors ${
-            active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100"
-          }`}
+          className={`h-5 w-5 transition-colors ${active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100"
+            }`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -233,11 +227,10 @@ export function AdminSidebar({ adminName, adminEmail }: AdminSidebarProps) {
               <Link
                 key={item.href + item.label}
                 href={item.href}
-                className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                  active
+                className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${active
                     ? "bg-zinc-200/80 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100 font-medium"
                     : "text-zinc-600 hover:bg-zinc-100/80 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100 font-normal"
-                }`}
+                  }`}
               >
                 {item.icon(active)}
                 <span>{item.label}</span>
@@ -260,11 +253,10 @@ export function AdminSidebar({ adminName, adminEmail }: AdminSidebarProps) {
               <Link
                 key={item.href + item.label}
                 href={item.href}
-                className={`group flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                  active
+                className={`group flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${active
                     ? "bg-zinc-200/80 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100 font-medium"
                     : "text-zinc-600 hover:bg-zinc-100/80 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100 font-normal"
-                }`}
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   {item.icon(active)}
@@ -277,11 +269,10 @@ export function AdminSidebar({ adminName, adminEmail }: AdminSidebarProps) {
                       <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
                     </span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                        active
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${active
                           ? "bg-rose-500 text-white dark:bg-rose-600 dark:text-white"
                           : "bg-rose-500/15 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400 border border-rose-200 dark:border-rose-900/40"
-                      }`}
+                        }`}
                     >
                       {pendingCount}
                     </span>
