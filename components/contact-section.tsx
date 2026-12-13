@@ -48,7 +48,7 @@ export function ContactSection() {
 
   return (
     <section id="hubungi-kami" className="w-full bg-[#f0f0f0] py-10 sm:py-20 lg:py-24">
-      <div className="w-full px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-3xl bg-white border border-zinc-200/80 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12">
 

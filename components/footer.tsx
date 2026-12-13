@@ -18,7 +18,7 @@ export function Footer() {
   return (
     <footer className="w-full bg-[#111111] text-zinc-300 mt-auto relative overflow-hidden">
       {/* Konten Utama Footer */}
-      <div className="w-full px-4 sm:px-6 lg:px-10 pt-6 pb-12 lg:pb-16 relative z-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-12 lg:pb-16 relative z-10">
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-10">
           {/* Kolom 1: Branding & Info */}
           <div className="col-span-2 sm:col-span-2 lg:col-span-2 space-y-4">

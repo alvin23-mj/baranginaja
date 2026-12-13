@@ -77,7 +77,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       {/* ========================================================================= */}
       {/* 4. SECTION: PRODUK TERBARU DI SURABAYA (8 CARDS)                          */}
       {/* ========================================================================= */}
-      <section className="w-full px-4 sm:px-6 lg:px-10 pt-12 sm:pt-16 lg:pt-20 pb-16 lg:pb-24">
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-20 pb-16 lg:pb-24">
         {/* Section Header */}
         <div className="mb-6 sm:mb-8 flex items-baseline justify-between gap-4">
           <h2 className="text-2xl sm:text-3xl font-normal tracking-tight text-zinc-950 dark:text-zinc-50">

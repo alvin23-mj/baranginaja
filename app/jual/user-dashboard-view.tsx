@@ -158,7 +158,7 @@ export function UserDashboardView({
     <>
       {/* ─── Hero Section ─── */}
       <section className="w-full bg-zinc-950 text-white">
-        <div className="w-full px-4 sm:px-6 lg:px-10 py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <p className="text-sm font-normal text-zinc-400 tracking-wide uppercase mb-3">
             Akun Saya
           </p>
@@ -179,7 +179,7 @@ export function UserDashboardView({
 
       {/* ─── Tab Navigation (Pills) ─── */}
       <div className="sticky top-[64px] z-20 bg-[#f0f0f0] dark:bg-[#0e0e10] border-b border-zinc-200 dark:border-zinc-800">
-        <div className="w-full px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav className="flex gap-1 overflow-x-auto -mb-px py-0 scrollbar-hide" aria-label="Navigasi akun">
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -213,7 +213,7 @@ export function UserDashboardView({
       </div>
 
       {/* ─── Tab Content ─── */}
-      <div className="w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-10 lg:py-12">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
 
         {/* ── TAB: Ringkasan ── */}
         {activeTab === "ringkasan" && (

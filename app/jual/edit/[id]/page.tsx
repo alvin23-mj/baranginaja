@@ -33,7 +33,7 @@ export default async function EditProdukPage({
     .order("nama_kategori", { ascending: true });
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
+    <div className="mx-auto w-full max-w-xl px-4 py-8 sm:py-10">
       <Link
         href="/jual"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 mb-5 transition-colors"

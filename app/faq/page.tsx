@@ -71,7 +71,7 @@ export default function FaqPage() {
 
   return (
     <main className="flex-1 bg-[#f0f0f0] text-zinc-900">
-      <div className="w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-20 lg:py-28 space-y-12 sm:space-y-24 lg:space-y-32">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-20 lg:py-28 space-y-12 sm:space-y-24 lg:space-y-32">
         {/* Header Editorial Title */}
         <section className="text-center max-w-4xl lg:max-w-5xl mx-auto space-y-6 sm:space-y-8">
           <h1

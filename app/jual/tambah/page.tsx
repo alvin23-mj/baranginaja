@@ -35,7 +35,7 @@ export default async function TambahProdukPage() {
     <div className="w-full bg-[#f0f0f0] dark:bg-[#0e0e10]">
       {/* ─── Hero Section (Senada dengan Beranda & Dashboard) ─── */}
       <section className="w-full bg-zinc-950 text-white">
-        <div className="w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-14 lg:py-16">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
           <Link
             href="/jual"
             className="mb-5 inline-flex items-center gap-1.5 text-sm font-normal text-zinc-400 transition-colors hover:text-white"
@@ -65,7 +65,7 @@ export default async function TambahProdukPage() {
       </section>
 
       {/* ─── Main Content: Form + Panduan Singkat ─── */}
-      <section className="w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-12 lg:py-14">
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           {/* Kolom Kiri: Form Produk */}
           <div className="lg:col-span-7 xl:col-span-8">
