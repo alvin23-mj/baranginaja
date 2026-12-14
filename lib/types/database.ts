@@ -104,6 +104,15 @@ export type OrderStatus =
   | "Selesai"
   | "Dibatalkan";
 
+export interface CourierRow {
+  id: string;
+  nama_kurir: string;
+  no_hp: string;
+  area_tugas: string | null;
+  aktif: boolean;
+  created_at: string;
+}
+
 // Assumed schema — no migration/types existed for this table yet.
 // Adjust table/column names here if the real `orders` schema differs.
 export interface OrderRow {
@@ -119,6 +128,10 @@ export interface OrderRow {
   hold_expires_at: string | null;
   dikonfirmasi_diterima_at: string | null;
   admin_id: string | null;
+  kurir_id?: string | null;
+  kurir_nama?: string | null;
+  kurir_no_hp?: string | null;
+  kurir_ditugaskan_at?: string | null;
   created_at: string;
   paid_at: string | null;
   completed_at: string | null;

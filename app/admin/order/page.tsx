@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/supabase/guards";
 import { expireHoldIfNeeded } from "@/lib/orders";
+import { DEFAULT_PRESET_COURIERS, fetchCouriersSafe } from "@/lib/couriers";
 import {
   OrderManagementView,
   AdminOrderListItemFull,
@@ -13,10 +14,16 @@ export default async function AdminOrderManagementPage() {
   const supabase = await createClient();
   const { user } = await requireAdmin(supabase, "/admin/order");
 
-  const { data: ordersData, error } = await supabase
-    .from("orders")
-    .select(ORDER_SELECT)
-    .order("created_at", { ascending: false });
+  const [
+    { data: ordersData, error },
+    { couriers, tableMissing },
+  ] = await Promise.all([
+    supabase
+      .from("orders")
+      .select(ORDER_SELECT)
+      .order("created_at", { ascending: false }),
+    fetchCouriersSafe(supabase),
+  ]);
 
   if (error) {
     console.error(
@@ -39,9 +46,14 @@ export default async function AdminOrderManagementPage() {
     );
   }
 
+  const initialCouriers =
+    tableMissing && couriers.length === 0 ? DEFAULT_PRESET_COURIERS : couriers;
+
   return (
     <OrderManagementView
       initialOrders={rawOrders}
+      initialCouriers={initialCouriers}
+      initialCourierTableMissing={tableMissing}
       adminId={user.id}
     />
   );

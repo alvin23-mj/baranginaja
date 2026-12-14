@@ -9,10 +9,11 @@ import {
   expireHoldIfNeeded,
 } from "@/lib/orders";
 import type { AdminOrderDetail } from "@/lib/types/database";
+import { DEFAULT_PRESET_COURIERS, fetchCouriersSafe } from "@/lib/couriers";
 import { AdminOrderActions } from "./admin-order-actions";
 
 const ORDER_SELECT =
-  "*, product:products(id, nama_barang, foto_urls, berat_kg, harga_input, seller:users(id, nama_lengkap, no_hp)), buyer:users!buyer_id(id, nama_lengkap, no_hp)";
+  "*, product:products(id, nama_barang, foto_urls, berat_kg, harga_input, seller:users(id, nama_lengkap, no_hp, alamat_kos)), buyer:users!buyer_id(id, nama_lengkap, no_hp, alamat_kos)";
 
 export default async function AdminOrderDetailPage({
   params,
@@ -21,15 +22,21 @@ export default async function AdminOrderDetailPage({
   const supabase = await createClient();
   const { user } = await requireAdmin(supabase, `/admin/order/${orderId}`);
 
-  const { data: orderData } = await supabase
-    .from("orders")
-    .select(ORDER_SELECT)
-    .eq("id", orderId)
-    .single();
+  const [{ data: orderData }, { couriers, tableMissing }] = await Promise.all([
+    supabase
+      .from("orders")
+      .select(ORDER_SELECT)
+      .eq("id", orderId)
+      .single(),
+    fetchCouriersSafe(supabase),
+  ]);
 
   if (!orderData) {
     notFound();
   }
+
+  const availableCouriers =
+    tableMissing && couriers.length === 0 ? DEFAULT_PRESET_COURIERS : couriers;
 
   const order = await expireHoldIfNeeded(
     supabase,
@@ -40,10 +47,10 @@ export default async function AdminOrderDetailPage({
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-10">
       <Link
-        href="/admin"
+        href="/admin/order"
         className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
       >
-        ← Kembali ke Dashboard Order
+        ← Kembali ke Kelola Order
       </Link>
 
       <h1 className="mb-6 text-2xl font-semibold text-zinc-950 dark:text-zinc-50">
@@ -107,14 +114,24 @@ export default async function AdminOrderDetailPage({
             </p>
           </div>
           {order.opsi_pengiriman === "kurir" && (
-            <div>
-              <p className="text-zinc-500 dark:text-zinc-400">Jarak / Ongkir</p>
-              <p className="font-medium text-zinc-950 dark:text-zinc-50">
-                {order.jarak_km != null ? `${order.jarak_km.toFixed(2)} km` : "-"}
-                {" → "}
-                {order.ongkir != null ? formatRupiah(order.ongkir) : "-"}
-              </p>
-            </div>
+            <>
+              <div>
+                <p className="text-zinc-500 dark:text-zinc-400">Jarak / Ongkir</p>
+                <p className="font-medium text-zinc-950 dark:text-zinc-50">
+                  {order.jarak_km != null ? `${order.jarak_km.toFixed(2)} km` : "-"}
+                  {" → "}
+                  {order.ongkir != null ? formatRupiah(order.ongkir) : "-"}
+                </p>
+              </div>
+              <div>
+                <p className="text-zinc-500 dark:text-zinc-400">Kurir Bertugas</p>
+                <p className="font-medium text-zinc-950 dark:text-zinc-50">
+                  {order.kurir_nama
+                    ? `${order.kurir_nama} (${order.kurir_no_hp || "-"})`
+                    : "Belum Ditugaskan"}
+                </p>
+              </div>
+            </>
           )}
         </div>
 
@@ -139,7 +156,11 @@ export default async function AdminOrderDetailPage({
           </p>
         </div>
 
-        <AdminOrderActions order={order} adminId={user.id} />
+        <AdminOrderActions
+          order={order}
+          adminId={user.id}
+          couriers={availableCouriers}
+        />
       </div>
     </div>
   );

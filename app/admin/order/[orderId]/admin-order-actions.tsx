@@ -9,8 +9,9 @@ import {
 } from "@/lib/supabase/storage";
 import { ORDER_STATUS_LABEL, nextShippingStatus } from "@/lib/orders";
 import { createPayoutIfNeeded } from "@/lib/payouts";
-import type { AdminOrderDetail } from "@/lib/types/database";
+import type { AdminOrderDetail, CourierRow } from "@/lib/types/database";
 import { Toast } from "@/components/toast";
+import { CourierAssignBox } from "../courier-assign-box";
 
 function extensionForMime(type: string): string {
   if (type === "image/png") return "png";
@@ -23,9 +24,11 @@ type BuktiMode = "upload" | "manual";
 export function AdminOrderActions({
   order,
   adminId,
+  couriers = [],
 }: {
   order: AdminOrderDetail;
   adminId: string;
+  couriers?: CourierRow[];
 }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -257,13 +260,62 @@ export function AdminOrderActions({
     router.refresh();
   }
 
-  if (!canKonfirmasiPembayaran && !nextShipping && !canBatalkan) {
+  const canAssignCourier =
+    order.opsi_pengiriman === "kurir" && order.status !== "Dibatalkan";
+
+  if (!canKonfirmasiPembayaran && !nextShipping && !canBatalkan && !canAssignCourier) {
     return null;
   }
+
+  const sellerWithAddress = order.product?.seller as
+    | (NonNullable<AdminOrderDetail["product"]>["seller"] & {
+        alamat_kos?: string | null;
+      })
+    | null
+    | undefined;
+  const buyerWithAddress = order.buyer as
+    | (AdminOrderDetail["buyer"] & { alamat_kos?: string | null })
+    | null
+    | undefined;
 
   return (
     <div className="flex flex-col gap-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
       <p className="font-medium text-zinc-950 dark:text-zinc-50">Aksi Admin</p>
+
+      {canAssignCourier && (
+        <div className="rounded-lg border border-zinc-200 p-3 dark:border-zinc-800">
+          <p className="text-sm font-medium text-zinc-950 dark:text-zinc-50">
+            Penugasan Kurir Pengiriman
+          </p>
+          <CourierAssignBox
+            orderId={order.id}
+            orderStatus={order.status}
+            adminId={adminId}
+            couriers={couriers}
+            assignedCourierId={order.kurir_id}
+            assignedCourierName={order.kurir_nama}
+            assignedCourierPhone={order.kurir_no_hp}
+            assignedAt={order.kurir_ditugaskan_at}
+            whatsappContext={{
+              namaBarang: order.product?.nama_barang || "Barang",
+              sellerName: sellerWithAddress?.nama_lengkap || "Penjual",
+              sellerPhone: sellerWithAddress?.no_hp || "-",
+              sellerAddress: sellerWithAddress?.alamat_kos || "Surabaya",
+              buyerName: buyerWithAddress?.nama_lengkap || "Pembeli",
+              buyerPhone: buyerWithAddress?.no_hp || "-",
+              buyerAddress: buyerWithAddress?.alamat_kos || "Surabaya",
+              ongkir: order.ongkir,
+              jarakKm: order.jarak_km,
+            }}
+            onAssigned={(updates) => {
+              setToastMessage(
+                `Kurir "${updates.kurir_nama}" berhasil ditugaskan.`
+              );
+              router.refresh();
+            }}
+          />
+        </div>
+      )}
 
       {canKonfirmasiPembayaran && (
         <div className="flex flex-col gap-3 rounded-lg border border-zinc-200 p-3 dark:border-zinc-800">

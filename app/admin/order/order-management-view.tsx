@@ -5,10 +5,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { formatRupiah, calculateHargaJual } from "@/lib/pricing";
 import { ORDER_STATUS_LABEL, ORDER_STATUS_CLASS } from "@/lib/orders";
-import type { OrderStatus } from "@/lib/types/database";
+import type { CourierRow, OrderStatus } from "@/lib/types/database";
 import { createClient } from "@/lib/supabase/client";
 import { createPayoutIfNeeded } from "@/lib/payouts";
 import { OrderCountdownBadge } from "@/components/order-countdown-badge";
+import { Toast } from "@/components/toast";
+import { CourierAssignBox } from "./courier-assign-box";
+import { CourierManagementModal } from "./courier-management-modal";
 
 function LiveClock() {
   const [time, setTime] = useState("");
@@ -75,6 +78,10 @@ export interface AdminOrderListItemFull {
   bukti_bayar_url: string | null;
   hold_expires_at: string | null;
   dikonfirmasi_diterima_at: string | null;
+  kurir_id?: string | null;
+  kurir_nama?: string | null;
+  kurir_no_hp?: string | null;
+  kurir_ditugaskan_at?: string | null;
   created_at: string;
   paid_at: string | null;
   completed_at: string | null;
@@ -84,6 +91,8 @@ export interface AdminOrderListItemFull {
 
 interface OrderManagementViewProps {
   initialOrders: AdminOrderListItemFull[];
+  initialCouriers: CourierRow[];
+  initialCourierTableMissing?: boolean;
   adminId: string;
 }
 
@@ -101,17 +110,28 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 export function OrderManagementView({
   initialOrders,
+  initialCouriers,
+  initialCourierTableMissing = false,
   adminId,
 }: OrderManagementViewProps) {
   const router = useRouter();
   const [orders, setOrders] = useState<AdminOrderListItemFull[]>(initialOrders);
+  const [couriers, setCouriers] = useState<CourierRow[]>(initialCouriers);
+  const [courierTableMissing, setCourierTableMissing] = useState(
+    initialCourierTableMissing
+  );
+  const [courierModalOpen, setCourierModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("all");
+  const [shippingFilter, setShippingFilter] = useState<
+    "all" | "kurir" | "needs_courier" | "cod"
+  >("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortBy, setSortBy] = useState<"terbaru" | "terlama" | "tertinggi">("terbaru");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [updatingOrderId, setUpdatingOrderId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [selectedPrintOrder, setSelectedPrintOrder] = useState<AdminOrderListItemFull | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const itemsPerPage = 8;
 
@@ -120,6 +140,11 @@ export function OrderManagementView({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setOrders(initialOrders);
   }, [initialOrders]);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCouriers(initialCouriers);
+  }, [initialCouriers]);
 
   // Memoized counts for tabs
   const {
@@ -131,6 +156,8 @@ export function OrderManagementView({
     countSelesai,
     countDibatalkan,
     countSelesaiHariIni,
+    countKurir,
+    countNeedsCourier,
   } = useMemo(() => {
     const today = new Date();
     let pending = 0;
@@ -140,8 +167,21 @@ export function OrderManagementView({
     let selesai = 0;
     let dibatalkan = 0;
     let selesaiHariIni = 0;
+    let kurir = 0;
+    let needsCourier = 0;
 
     orders.forEach((o) => {
+      if (o.opsi_pengiriman === "kurir") {
+        kurir++;
+        if (
+          !o.kurir_nama &&
+          o.status !== "Dibatalkan" &&
+          o.status !== "Selesai"
+        ) {
+          needsCourier++;
+        }
+      }
+
       if (o.status === "Menunggu Pembayaran") pending++;
       else if (o.status === "Dibayar") dibayar++;
       else if (o.status === "Dijemput") dijemput++;
@@ -171,6 +211,8 @@ export function OrderManagementView({
       countSelesai: selesai,
       countDibatalkan: dibatalkan,
       countSelesaiHariIni: selesaiHariIni,
+      countKurir: kurir,
+      countNeedsCourier: needsCourier,
     };
   }, [orders]);
 
@@ -180,6 +222,21 @@ export function OrderManagementView({
       if (activeTab !== "all" && order.status !== activeTab) {
         return false;
       }
+      if (shippingFilter === "kurir" && order.opsi_pengiriman !== "kurir") {
+        return false;
+      }
+      if (shippingFilter === "cod" && order.opsi_pengiriman !== "cod") {
+        return false;
+      }
+      if (
+        shippingFilter === "needs_courier" &&
+        (order.opsi_pengiriman !== "kurir" ||
+          Boolean(order.kurir_nama) ||
+          order.status === "Dibatalkan" ||
+          order.status === "Selesai")
+      ) {
+        return false;
+      }
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const orderId = order.id.toLowerCase();
@@ -187,12 +244,14 @@ export function OrderManagementView({
         const namaBuyer = order.buyer?.nama_lengkap?.toLowerCase() ?? "";
         const namaSeller = order.product?.seller?.nama_lengkap?.toLowerCase() ?? "";
         const noHpBuyer = order.buyer?.no_hp?.toLowerCase() ?? "";
+        const namaKurir = order.kurir_nama?.toLowerCase() ?? "";
         return (
           orderId.includes(q) ||
           namaBarang.includes(q) ||
           namaBuyer.includes(q) ||
           namaSeller.includes(q) ||
-          noHpBuyer.includes(q)
+          noHpBuyer.includes(q) ||
+          namaKurir.includes(q)
         );
       }
       return true;
@@ -207,7 +266,7 @@ export function OrderManagementView({
       }
       return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
     });
-  }, [orders, activeTab, searchQuery, sortBy]);
+  }, [orders, activeTab, shippingFilter, searchQuery, sortBy]);
 
   // Pagination
   const totalPages = Math.ceil(filteredOrders.length / itemsPerPage) || 1;
@@ -310,6 +369,8 @@ export function OrderManagementView({
       "No HP Pembeli",
       "Penjual",
       "Opsi Pengiriman",
+      "Kurir Bertugas",
+      "No HP Kurir",
       "Ongkir",
       "Total Tagihan",
       "Status",
@@ -323,6 +384,8 @@ export function OrderManagementView({
       `"${o.buyer?.no_hp || "-"}"`,
       `"${o.product?.seller?.nama_lengkap?.replace(/"/g, '""') || "-"}"`,
       o.opsi_pengiriman === "cod" ? "COD / Ambil Sendiri" : "Kurir Platform",
+      `"${o.kurir_nama?.replace(/"/g, '""') || "-"}"`,
+      `"${o.kurir_no_hp || "-"}"`,
       o.ongkir || 0,
       o.total_harga,
       o.status,
@@ -397,8 +460,8 @@ export function OrderManagementView({
         </div>
       </div>
 
-      {/* ---- Top 2 Summary Stat Cards ---- */}
-      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2 max-w-xl">
+      {/* ---- Top 3 Summary Stat Cards ---- */}
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3 max-w-3xl">
         {/* Card 1: SEMUA PESANAN */}
         <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-4 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
           <div>
@@ -432,6 +495,38 @@ export function OrderManagementView({
             </svg>
           </div>
         </div>
+
+        {/* Card 3: PERLU TUGAS KURIR */}
+        <button
+          suppressHydrationWarning
+          type="button"
+          onClick={() => {
+            setShippingFilter((prev) =>
+              prev === "needs_courier" ? "all" : "needs_courier"
+            );
+            setActiveTab("all");
+            setCurrentPage(1);
+          }}
+          className={`flex items-center justify-between rounded-xl border p-4 text-left shadow-2xs transition-all ${
+            shippingFilter === "needs_courier"
+              ? "border-amber-500 bg-amber-50/70 ring-1 ring-amber-500 dark:border-amber-500 dark:bg-amber-950/30"
+              : "border-zinc-200 bg-white hover:border-amber-300 dark:border-zinc-800 dark:bg-zinc-900"
+          }`}
+        >
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              PERLU TUGAS KURIR
+            </span>
+            <p className="mt-1 text-2xl font-black text-zinc-950 dark:text-zinc-50">
+              {countNeedsCourier}
+            </p>
+          </div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400">
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+            </svg>
+          </div>
+        </button>
       </div>
 
       {/* ---- Status Filter Tabs & Controls Row ---- */}
@@ -572,8 +667,27 @@ export function OrderManagementView({
           </button>
         </div>
 
-        {/* Right Sort & Export */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Right Sort, Kurir Manager & Export */}
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <select
+            suppressHydrationWarning
+            value={shippingFilter}
+            onChange={(e) => {
+              setShippingFilter(
+                e.target.value as "all" | "kurir" | "needs_courier" | "cod"
+              );
+              setCurrentPage(1);
+            }}
+            className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-950 shadow-2xs focus:border-zinc-500 focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+          >
+            <option value="all">Pengiriman: Semua ({countAll})</option>
+            <option value="needs_courier">
+              Perlu Tugas Kurir ({countNeedsCourier})
+            </option>
+            <option value="kurir">Diantar Kurir ({countKurir})</option>
+            <option value="cod">COD / Ambil Sendiri</option>
+          </select>
+
           <select
             suppressHydrationWarning
             value={sortBy}
@@ -584,6 +698,18 @@ export function OrderManagementView({
             <option value="terlama">Urutkan: Waktu Terlama</option>
             <option value="tertinggi">Urutkan: Total Tagihan</option>
           </select>
+
+          <button
+            suppressHydrationWarning
+            type="button"
+            onClick={() => setCourierModalOpen(true)}
+            className="flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 shadow-2xs hover:bg-indigo-100 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300 dark:hover:bg-indigo-950/70"
+          >
+            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Kelola Kurir
+          </button>
 
           <button
             suppressHydrationWarning
@@ -679,6 +805,20 @@ export function OrderManagementView({
                     <span className="rounded-md border border-zinc-200 bg-white px-2 py-0.5 text-[11px] font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                       {order.opsi_pengiriman === "kurir" ? "Kurir Instan" : "Ambil Sendiri"}
                     </span>
+
+                    {order.opsi_pengiriman === "kurir" &&
+                      order.status !== "Dibatalkan" &&
+                      (order.kurir_nama ? (
+                        <span className="rounded-md bg-indigo-500/10 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300">
+                          Kurir: {order.kurir_nama}
+                        </span>
+                      ) : (
+                        order.status !== "Selesai" && (
+                          <span className="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-950/50 dark:text-amber-300">
+                            Belum Ada Kurir
+                          </span>
+                        )
+                      ))}
                   </div>
 
                   {/* Total Tagihan */}
@@ -830,6 +970,50 @@ export function OrderManagementView({
                           {buyer?.alamat_kos || buyer?.kampus?.nama_kampus || buyer?.kecamatan?.nama_kecamatan || "Alamat Pembeli"}
                         </p>
                       </div>
+
+                      {order.opsi_pengiriman === "kurir" && (
+                        <CourierAssignBox
+                          orderId={order.id}
+                          orderStatus={order.status}
+                          adminId={adminId}
+                          couriers={couriers}
+                          assignedCourierId={order.kurir_id}
+                          assignedCourierName={order.kurir_nama}
+                          assignedCourierPhone={order.kurir_no_hp}
+                          assignedAt={order.kurir_ditugaskan_at}
+                          whatsappContext={{
+                            namaBarang: product?.nama_barang || "Barang",
+                            sellerName: seller?.nama_lengkap || "Penjual",
+                            sellerPhone: seller?.no_hp || "-",
+                            sellerAddress:
+                              seller?.alamat_kos ||
+                              seller?.kampus?.nama_kampus ||
+                              seller?.kecamatan?.nama_kecamatan ||
+                              "Lokasi Seller",
+                            buyerName: buyer?.nama_lengkap || "Pembeli",
+                            buyerPhone: buyer?.no_hp || "-",
+                            buyerAddress:
+                              buyer?.alamat_kos ||
+                              buyer?.kampus?.nama_kampus ||
+                              buyer?.kecamatan?.nama_kecamatan ||
+                              "Alamat Pembeli",
+                            ongkir: order.ongkir,
+                            jarakKm: order.jarak_km,
+                          }}
+                          onAssigned={(updates) => {
+                            setOrders((prev) =>
+                              prev.map((o) =>
+                                o.id === order.id ? { ...o, ...updates } : o
+                              )
+                            );
+                            setToastMessage(
+                              `Kurir "${updates.kurir_nama}" berhasil ditugaskan.`
+                            );
+                            router.refresh();
+                          }}
+                          onSchemaMissing={() => setCourierTableMissing(true)}
+                        />
+                      )}
                     </div>
 
                     <div className="mt-3 pt-2 border-t border-zinc-200/60 dark:border-zinc-800/60 text-[11px] text-emerald-600 font-medium dark:text-emerald-400 flex items-center gap-1">
@@ -1017,6 +1201,16 @@ export function OrderManagementView({
                 <span className="font-bold text-[10px] uppercase text-zinc-400 block">ISl PAKET:</span>
                 <p className="font-bold">{selectedPrintOrder.product?.nama_barang}</p>
                 <p className="text-zinc-500 mt-1">Metode: {selectedPrintOrder.opsi_pengiriman === "kurir" ? "Kurir Instan Platform" : "COD / Ambil Sendiri"}</p>
+                {selectedPrintOrder.opsi_pengiriman === "kurir" && (
+                  <p className="text-zinc-700 dark:text-zinc-300 mt-1">
+                    Kurir Bertugas:{" "}
+                    <strong>
+                      {selectedPrintOrder.kurir_nama
+                        ? `${selectedPrintOrder.kurir_nama} (${selectedPrintOrder.kurir_no_hp || "-"})`
+                        : "Belum Ditugaskan"}
+                    </strong>
+                  </p>
+                )}
               </div>
             </div>
 
@@ -1042,6 +1236,20 @@ export function OrderManagementView({
             </div>
           </div>
         </div>
+      )}
+
+      {/* ---- Kelola Daftar Kurir Modal ---- */}
+      <CourierManagementModal
+        open={courierModalOpen}
+        onClose={() => setCourierModalOpen(false)}
+        couriers={couriers}
+        tableMissing={courierTableMissing}
+        onCouriersChange={setCouriers}
+        onTableMissingChange={setCourierTableMissing}
+      />
+
+      {toastMessage && (
+        <Toast message={toastMessage} onDismiss={() => setToastMessage(null)} />
       )}
     </div>
   );
