@@ -29,7 +29,6 @@ export function NavbarClient({
   isSeller,
   districtName,
   campusName,
-  categories = [],
 }: NavbarClientProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -478,134 +477,167 @@ export function NavbarClient({
                 onMouseLeave={handleDropdownBarMouseLeave}
                 className="absolute right-0 top-full pt-3 z-50"
               >
-                <div className="w-[600px] max-w-[calc(100vw-2rem)] rounded-2xl border border-zinc-200/70 bg-white px-9 pt-8 pb-6 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.13)]">
-                  <div className="flex items-start justify-between gap-10">
-                    {/* Kolom Kiri: Ulasan, Hubungi Kami, Beri Semangat */}
-                    <div className="flex flex-col gap-6">
-                      <Link
-                        href="/ulasan"
-                        onClick={closeDropdowns}
-                        className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
-                      >
-                        <svg
-                          className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={1.6}
-                        >
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
-                        </svg>
-                        <div>
-                          <p className="text-[15px] font-medium leading-snug text-zinc-900">
-                            Rating Kepuasan
-                          </p>
-                          <p className="mt-1.5 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
-                            Bagikan ulasan pengalamanmu di BaranginAja
-                          </p>
-                        </div>
-                      </Link>
-
-                      <Link
-                        href="/#hubungi-kami"
-                        onClick={closeDropdowns}
-                        className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
-                      >
-                        <svg
-                          className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={1.6}
-                        >
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 4v-4z" />
-                        </svg>
-                        <div>
-                          <div className="flex items-center gap-2.5">
-                            <p className="text-[15px] font-medium leading-snug text-zinc-900">
-                              Hubungi Kami
-                            </p>
-                            <span className="inline-flex items-center rounded-lg border border-amber-400 bg-amber-100 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-800 shadow-xs whitespace-nowrap">
-                              WhatsApp
-                            </span>
-                          </div>
-                          <p className="mt-1.5 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
-                            Kirim pesan langsung atau chat tim bantuan
-                          </p>
-                        </div>
-                      </Link>
-
-                      <a
-                        href="https://saweria.co"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={closeDropdowns}
-                        className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
-                      >
-                        <svg
-                          className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={1.6}
-                        >
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                        </svg>
-                        <div>
-                          <p className="text-[15px] font-medium leading-snug text-zinc-900">
-                            Beri Semangat
-                          </p>
-                          <p className="mt-1.5 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
-                            Dukung pengembangan platform kampus Surabaya
-                          </p>
-                        </div>
-                      </a>
-                    </div>
-
-                    {/* Kolom Kanan: Kategori Pilihan */}
-                    <div className="flex flex-col gap-4 pt-0.5 shrink-0">
-                      {(categories.length > 0
-                        ? categories.slice(0, 4).map((cat) => ({
-                            href: `/produk?kategori=${encodeURIComponent(cat.id)}`,
-                            label: cat.nama_kategori,
-                          }))
-                        : [
-                            { href: "/produk", label: "Elektronik & Gadget" },
-                            { href: "/produk", label: "Perabot & Kos" },
-                            { href: "/produk", label: "Buku & Kuliah" },
-                            { href: "/produk", label: "Hobi & Olahraga" },
-                          ]
-                      ).map((catLink) => (
-                        <Link
-                          key={catLink.label}
-                          href={catLink.href}
-                          onClick={closeDropdowns}
-                          className="inline-flex items-center whitespace-nowrap text-[15px] font-medium text-zinc-900 transition-opacity hover:opacity-70"
-                        >
-                          <span>{catLink.label}</span>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Footer Dropdown */}
-                  <div className="mt-7 border-t border-zinc-200/80 pt-5">
+                <div className="w-[390px] max-w-[calc(100vw-2rem)] rounded-2xl border border-zinc-200/70 bg-white px-8 pt-8 pb-5 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.13)]">
+                  <div className="flex flex-col gap-6">
+                    {/* Item 1: Rating Kepuasan (Ikon Blog/Artikel) */}
                     <Link
-                      href="/produk"
+                      href="/ulasan"
                       onClick={closeDropdowns}
-                      className="group inline-flex items-center gap-2.5 text-[14px] font-normal text-zinc-500 transition-colors hover:text-zinc-900"
+                      className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
                     >
                       <svg
-                        className="h-[18px] w-[18px] shrink-0 text-zinc-500 transition-colors group-hover:text-zinc-900"
+                        className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
-                        strokeWidth={1.7}
+                        strokeWidth={1.6}
                       >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                        <path strokeLinecap="round" d="M4 5h16M4 19h16" />
+                        <rect x="4" y="8.5" width="6.5" height="7" rx="1.2" />
+                        <path strokeLinecap="round" d="M14 10h6M14 14h6" />
                       </svg>
-                      <span>Jelajahi semua barang di Katalog Produk</span>
+                      <div>
+                        <p className="text-[15px] font-medium leading-snug text-zinc-900">
+                          Rating Kepuasan
+                        </p>
+                        <p className="mt-1.5 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
+                          Cerita, ulasan, dan penilaian pengguna
+                        </p>
+                      </div>
                     </Link>
+
+                    {/* Item 2: Beri Semangat (Ikon Trophy) */}
+                    <a
+                      href="https://saweria.co"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={closeDropdowns}
+                      className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
+                    >
+                      <svg
+                        className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={1.6}
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M8 21h8m-4-4v4m-5-17h10v5a5 5 0 01-10 0V4z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M7 5H4.5a1.5 1.5 0 00-1.5 1.5v.5a3.5 3.5 0 003.5 3.5H7m10-5.5h2.5A1.5 1.5 0 0121 6.5V7a3.5 3.5 0 01-3.5 3.5H17" />
+                      </svg>
+                      <div>
+                        <p className="text-[15px] font-medium leading-snug text-zinc-900">
+                          Beri Semangat
+                        </p>
+                        <p className="mt-1.5 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
+                          Dukung karya &amp; pengembangan platform
+                        </p>
+                      </div>
+                    </a>
+
+                    {/* Item 3: Hubungi Kami (Ikon Hexagon ?) */}
+                    <Link
+                      href="/#hubungi-kami"
+                      onClick={closeDropdowns}
+                      className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
+                    >
+                      <svg
+                        className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={1.6}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M12 2.75l7.794 4.5v9L12 20.75l-7.794-4.5v-9L12 2.75z"
+                        />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M9.85 9.6a2.2 2.2 0 113.75 1.55c-.7.6-1.6.95-1.6 1.85m0 2.75h.01"
+                        />
+                      </svg>
+                      <div>
+                        <p className="text-[15px] font-medium leading-snug text-zinc-900">
+                          Hubungi Kami
+                        </p>
+                        <p className="mt-1.5 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
+                          Tanya cepat &amp; kirim pesan ke tim kami
+                        </p>
+                      </div>
+                    </Link>
+                  </div>
+
+                  {/* Footer Dropdown: Ikuti Kami + Ikon Sosial Media */}
+                  <div className="mt-7 flex items-center gap-6 border-t border-zinc-200/80 pt-4">
+                    <span className="text-[14px] font-normal text-zinc-500 shrink-0">
+                      Ikuti Kami
+                    </span>
+                    <div className="flex items-center gap-5 text-zinc-900">
+                      <a
+                        href="https://instagram.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeDropdowns}
+                        aria-label="Instagram"
+                        className="transition-opacity hover:opacity-60"
+                      >
+                        <svg className="h-[19px] w-[19px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                          <rect x="3" y="3" width="18" height="18" rx="5" />
+                          <circle cx="12" cy="12" r="4" />
+                          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                        </svg>
+                      </a>
+                      <a
+                        href="https://x.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeDropdowns}
+                        aria-label="X"
+                        className="transition-opacity hover:opacity-60"
+                      >
+                        <svg className="h-[17px] w-[17px]" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                      </a>
+                      <a
+                        href="https://youtube.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeDropdowns}
+                        aria-label="YouTube"
+                        className="transition-opacity hover:opacity-60"
+                      >
+                        <svg className="h-[19px] w-[19px]" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                        </svg>
+                      </a>
+                      <a
+                        href="https://tiktok.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeDropdowns}
+                        aria-label="TikTok"
+                        className="transition-opacity hover:opacity-60"
+                      >
+                        <svg className="h-[17px] w-[17px]" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+                        </svg>
+                      </a>
+                      <a
+                        href="https://whatsapp.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeDropdowns}
+                        aria-label="WhatsApp"
+                        className="transition-opacity hover:opacity-60"
+                      >
+                        <svg className="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+                        </svg>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
