@@ -29,13 +29,14 @@ export function NavbarClient({
   isSeller,
   districtName,
   campusName,
+  categories = [],
 }: NavbarClientProps) {
   const pathname = usePathname();
   const router = useRouter();
 
-  // Dropdown & modal states (activeDropdown is mutually exclusive: "user" | "help" | null)
-  const [activeDropdown, setActiveDropdown] = useState<"user" | "help" | null>(null);
-  const [lockedDropdown, setLockedDropdown] = useState<"user" | "help" | null>(null);
+  // Dropdown & modal states (activeDropdown is mutually exclusive: "user" | "help" | "more" | null)
+  const [activeDropdown, setActiveDropdown] = useState<"user" | "help" | "more" | null>(null);
+  const [lockedDropdown, setLockedDropdown] = useState<"user" | "help" | "more" | null>(null);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [helpModalOpen, setHelpModalOpen] = useState(false);
@@ -49,9 +50,11 @@ export function NavbarClient({
   const [logoutLoading, setLogoutLoading] = useState(false);
 
   const userDropdownRef = useRef<HTMLDivElement>(null);
+  const moreDropdownRef = useRef<HTMLDivElement>(null);
   const userBarRef = useRef<HTMLDivElement>(null);
   const userToggleRef = useRef<HTMLButtonElement>(null);
   const helpToggleRef = useRef<HTMLButtonElement>(null);
+  const moreToggleRef = useRef<HTMLButtonElement>(null);
 
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -116,6 +119,30 @@ export function NavbarClient({
     }
   };
 
+  // More ("Lainnya") menu handlers
+  const handleMoreMouseEnter = () => {
+    clearDropdownTimeout();
+    setActiveDropdown("more");
+  };
+
+  const handleMoreMouseLeave = () => {
+    if (lockedDropdown !== "more") {
+      dropdownTimeoutRef.current = setTimeout(() => {
+        setActiveDropdown((prev) => (prev === "more" ? null : prev));
+      }, 180);
+    }
+  };
+
+  const handleMoreClick = () => {
+    clearDropdownTimeout();
+    if (activeDropdown === "more" && lockedDropdown === "more") {
+      closeDropdowns();
+    } else {
+      setActiveDropdown("more");
+      setLockedDropdown("more");
+    }
+  };
+
   // Dropdown bar mouse handlers
   const handleDropdownBarMouseEnter = () => {
     clearDropdownTimeout();
@@ -151,11 +178,20 @@ export function NavbarClient({
       const target = event.target as Node;
       const isInsideUserToggle = userToggleRef.current?.contains(target);
       const isInsideHelpToggle = helpToggleRef.current?.contains(target);
+      const isInsideMoreToggle = moreToggleRef.current?.contains(target);
       const isInsideDropdown = userDropdownRef.current?.contains(target);
+      const isInsideMoreDropdown = moreDropdownRef.current?.contains(target);
 
       const isInsideUserBar = userBarRef.current?.contains(target);
 
-      if (!isInsideUserToggle && !isInsideHelpToggle && !isInsideDropdown && !isInsideUserBar) {
+      if (
+        !isInsideUserToggle &&
+        !isInsideHelpToggle &&
+        !isInsideMoreToggle &&
+        !isInsideDropdown &&
+        !isInsideMoreDropdown &&
+        !isInsideUserBar
+      ) {
         closeDropdowns();
       }
     }
@@ -226,12 +262,9 @@ export function NavbarClient({
         </div>
 
         {/* ========================================================================= */}
-        {/* TENGAH: Menu Navigasi (Beranda, Katalog, Tentang Kami, Bantuan)            */}
+        {/* TENGAH: Menu Navigasi (Katalog, Tentang Kami, Bantuan, Lainnya)            */}
         {/* ========================================================================= */}
         <nav className="hidden md:flex items-center gap-8 lg:gap-12 absolute left-1/2 -translate-x-1/2">
-          <Link href="/" className={navLinkClass("/")}>
-            Beranda
-          </Link>
           <Link href="/produk" className={navLinkClass("/produk")}>
             Katalog
           </Link>
@@ -362,13 +395,13 @@ export function NavbarClient({
                     </Link>
                   </div>
 
-                  {/* Kolom Kanan: Tautan Cepat 1 Baris dengan Panah */}
+                  {/* Kolom Kanan: Tautan Panduan & FAQ */}
                   <div className="flex flex-col gap-4 pt-0.5 shrink-0">
                     {[
                       { href: "/panduan/tarif-ongkir", label: "Tarif & Ongkir" },
                       { href: "/panduan/keamanan-cod", label: "Keamanan & COD" },
                       { href: "/faq", label: "Tanya Jawab (FAQ)" },
-                      { href: "/ulasan", label: "Rating Kepuasan" },
+                      { href: "/bantuan", label: "Pusat Bantuan" },
                     ].map((link) => (
                       <Link
                         key={link.href}
@@ -379,15 +412,6 @@ export function NavbarClient({
                         <span>{link.label}</span>
                       </Link>
                     ))}
-                    <a
-                      href="https://saweria.co"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={closeDropdowns}
-                      className="group inline-flex items-center gap-1.5 whitespace-nowrap text-[15px] font-medium text-zinc-900 transition-opacity hover:opacity-70"
-                    >
-                      <span>Beri Semangat</span>
-                    </a>
                   </div>
                 </div>
 
@@ -413,6 +437,179 @@ export function NavbarClient({
               </div>
             </div>
           )}
+          </div>
+
+          {/* Menu Dropdown Lainnya */}
+          <div className="relative">
+            <button
+              suppressHydrationWarning
+              ref={moreToggleRef}
+              type="button"
+              onMouseEnter={handleMoreMouseEnter}
+              onMouseLeave={handleMoreMouseLeave}
+              onClick={handleMoreClick}
+              className={`inline-flex items-center gap-2 text-sm lg:text-[15px] font-medium transition-colors duration-150 cursor-pointer ${
+                activeDropdown === "more" || isActive("/ulasan")
+                  ? "text-zinc-900"
+                  : "text-zinc-500 hover:text-zinc-900"
+              }`}
+              aria-label="Menu Lainnya"
+            >
+              <span>Lainnya</span>
+              <svg
+                className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                  activeDropdown === "more" ? "rotate-180 text-zinc-900" : "text-zinc-400"
+                }`}
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+
+            {activeDropdown === "more" && (
+              <div
+                ref={moreDropdownRef}
+                onMouseEnter={handleDropdownBarMouseEnter}
+                onMouseLeave={handleDropdownBarMouseLeave}
+                className="absolute right-0 top-full pt-3 z-50"
+              >
+                <div className="w-[600px] max-w-[calc(100vw-2rem)] rounded-2xl border border-zinc-200/70 bg-white px-9 pt-8 pb-6 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.13)]">
+                  <div className="flex items-start justify-between gap-10">
+                    {/* Kolom Kiri: Ulasan, Hubungi Kami, Beri Semangat */}
+                    <div className="flex flex-col gap-6">
+                      <Link
+                        href="/ulasan"
+                        onClick={closeDropdowns}
+                        className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
+                      >
+                        <svg
+                          className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={1.6}
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                        </svg>
+                        <div>
+                          <p className="text-[15px] font-medium leading-snug text-zinc-900">
+                            Rating Kepuasan
+                          </p>
+                          <p className="mt-1.5 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
+                            Bagikan ulasan pengalamanmu di BaranginAja
+                          </p>
+                        </div>
+                      </Link>
+
+                      <Link
+                        href="/#hubungi-kami"
+                        onClick={closeDropdowns}
+                        className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
+                      >
+                        <svg
+                          className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={1.6}
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 4v-4z" />
+                        </svg>
+                        <div>
+                          <div className="flex items-center gap-2.5">
+                            <p className="text-[15px] font-medium leading-snug text-zinc-900">
+                              Hubungi Kami
+                            </p>
+                            <span className="inline-flex items-center rounded-lg border border-amber-400 bg-amber-100 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-800 shadow-xs whitespace-nowrap">
+                              WhatsApp
+                            </span>
+                          </div>
+                          <p className="mt-1.5 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
+                            Kirim pesan langsung atau chat tim bantuan
+                          </p>
+                        </div>
+                      </Link>
+
+                      <a
+                        href="https://saweria.co"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeDropdowns}
+                        className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
+                      >
+                        <svg
+                          className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={1.6}
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                        <div>
+                          <p className="text-[15px] font-medium leading-snug text-zinc-900">
+                            Beri Semangat
+                          </p>
+                          <p className="mt-1.5 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
+                            Dukung pengembangan platform kampus Surabaya
+                          </p>
+                        </div>
+                      </a>
+                    </div>
+
+                    {/* Kolom Kanan: Kategori Pilihan */}
+                    <div className="flex flex-col gap-4 pt-0.5 shrink-0">
+                      {(categories.length > 0
+                        ? categories.slice(0, 4).map((cat) => ({
+                            href: `/produk?kategori=${encodeURIComponent(cat.id)}`,
+                            label: cat.nama_kategori,
+                          }))
+                        : [
+                            { href: "/produk", label: "Elektronik & Gadget" },
+                            { href: "/produk", label: "Perabot & Kos" },
+                            { href: "/produk", label: "Buku & Kuliah" },
+                            { href: "/produk", label: "Hobi & Olahraga" },
+                          ]
+                      ).map((catLink) => (
+                        <Link
+                          key={catLink.label}
+                          href={catLink.href}
+                          onClick={closeDropdowns}
+                          className="inline-flex items-center whitespace-nowrap text-[15px] font-medium text-zinc-900 transition-opacity hover:opacity-70"
+                        >
+                          <span>{catLink.label}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Footer Dropdown */}
+                  <div className="mt-7 border-t border-zinc-200/80 pt-5">
+                    <Link
+                      href="/produk"
+                      onClick={closeDropdowns}
+                      className="group inline-flex items-center gap-2.5 text-[14px] font-normal text-zinc-500 transition-colors hover:text-zinc-900"
+                    >
+                      <svg
+                        className="h-[18px] w-[18px] shrink-0 text-zinc-500 transition-colors group-hover:text-zinc-900"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={1.7}
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                      </svg>
+                      <span>Jelajahi semua barang di Katalog Produk</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </nav>
 
