@@ -222,8 +222,8 @@ export function NavbarClient({
   const navLinkClass = (href: string) =>
     `text-sm lg:text-[15px] transition-colors duration-150 ${
       isActive(href)
-        ? "text-white font-semibold"
-        : "text-white/85 hover:text-white font-medium"
+        ? "text-zinc-900 font-semibold"
+        : "text-zinc-500 hover:text-zinc-900 font-medium"
     }`;
 
   const mobileNavLinkClass = (href: string) =>
@@ -243,7 +243,7 @@ export function NavbarClient({
   }
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#1271FD] border-b border-white/15 shadow-sm">
+    <header className="sticky top-0 z-40 w-full bg-white border-b border-zinc-200 shadow-sm">
       <div className="container mx-auto relative flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* ========================================================================= */}
         {/* KIRI: Logo baranginaja (tulisan kecil semua)                              */}
@@ -254,8 +254,8 @@ export function NavbarClient({
             className="flex items-center group transition-opacity hover:opacity-90"
             aria-label="baranginaja"
           >
-            <span className="text-lg sm:text-[22px] font-bold tracking-tight text-white select-none">
-              barangin<span className="text-amber-300">aja</span>
+            <span className="text-lg sm:text-[22px] font-bold tracking-tight text-zinc-900 select-none">
+              barangin<span className="text-amber-600">aja</span>
             </span>
           </Link>
         </div>
@@ -280,15 +280,15 @@ export function NavbarClient({
             onClick={handleHelpClick}
             className={`inline-flex items-center gap-2 text-sm lg:text-[15px] font-medium transition-colors duration-150 cursor-pointer ${
               activeDropdown === "help" || isActive("/bantuan")
-                ? "text-white"
-                : "text-white/85 hover:text-white"
+                ? "text-zinc-900"
+                : "text-zinc-500 hover:text-zinc-900"
             }`}
             aria-label="Menu Bantuan"
           >
             <span>Bantuan</span>
             <svg
               className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                activeDropdown === "help" ? "rotate-180 text-white" : "text-white/75"
+                activeDropdown === "help" ? "rotate-180 text-zinc-900" : "text-zinc-400"
               }`}
               fill="none"
               viewBox="0 0 24 24"
@@ -457,15 +457,15 @@ export function NavbarClient({
               onClick={handleMoreClick}
               className={`inline-flex items-center gap-2 text-sm lg:text-[15px] font-medium transition-colors duration-150 cursor-pointer ${
                 activeDropdown === "more" || isActive("/ulasan")
-                  ? "text-white"
-                  : "text-white/85 hover:text-white"
+                  ? "text-zinc-900"
+                  : "text-zinc-500 hover:text-zinc-900"
               }`}
               aria-label="Menu Lainnya"
             >
               <span>Lainnya</span>
               <svg
                 className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                  activeDropdown === "more" ? "rotate-180 text-white" : "text-white/75"
+                  activeDropdown === "more" ? "rotate-180 text-zinc-900" : "text-zinc-400"
                 }`}
                 fill="none"
                 viewBox="0 0 24 24"
@@ -662,7 +662,7 @@ export function NavbarClient({
             suppressHydrationWarning
             type="button"
             onClick={handleStoreClick}
-            className="hidden sm:flex text-white/85 hover:text-white transition-colors p-1 cursor-pointer items-center justify-center"
+            className="hidden sm:flex text-zinc-400 hover:text-zinc-900 transition-colors p-1 cursor-pointer items-center justify-center"
             title="Kelola Toko"
             aria-label="Kelola Toko"
           >
@@ -691,8 +691,8 @@ export function NavbarClient({
               onClick={handleUserClick}
               className={`hidden sm:inline-flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-150 cursor-pointer py-1.5 ${
                 activeDropdown === "user"
-                  ? "text-white"
-                  : "text-white/90 hover:text-white"
+                  ? "text-zinc-900"
+                  : "text-zinc-500 hover:text-zinc-900"
               }`}
               aria-label="Menu Pengguna"
             >
@@ -701,7 +701,7 @@ export function NavbarClient({
               </span>
               <svg
                 className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                  activeDropdown === "user" ? "rotate-180 text-white" : "text-white/75"
+                  activeDropdown === "user" ? "rotate-180 text-zinc-900" : "text-zinc-400"
                 }`}
                 fill="none"
                 viewBox="0 0 24 24"
@@ -796,7 +796,7 @@ export function NavbarClient({
           ) : (
             <Link
               href="/login"
-              className="hidden sm:inline-flex text-white/90 hover:text-white text-sm font-medium transition-colors px-3 py-2 cursor-pointer"
+              className="hidden sm:inline-flex text-zinc-500 hover:text-zinc-900 text-sm font-medium transition-colors px-3 py-2 cursor-pointer"
             >
               Masuk
             </Link>
@@ -817,7 +817,7 @@ export function NavbarClient({
               }
               router.push("/jual/tambah");
             }}
-            className="inline-flex items-center justify-center bg-white text-zinc-900 hover:bg-zinc-100 active:scale-95 transition-all duration-150 text-xs sm:text-sm font-semibold px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg shadow-sm cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center bg-zinc-900 text-white hover:bg-zinc-700 active:scale-95 transition-all duration-150 text-xs sm:text-sm font-semibold px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg shadow-sm cursor-pointer shrink-0"
           >
             Jual Barang
           </button>
@@ -827,7 +827,7 @@ export function NavbarClient({
             suppressHydrationWarning
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/30 text-white/90 hover:text-white hover:bg-white/10 md:hidden cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-300 text-zinc-500 hover:text-zinc-900 md:hidden cursor-pointer"
             aria-label="Buka menu navigasi"
           >
             {mobileMenuOpen ? (
