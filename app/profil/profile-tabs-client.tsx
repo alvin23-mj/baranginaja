@@ -173,7 +173,7 @@ export function ProfileTabsClient({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-5 space-y-1.5">
                   <span className="text-xs font-medium text-zinc-500">Role Hak Akses Sistem</span>
-                  <p className="text-base font-semibold uppercase font-mono text-zinc-950">
+                  <p className="text-base font-semibold uppercase text-zinc-950">
                     {user.role}
                   </p>
                   <p className="text-xs text-zinc-500 leading-relaxed">
@@ -185,7 +185,7 @@ export function ProfileTabsClient({
 
                 <div className="rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-5 space-y-1.5">
                   <span className="text-xs font-medium text-zinc-500">Status Verifikasi Kampus</span>
-                  <p className="text-base font-semibold uppercase font-mono text-zinc-950">
+                  <p className="text-base font-semibold uppercase text-zinc-950">
                     {user.status_verifikasi}
                   </p>
                   <p className="text-xs text-zinc-500 leading-relaxed">
