@@ -17,7 +17,7 @@ export default async function UserDashboardLayout({
   }
 
   return (
-    <main className="flex-1 bg-[#f0f0f0] dark:bg-[#0e0e10] font-sans">
+    <main className="flex-1 bg-white dark:bg-[#0e0e10] font-sans">
       <div className="w-full">{children}</div>
     </main>
   );

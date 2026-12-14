@@ -59,7 +59,7 @@ export function UserDashboardView({
   return (
     <>
       {/* ─── Header Section (Senada dengan Jual Barang) ─── */}
-      <section className="w-full bg-[#f0f0f0] pt-8 sm:pt-12 pb-6">
+      <section className="w-full bg-white pt-8 sm:pt-12 pb-6">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
@@ -94,7 +94,7 @@ export function UserDashboardView({
       </section>
 
       {/* ─── Tab Navigation ─── */}
-      <div className="sticky top-[64px] z-20 bg-[#f0f0f0]/95 backdrop-blur-xs border-b border-zinc-200/90">
+      <div className="sticky top-[64px] z-20 bg-white/95 backdrop-blur-xs border-b border-zinc-200/90">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav className="flex gap-1 overflow-x-auto -mb-px py-0 scrollbar-hide" aria-label="Navigasi akun">
             {TABS.map((tab) => {

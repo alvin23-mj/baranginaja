@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { requireSeller } from "@/lib/supabase/guards";
 import type { Category } from "@/lib/types/database";
@@ -32,7 +32,7 @@ export default async function TambahProdukPage() {
     .order("nama_kategori", { ascending: true });
 
   return (
-    <div className="w-full bg-[#f0f0f0]">
+    <div className="w-full bg-white">
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
         {/* Header */}
         <Link

@@ -1,6 +1,6 @@
 export default function ProdukDetailLoading() {
   return (
-    <div className="w-full bg-[#f0f0f0]">
+    <div className="w-full bg-white">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
         <div className="mb-6 h-5 w-36 animate-pulse rounded bg-zinc-200" />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">

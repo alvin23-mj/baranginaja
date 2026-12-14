@@ -35,7 +35,7 @@
 }
 
 :root {
-  --background: #f0f0f0;
+  --background: #ffffff;
   --foreground: #171717;
 }
 
@@ -53,14 +53,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #f0f0f0;
+    --background: #ffffff;
     --foreground: #171717;
   }
 }
 
 html, body { overflow-x: hidden; max-width: 100vw; }
 body {
-  background: #f0f0f0;
+  background: #ffffff;
   color: var(--foreground);
   font-family: "Pathway Extreme", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }

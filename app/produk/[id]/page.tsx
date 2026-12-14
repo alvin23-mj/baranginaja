@@ -111,7 +111,7 @@ export default async function ProdukDetailPage({
   })();
 
   return (
-    <div className="w-full bg-[#f0f0f0]">
+    <div className="w-full bg-white">
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
         <Link
           href="/produk"

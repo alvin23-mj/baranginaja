@@ -29,7 +29,7 @@ export default function TentangKamiPage() {
 
 
   return (
-    <main className="flex-1 bg-[#f0f0f0] text-zinc-900">
+    <main className="flex-1 bg-white text-zinc-900">
       {/* 1. Hero Banner Full-Width (Ukuran Seragam dengan Katalog) */}
       <section className="w-full overflow-hidden bg-zinc-950">
         <Image

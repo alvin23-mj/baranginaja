@@ -77,7 +77,7 @@ export default async function ProdukPage({ searchParams }: PageProps<"/produk">)
   const items = (products as ProductWithSeller[]) ?? [];
 
   return (
-    <main className="flex-1">
+    <main className="flex-1 bg-white">
       {/* Hero Banner Katalog Full-Width seperti di Beranda (Tinggi Lebih Ringkas) */}
       <section className="w-full overflow-hidden bg-zinc-950">
         <Image

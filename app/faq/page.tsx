@@ -89,7 +89,7 @@ const FAQ_HIGHLIGHTS = [
 
 export default function FaqPage() {
   return (
-    <div className="w-full bg-[#f0f0f0] text-zinc-900">
+    <div className="w-full bg-white text-zinc-900">
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
         <Link
           href="/bantuan"

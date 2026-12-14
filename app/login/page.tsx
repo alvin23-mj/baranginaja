@@ -27,7 +27,7 @@ export default async function LoginPage() {
   const districts = await getDistricts(supabase);
 
   return (
-    <main className="relative flex min-h-screen flex-1 items-center justify-center bg-zinc-50 dark:bg-[#0c0c0e] px-4 py-10 sm:py-16 overflow-hidden transition-colors">
+    <main className="relative flex min-h-screen flex-1 items-center justify-center bg-white dark:bg-[#0c0c0e] px-4 py-10 sm:py-16 overflow-hidden transition-colors">
       {/* Ambient Soft Blurred Background Orbs (Non-distracting, Subtle Mesh Glow) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none z-0">
         {/* Top-left subtle indigo/blue orb */}
