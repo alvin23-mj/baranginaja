@@ -714,7 +714,7 @@ export function NavbarClient({
               </svg>
             </button>
 
-            {/* Dropdown Pengguna (dropdown biasa) */}
+            {/* Dropdown Pengguna (1 kolom seragam dengan Bantuan & Lainnya) */}
             {activeDropdown === "user" && (
               <div
                 ref={userBarRef}
@@ -722,46 +722,125 @@ export function NavbarClient({
                 onMouseLeave={handleUserMouseLeave}
                 className="absolute right-0 top-full pt-3 z-50"
               >
-                <div className="w-60 rounded-xl border border-zinc-200 bg-white py-1.5 shadow-lg">
-                  <div className="px-4 py-2.5 border-b border-zinc-100">
-                    <p className="text-sm font-semibold text-zinc-900 truncate">
-                      {user.name || "Pengguna"}
-                    </p>
-                    <p className="text-xs text-zinc-400 truncate">{user.email}</p>
+                <div className="w-[370px] max-w-[calc(100vw-2rem)] rounded-2xl border border-zinc-200/70 bg-white px-8 pt-7 pb-5 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.13)]">
+                  {/* Info Pengguna */}
+                  <div className="mb-6 flex items-center gap-3.5 border-b border-zinc-200/80 pb-5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-100 text-sm font-medium text-zinc-900">
+                      {(user.name || user.email || "U")
+                        .split(" ")
+                        .map((part) => part[0])
+                        .slice(0, 2)
+                        .join("")
+                        .toUpperCase()}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate text-[15px] font-medium text-zinc-900">
+                        {user.name || "Pengguna"}
+                      </p>
+                      <p className="mt-0.5 truncate text-[13px] font-normal text-zinc-500">
+                        {user.email}
+                      </p>
+                    </div>
                   </div>
-                  <div className="pt-1.5">
+
+                  {/* Menu Akun 1 Kolom dengan Ikon & Deskripsi */}
+                  <div className="flex flex-col gap-5">
                     <Link
                       href="/profil"
                       onClick={closeDropdowns}
-                      className="block px-4 py-2 text-sm text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition-colors"
+                      className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
                     >
-                      Profil Saya
+                      <svg
+                        className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={1.6}
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                      </svg>
+                      <div>
+                        <p className="text-[15px] font-medium leading-snug text-zinc-900">
+                          Profil Saya
+                        </p>
+                        <p className="mt-1 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
+                          Atur data diri, domisili &amp; rekening
+                        </p>
+                      </div>
                     </Link>
+
                     <Link
                       href="/jual"
                       onClick={closeDropdowns}
-                      className="block px-4 py-2 text-sm text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition-colors"
+                      className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
                     >
-                      Akun Saya
+                      <svg
+                        className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={1.6}
+                      >
+                        <rect x="3.5" y="4" width="7" height="7" rx="1.5" />
+                        <rect x="13.5" y="4" width="7" height="7" rx="1.5" />
+                        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+                        <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+                      </svg>
+                      <div>
+                        <p className="text-[15px] font-medium leading-snug text-zinc-900">
+                          Akun Saya
+                        </p>
+                        <p className="mt-1 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
+                          Kelola produk jualan, pesanan &amp; saldo
+                        </p>
+                      </div>
                     </Link>
+
                     {isAdmin && (
                       <Link
                         href="/admin"
                         onClick={closeDropdowns}
-                        className="block px-4 py-2 text-sm text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition-colors"
+                        className="group flex items-start gap-3.5 transition-opacity hover:opacity-75"
                       >
-                        Panel Admin
+                        <svg
+                          className="mt-0.5 h-[21px] w-[21px] shrink-0 text-zinc-800"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={1.6}
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                        </svg>
+                        <div>
+                          <p className="text-[15px] font-medium leading-snug text-zinc-900">
+                            Panel Admin
+                          </p>
+                          <p className="mt-1 text-[14px] font-normal leading-snug text-zinc-500 whitespace-nowrap">
+                            Verifikasi pengguna &amp; pantau transaksi
+                          </p>
+                        </div>
                       </Link>
                     )}
                   </div>
-                  <div className="border-t border-zinc-100 mt-1.5 pt-1.5">
+
+                  {/* Footer Dropdown: Keluar dari Akun */}
+                  <div className="mt-6 border-t border-zinc-200/80 pt-4">
                     <button
                       type="button"
                       onClick={handleDirectLogout}
                       disabled={logoutLoading}
-                      className="block w-full px-4 py-2 text-left text-sm text-red-500 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer disabled:opacity-60"
+                      className="inline-flex items-center gap-2.5 text-[14px] font-normal text-rose-600 transition-opacity hover:opacity-75 cursor-pointer disabled:opacity-60"
                     >
-                      {logoutLoading ? "Memproses Keluar..." : "Keluar dari Akun"}
+                      <svg
+                        className="h-[18px] w-[18px] shrink-0"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={1.7}
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                      </svg>
+                      <span>{logoutLoading ? "Memproses Keluar..." : "Keluar dari Akun"}</span>
                     </button>
                   </div>
                 </div>
