@@ -107,7 +107,7 @@ export function CategoryShowcase({ categories = [] }: CategoryShowcaseProps) {
                   <img
                     src={item.imageUrl}
                     alt={item.title}
-                    className="h-full w-full object-cover"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
 
                   {/* Top-Left Number Tag */}

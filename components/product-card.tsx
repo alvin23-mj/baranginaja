@@ -15,13 +15,13 @@ export function ProductCard({ product }: { product: ProductWithSeller }) {
       href={`/produk/${product.id}`}
       className="flex flex-col overflow-hidden rounded-xl bg-white shadow-md hover:shadow-lg transition-shadow duration-200 dark:bg-zinc-900"
     >
-      <div className="aspect-square w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800">
+      <div className="relative aspect-square w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800">
         {product.foto_urls[0] ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={product.foto_urls[0]}
             alt={product.nama_barang}
-            className="h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-xs text-zinc-400 dark:text-zinc-500">

@@ -152,7 +152,6 @@ a, button {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-img, video, canvas, svg { max-width: 100%; height: auto; }
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
