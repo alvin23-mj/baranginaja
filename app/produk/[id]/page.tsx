@@ -257,7 +257,8 @@ export default async function ProdukDetailPage({
             </div>
 
             {/* 3 Ikon Jaminan Transaksi Aman */}
-            <div className="grid grid-cols-3 gap-4 px-2 py-3 text-center">
+            <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-5 sm:p-6">
+              <div className="grid grid-cols-3 gap-4 text-center">
               <div className="flex flex-col items-center">
                 <svg
                   className="h-6 w-6 text-zinc-900"
@@ -315,6 +316,7 @@ export default async function ProdukDetailPage({
                   <br />
                   Kurir Platform
                 </p>
+              </div>
               </div>
             </div>
           </div>
