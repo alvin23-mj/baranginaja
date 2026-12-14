@@ -722,9 +722,9 @@ export function NavbarClient({
                 onMouseLeave={handleUserMouseLeave}
                 className="absolute right-0 top-full pt-3 z-50"
               >
-                <div className="w-48 rounded-2xl border border-zinc-200/70 bg-white py-2 shadow-[0_12px_36px_-10px_rgba(0,0,0,0.12)]">
-                  <div className="px-4 py-2 border-b border-zinc-100">
-                    <p className="truncate text-[14px] font-medium text-zinc-900">
+                <div className="w-56 rounded-2xl border border-zinc-200/70 bg-white px-6 py-5 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.13)]">
+                  <div className="mb-4 border-b border-zinc-200/80 pb-3.5">
+                    <p className="truncate text-[15px] font-medium leading-snug text-zinc-900">
                       Hi,{" "}
                       {user.name
                         ? user.name.trim().split(/\s+/)[0]
@@ -734,22 +734,40 @@ export function NavbarClient({
                     </p>
                   </div>
 
-                  <div className="pt-1">
+                  <div className="flex flex-col gap-4">
                     <Link
                       href="/profil"
                       onClick={closeDropdowns}
-                      className="block px-4 py-2 text-[14px] font-normal text-zinc-700 hover:bg-zinc-50 hover:text-zinc-950 transition-colors"
+                      className="inline-flex items-center gap-3.5 text-[15px] font-medium leading-snug text-zinc-900 transition-opacity hover:opacity-75"
                     >
-                      Profil
+                      <svg
+                        className="h-[21px] w-[21px] shrink-0 text-zinc-800"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={1.6}
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                      </svg>
+                      <span>Profil</span>
                     </Link>
 
                     {isAdmin && (
                       <Link
                         href="/admin"
                         onClick={closeDropdowns}
-                        className="block px-4 py-2 text-[14px] font-normal text-zinc-700 hover:bg-zinc-50 hover:text-zinc-950 transition-colors"
+                        className="inline-flex items-center gap-3.5 text-[15px] font-medium leading-snug text-zinc-900 transition-opacity hover:opacity-75"
                       >
-                        Panel Admin
+                        <svg
+                          className="h-[21px] w-[21px] shrink-0 text-zinc-800"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={1.6}
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                        </svg>
+                        <span>Panel Admin</span>
                       </Link>
                     )}
 
@@ -757,9 +775,18 @@ export function NavbarClient({
                       type="button"
                       onClick={handleDirectLogout}
                       disabled={logoutLoading}
-                      className="block w-full px-4 py-2 text-left text-[14px] font-normal text-rose-600 hover:bg-rose-50/70 transition-colors cursor-pointer disabled:opacity-60"
+                      className="inline-flex items-center gap-3.5 text-left text-[15px] font-medium leading-snug text-rose-600 transition-opacity hover:opacity-75 cursor-pointer disabled:opacity-60"
                     >
-                      {logoutLoading ? "Memproses..." : "Keluar"}
+                      <svg
+                        className="h-[21px] w-[21px] shrink-0"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={1.6}
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                      </svg>
+                      <span>{logoutLoading ? "Memproses..." : "Keluar"}</span>
                     </button>
                   </div>
                 </div>
