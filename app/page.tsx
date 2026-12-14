@@ -47,7 +47,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   const displayProducts = dbProducts;
 
   return (
-    <main className="flex-1 bg-[#f0f0f0] text-zinc-900">
+    <main className="flex-1 bg-white text-zinc-900">
       {aksesDitolak && <AccessDeniedToast />}
 
       {/* ========================================================================= */}
