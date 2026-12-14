@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "BaranginAja - Marketplace Jual Beli 31 Kecamatan Surabaya",
+  title: "BaranginAja",
   description:
     "Platform jual beli barang bekas terpercaya antar warga dan mahasiswa di 31 kecamatan Kota Surabaya",
   icons: {
