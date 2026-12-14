@@ -81,7 +81,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         {/* Section Header */}
         <div className="mb-6 sm:mb-8 flex items-baseline justify-between gap-4">
           <h2 className="text-2xl sm:text-3xl font-normal tracking-tight text-zinc-950 dark:text-zinc-50">
-            Produk Terbaru di Surabaya
+            Produk Terbaru
           </h2>
 
           <Link
