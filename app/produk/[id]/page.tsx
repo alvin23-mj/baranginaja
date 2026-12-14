@@ -256,14 +256,66 @@ export default async function ProdukDetailPage({
               </div>
             </div>
 
-            {/* Kartu Jaminan Transaksi Aman */}
-            <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-6 sm:p-7">
-              <h2 className="text-base font-medium text-zinc-900 tracking-tight">
-                Jaminan Belanja Aman
-              </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">
-                Pembayaran ditahan sementara di rekening bersama BaranginAja dan baru diteruskan ke penjual setelah barang kamu terima dengan sesuai. Tersedia opsi <strong>COD Gratis</strong> maupun <strong>Kurir Platform</strong>.
-              </p>
+            {/* 3 Ikon Jaminan Transaksi Aman */}
+            <div className="grid grid-cols-3 gap-4 px-2 py-3 text-center">
+              <div className="flex flex-col items-center">
+                <svg
+                  className="h-6 w-6 text-zinc-900"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={1.6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 2.75l2.85 5.77 6.37.93-4.61 4.49 1.09 6.34L12 17.28l-5.7 3 1.09-6.34-4.61-4.49 6.37-.93L12 2.75z" />
+                </svg>
+                <p className="mt-2.5 text-xs sm:text-[13px] font-normal leading-snug text-zinc-800">
+                  Rekening Bersama
+                  <br />
+                  Terpercaya
+                </p>
+              </div>
+
+              <div className="flex flex-col items-center">
+                <svg
+                  className="h-6 w-6 text-zinc-900"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={1.6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M7 10v11M2.5 11.5h4.5v9.5H2.5v-9.5zM7 10l3.2-6.4A1.75 1.75 0 0113.5 4.5V9h5.3a2 2 0 011.97 2.34l-1.15 6.9A2.5 2.5 0 0117.15 21H7" />
+                </svg>
+                <p className="mt-2.5 text-xs sm:text-[13px] font-normal leading-snug text-zinc-800">
+                  100% Jaminan
+                  <br />
+                  Belanja Aman
+                </p>
+              </div>
+
+              <div className="flex flex-col items-center">
+                <svg
+                  className="h-6 w-6 text-zinc-900"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={1.6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M2.5 6.5h11.5v9.5H2.5zM14 9.5h4l3.5 3.5v3H14v-6.5z" />
+                  <circle cx="7" cy="17.5" r="1.75" />
+                  <circle cx="17.5" cy="17.5" r="1.75" />
+                </svg>
+                <p className="mt-2.5 text-xs sm:text-[13px] font-normal leading-snug text-zinc-800">
+                  COD Gratis &amp;
+                  <br />
+                  Kurir Platform
+                </p>
+              </div>
             </div>
           </div>
         </div>
