@@ -156,56 +156,58 @@ export function ProfileForm({
     setToast("Data profil Anda berhasil disimpan!");
   }
 
+  const inputClass = (hasError?: boolean) =>
+    `w-full rounded-xl border bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-1 transition-all ${
+      hasError
+        ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500"
+        : "border-zinc-300 focus:border-zinc-900 focus:ring-zinc-900"
+    }`;
+
+  const labelClass = "block text-sm font-medium text-zinc-700 mb-1.5";
+  const errorClass = "mt-1.5 text-xs text-rose-600";
+
   return (
     <>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Nama Lengkap */}
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="nama_lengkap" className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-            Nama Lengkap <span className="text-rose-500">*</span>
-          </label>
-          <div className="relative">
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Nama Lengkap */}
+          <div>
+            <label htmlFor="nama_lengkap" className={labelClass}>
+              Nama Lengkap <span className="text-rose-500">*</span>
+            </label>
             <input
               id="nama_lengkap"
               type="text"
               placeholder="Contoh: Budi Santoso"
               value={namaLengkap}
               onChange={(e) => setNamaLengkap(e.target.value)}
-              className="h-10.5 w-full rounded-xl border border-zinc-300 bg-white pl-9 pr-3.5 text-xs text-zinc-950 shadow-2xs outline-none focus:border-zinc-500 focus:ring-2 focus:ring-zinc-900/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:focus:border-zinc-500 transition-all"
+              className={inputClass(Boolean(errors.namaLengkap))}
             />
-            <svg className="absolute left-3 top-3.5 h-4 w-4 text-zinc-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-            </svg>
+            {errors.namaLengkap && (
+              <p className={errorClass}>{errors.namaLengkap}</p>
+            )}
           </div>
-          {errors.namaLengkap && (
-            <p className="text-xs text-rose-600 dark:text-rose-400 font-medium">{errors.namaLengkap}</p>
-          )}
-        </div>
 
-        {/* No HP */}
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="no_hp" className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-            No. HP (WhatsApp Aktif) <span className="text-rose-500">*</span>
-          </label>
-          <div className="relative">
+          {/* No HP */}
+          <div>
+            <label htmlFor="no_hp" className={labelClass}>
+              No. HP (WhatsApp Aktif) <span className="text-rose-500">*</span>
+            </label>
             <input
               id="no_hp"
               type="tel"
               placeholder="081234567890"
               value={noHp}
               onChange={(e) => setNoHp(e.target.value)}
-              className="h-10.5 w-full rounded-xl border border-zinc-300 bg-white pl-9 pr-3.5 text-xs font-mono text-zinc-950 shadow-2xs outline-none focus:border-zinc-500 focus:ring-2 focus:ring-zinc-900/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:focus:border-zinc-500 transition-all"
+              className={inputClass(Boolean(errors.noHp))}
             />
-            <svg className="absolute left-3 top-3.5 h-4 w-4 text-zinc-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-            </svg>
+            {errors.noHp && <p className={errorClass}>{errors.noHp}</p>}
           </div>
-          {errors.noHp && <p className="text-xs text-rose-600 dark:text-rose-400 font-medium">{errors.noHp}</p>}
         </div>
 
         {/* Kecamatan */}
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="kecamatan_id" className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+        <div>
+          <label htmlFor="kecamatan_id" className={labelClass}>
             Kecamatan Domisili (Surabaya) <span className="text-rose-500">*</span>
           </label>
           <div className="relative">
@@ -213,108 +215,112 @@ export function ProfileForm({
               id="kecamatan_id"
               value={districtId}
               onChange={(e) => setDistrictId(e.target.value)}
-              className="h-10.5 w-full rounded-xl border border-zinc-300 bg-white pl-9 pr-8 text-xs font-medium text-zinc-950 shadow-2xs outline-none focus:border-zinc-500 focus:ring-2 focus:ring-zinc-900/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:focus:border-zinc-500 transition-all"
+              className={`${inputClass()} appearance-none pr-11 cursor-pointer ${
+                districtId ? "" : "text-zinc-400"
+              }`}
             >
               <option value="" disabled>
-                -- Pilih Kecamatan di Surabaya --
+                Pilih kecamatan di Surabaya
               </option>
               {districtList.map((district) => (
-                <option key={district.id} value={district.id}>
+                <option key={district.id} value={district.id} className="text-zinc-900">
                   Kec. {district.nama_kecamatan}
                 </option>
               ))}
             </select>
-            <svg className="absolute left-3 top-3.5 h-4 w-4 text-zinc-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-zinc-500">
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
           </div>
         </div>
 
-        {/* Unified Alamat Detail & Lokasi GPS Card */}
-        <div className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50/60 p-3.5 dark:border-zinc-800 dark:bg-zinc-800/40">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <label htmlFor="alamat_kos" className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5">
-              <svg className="h-4 w-4 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              Alamat Detail &amp; Pin Lokasi GPS
-            </label>
-            {lat !== null && lng !== null ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-300 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+        {/* Alamat Detail */}
+        <div>
+          <label htmlFor="alamat_kos" className={labelClass}>
+            Alamat Detail <span className="font-normal text-zinc-400">(opsional, wajib untuk Kurir Platform)</span>
+          </label>
+          <textarea
+            id="alamat_kos"
+            rows={3}
+            placeholder="Contoh: Jl. Keputih Tegal No. 42 (Dekat Kantin Utama)..."
+            value={alamatKos}
+            onChange={(e) => setAlamatKos(e.target.value)}
+            className={`${inputClass()} resize-y min-h-[92px]`}
+          />
+        </div>
+
+        {/* Titik Lokasi GPS (Sama persis dengan Lokasi Penjual di Jual Barang) */}
+        <div>
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <span className="text-sm font-medium text-zinc-700">Titik Lokasi GPS</span>
+            {lat !== null && lng !== null && (
+              <span className="rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
                 ✓ GPS Tersimpan
               </span>
-            ) : (
-              <span className="text-[11px] text-zinc-400 italic">Belum diatur</span>
             )}
           </div>
-
-          <div className="flex flex-col sm:flex-row gap-2">
+          <div className="flex flex-col sm:flex-row gap-3">
             <button
               suppressHydrationWarning
               type="button"
               onClick={handleAmbilLokasi}
               disabled={locating}
-              className="h-9 flex-1 flex items-center justify-center gap-1.5 rounded-lg border border-zinc-300 bg-white text-xs font-semibold text-zinc-700 shadow-2xs hover:bg-zinc-100 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-50 disabled:opacity-60 cursor-pointer"
             >
-              <svg className={`h-3.5 w-3.5 text-zinc-500 ${locating ? "animate-spin" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0013 3.06V1h-2v2.06A8.994 8.994 0 003.06 11H1v2h2.06A8.994 8.994 0 0011 20.94V23h2v-2.06A8.994 8.994 0 0020.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z" />
+              <svg className={`h-4 w-4 text-zinc-500 ${locating ? "animate-spin" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 2v3m0 14v3m10-10h-3M5 12H2m15 0a5 5 0 11-10 0 5 5 0 0110 0z" />
               </svg>
-              {locating ? "Deteksi GPS & Alamat..." : "Deteksi Otomatis GPS (Isi Alamat)"}
+              {locating ? "Mendeteksi lokasi..." : "Ambil Lokasi Saya"}
             </button>
             <button
               suppressHydrationWarning
               type="button"
               onClick={() => setMapModalOpen(true)}
-              className="h-9 flex items-center justify-center gap-1.5 px-3.5 rounded-lg bg-zinc-900 text-xs font-semibold text-white shadow-2xs hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors shrink-0 cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-50 cursor-pointer"
             >
-              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.818V8.045a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              <svg className="h-4 w-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              <span>Pilih di Peta</span>
+              Pilih dari Maps
             </button>
           </div>
-
-          <div className="relative">
-            <textarea
-              id="alamat_kos"
-              rows={3}
-              placeholder="Contoh: Jl. Keputih Tegal No. 42 (Dekat Kantin Utama)"
-              value={alamatKos}
-              onChange={(e) => setAlamatKos(e.target.value)}
-              className="w-full rounded-xl border border-zinc-300 bg-white p-3 text-xs text-zinc-950 shadow-2xs outline-none focus:border-zinc-500 focus:ring-2 focus:ring-zinc-900/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:focus:border-zinc-500 transition-all"
-            />
-          </div>
-
           {lat !== null && lng !== null && (
-            <p className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-              Lat: {lat.toFixed(6)}, Lng: {lng.toFixed(6)}
+            <p className="mt-2 text-xs text-zinc-500">
+              Koordinat tersimpan:{" "}
+              <span className="font-mono text-zinc-700">
+                {lat.toFixed(6)}, {lng.toFixed(6)}
+              </span>
             </p>
           )}
-          {locationError && (
-            <p className="text-xs text-rose-600 dark:text-rose-400">{locationError}</p>
-          )}
+          {locationError && <p className={errorClass}>{locationError}</p>}
         </div>
 
         {/* Submit Button */}
-        <div className="pt-2">
+        <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <button
             suppressHydrationWarning
             type="submit"
             disabled={loading}
-            className="h-11 w-full rounded-xl bg-zinc-950 text-xs font-bold text-white shadow-sm hover:bg-zinc-800 active:scale-[0.99] disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-zinc-800 disabled:opacity-70 cursor-pointer"
           >
             {loading ? (
               <>
-                <svg className="animate-spin h-4 w-4 text-current" fill="none" viewBox="0 0 24 24">
+                <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
-                Menyimpan...
+                <span>Menyimpan...</span>
               </>
             ) : (
-              "Simpan Perubahan Profil"
+              <>
+                <span>Simpan Perubahan Profil</span>
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </>
             )}
           </button>
         </div>

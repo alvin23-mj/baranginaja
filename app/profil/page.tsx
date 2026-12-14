@@ -45,15 +45,15 @@ export default async function ProfilPage() {
     "-";
 
   return (
-    <div className="min-h-screen bg-zinc-50/50 dark:bg-[#0f0f11] py-8 sm:py-12 px-4 sm:px-6 lg:px-8 transition-colors">
-      <div className="mx-auto w-full max-w-4xl">
+    <div className="w-full bg-[#f0f0f0]">
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
         <ProfileTabsClient
           user={user}
           districts={districts}
           productCount={productCount ?? 0}
           districtName={districtName}
         />
-      </div>
+      </section>
     </div>
   );
 }

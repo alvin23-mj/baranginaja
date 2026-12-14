@@ -167,18 +167,18 @@ export function SellerSection({ user }: { user: UserWithKampus }) {
 
   if (!isSeller) {
     return (
-      <div className="space-y-5">
-        <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
-          <div className="mb-4">
-            <h3 className="text-lg font-bold text-zinc-950 dark:text-zinc-50">
+      <div className="space-y-6">
+        <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-6 sm:p-10">
+          <div className="mb-6">
+            <h2 className="text-xl sm:text-2xl font-normal text-zinc-900 tracking-tight">
               Daftar Sebagai Penjual
-            </h3>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
-              Lengkapi data rekening bank dan unggah foto KTM untuk mulai menjual barang. Setelah terdaftar, akun penjual tidak dapat dinonaktifkan.
+            </h2>
+            <p className="text-sm text-zinc-500 mt-1">
+              Lengkapi data rekening pencairan dan unggah foto KTM aktif untuk mulai menjual barang di BaranginAja.
             </p>
           </div>
 
-          <form onSubmit={handleRegisterSeller} className="space-y-6">
+          <form onSubmit={handleRegisterSeller} className="space-y-5">
             <BankFields
               idPrefix="register"
               value={modalValue}
@@ -186,30 +186,29 @@ export function SellerSection({ user }: { user: UserWithKampus }) {
               errors={modalErrors}
             />
 
-            <div className="space-y-3">
-              <span className="block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                Foto KTM
+            <div className="space-y-2">
+              <span className="block text-sm font-medium text-zinc-700">
+                Foto KTM <span className="text-rose-500">*</span>
               </span>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Wajib mengunggah foto Kartu Tanda Mahasiswa (KTM) yang masih berlaku.
-              </p>
-              
-              <div className="flex gap-4 items-end">
+
+              <div className="flex flex-wrap gap-4 items-center">
                 {ktmPreviewUrl && (
-                  <div className="relative h-24 w-36 overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800">
+                  <div className="relative h-24 w-36 overflow-hidden rounded-xl border border-zinc-300">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={ktmPreviewUrl} alt="Preview KTM" className="h-full w-full object-cover" />
                   </div>
                 )}
-                
+
                 <button
                   type="button"
                   onClick={() => ktmInputRef.current?.click()}
-                  className="rounded-xl border border-dashed border-zinc-300 px-4 py-3 text-xs font-semibold text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800/50 transition-colors"
+                  className="flex h-24 w-36 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-zinc-300 bg-white text-xs text-zinc-500 transition-colors hover:border-zinc-900 hover:text-zinc-900 cursor-pointer"
                 >
-                  {ktmFile ? "Ganti Foto KTM" : "Pilih Foto KTM"}
+                  <span className="text-xl leading-none">+</span>
+                  <span>{ktmFile ? "Ganti Foto KTM" : "Unggah Foto KTM"}</span>
                 </button>
               </div>
-              
+
               <input
                 ref={ktmInputRef}
                 type="file"
@@ -218,27 +217,31 @@ export function SellerSection({ user }: { user: UserWithKampus }) {
                 onChange={(e) => handleKtmSelected(e.target.files)}
               />
 
-              {(ktmError) && (
-                <p className="text-xs text-red-600 dark:text-red-400">{ktmError}</p>
-              )}
+              <p className="text-xs text-zinc-400">
+                Wajib mengunggah foto Kartu Tanda Mahasiswa (KTM) yang masih berlaku (JPG/PNG/WEBP, maks. 5MB).
+              </p>
+
+              {ktmError && <p className="text-xs text-rose-600">{ktmError}</p>}
             </div>
 
             {formError && (
-              <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">
-                <svg className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                </svg>
-                <div>{formError}</div>
+              <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">
+                {formError}
               </div>
             )}
 
-            <div className="flex justify-end pt-4 border-t border-zinc-100 dark:border-zinc-800">
+            <div className="pt-3">
               <button
                 type="submit"
                 disabled={modalLoading}
-                className="rounded-xl bg-emerald-600 px-6 py-2.5 text-sm font-bold text-white shadow-xs hover:bg-emerald-700 transition-colors disabled:opacity-60 cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-zinc-800 disabled:opacity-60 cursor-pointer"
               >
-                {modalLoading ? "Mendaftar..." : "Daftar Penjual"}
+                <span>{modalLoading ? "Mendaftarkan..." : "Aktifkan Akun Penjual"}</span>
+                {!modalLoading && (
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                )}
               </button>
             </div>
           </form>
@@ -250,48 +253,27 @@ export function SellerSection({ user }: { user: UserWithKampus }) {
 
   // View for already registered seller
   return (
-    <div className="space-y-5">
-      {/* Seller Active Status Card */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </span>
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-              Status Hak Akses Penjual
-            </h3>
-            <span className="rounded-full bg-zinc-100 border border-zinc-200 px-2.5 py-0.5 text-[11px] font-bold text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-              Aktif
-            </span>
-          </div>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-md pl-9">
-            Akun Anda sudah terdaftar sebagai penjual aktif. Anda dapat mengunggah iklan dan menerima pesanan.
-          </p>
-        </div>
-      </div>
-
-      {/* Bank Account Information Card */}
-      <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800/80">
+    <div className="space-y-6">
+      <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-6 sm:p-10 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-zinc-100 pb-6">
           <div>
-            <h3 className="text-sm font-bold text-zinc-950 dark:text-zinc-50 flex items-center gap-2">
-              <svg className="h-4 w-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-              Rekening Pencairan Penjualan
-            </h3>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-              Digunakan untuk transfer dana dari setiap transaksi penjualan Anda yang telah selesai.
+            <div className="flex items-center gap-2.5">
+              <h2 className="text-xl sm:text-2xl font-normal text-zinc-900 tracking-tight">
+                Rekening &amp; Akses Penjual
+              </h2>
+              <span className="inline-flex items-center rounded-lg border border-amber-400 bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                Penjual Aktif
+              </span>
+            </div>
+            <p className="text-sm text-zinc-500 mt-1">
+              Dana hasil penjualan produk akan dicairkan ke rekening atau e-wallet di bawah ini setelah pesanan selesai.
             </p>
           </div>
           {!isEditingBank && (
             <button
               type="button"
               onClick={() => setIsEditingBank(true)}
-              className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700 transition-colors"
+              className="shrink-0 rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 hover:bg-zinc-100 transition-colors cursor-pointer"
             >
               Ubah Rekening
             </button>
@@ -299,49 +281,55 @@ export function SellerSection({ user }: { user: UserWithKampus }) {
         </div>
 
         {!isEditingBank ? (
-          /* Bank Card Motif View */
-          <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-zinc-900 shadow-sm relative overflow-hidden space-y-3 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-zinc-100">
+          <div className="rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                 {bankValue.namaBank || user.nama_bank || "Bank / E-Wallet"}
               </span>
-              <span className="text-[10px] bg-zinc-200 px-2 py-0.5 rounded text-zinc-600 font-mono dark:bg-zinc-700 dark:text-zinc-300">
-                TERVERIFIKASI
+              <span className="rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
+                ✓ Aktif
               </span>
             </div>
             <div>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">Nomor Rekening</p>
-              <p className="text-lg font-mono font-bold tracking-wider text-zinc-900 dark:text-zinc-100">
+              <p className="text-xs text-zinc-500">Nomor Rekening / E-Wallet</p>
+              <p className="mt-0.5 text-lg sm:text-xl font-mono font-semibold tracking-wider text-zinc-950">
                 {bankValue.noRekening || user.no_rekening}
               </p>
             </div>
-            <div className="pt-1 border-t border-zinc-200 flex items-center justify-between text-xs text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
-              <span>Atas Nama: <strong className="text-zinc-900 dark:text-zinc-100">{bankValue.namaPemilikRekening || user.nama_pemilik_rekening}</strong></span>
+            <div className="border-t border-zinc-200/80 pt-3 text-xs text-zinc-500">
+              Atas Nama:{" "}
+              <strong className="font-medium text-zinc-900">
+                {bankValue.namaPemilikRekening || user.nama_pemilik_rekening}
+              </strong>
             </div>
           </div>
         ) : (
-          /* Form View */
-          <form onSubmit={handleBankSubmit} className="space-y-4 pt-1">
+          <form onSubmit={handleBankSubmit} className="space-y-5">
             <BankFields
               idPrefix="bank"
               value={bankValue}
               onChange={setBankValue}
               errors={bankErrors}
             />
-            <div className="flex items-center justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setIsEditingBank(false)}
-                className="rounded-xl border border-zinc-300 px-4 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-              >
-                Batal
-              </button>
+            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 type="submit"
                 disabled={bankLoading}
-                className="rounded-xl bg-zinc-950 px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors disabled:opacity-60 cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 px-7 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-zinc-800 transition-colors disabled:opacity-60 cursor-pointer"
               >
-                {bankLoading ? "Menyimpan..." : "Simpan Data Rekening"}
+                <span>{bankLoading ? "Menyimpan..." : "Simpan Data Rekening"}</span>
+                {!bankLoading && (
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsEditingBank(false)}
+                className="w-full sm:w-auto rounded-xl border border-zinc-300 px-6 py-3.5 text-sm font-medium text-zinc-800 hover:bg-zinc-100 transition-colors cursor-pointer"
+              >
+                Batal
               </button>
             </div>
           </form>

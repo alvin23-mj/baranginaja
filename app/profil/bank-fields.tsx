@@ -21,48 +21,73 @@ export function BankFields({
   errors: Partial<Record<keyof BankFieldsValue, string>>;
   idPrefix: string;
 }) {
+  const inputClass = (hasError?: boolean) =>
+    `w-full rounded-xl border bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-1 transition-all ${
+      hasError
+        ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500"
+        : "border-zinc-300 focus:border-zinc-900 focus:ring-zinc-900"
+    }`;
+
+  const labelClass = "block text-sm font-medium text-zinc-700 mb-1.5";
+  const errorClass = "mt-1.5 text-xs text-rose-600";
+
   return (
-    <div className="flex flex-col gap-4">
-      {/* Nama Bank */}
-      <div className="flex flex-col gap-1.5">
-        <label
-          htmlFor={`${idPrefix}_nama_bank`}
-          className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
-        >
-          Nama Bank / E-Wallet <span className="text-rose-500">*</span>
-        </label>
-        <div className="relative">
-          <select
-            id={`${idPrefix}_nama_bank`}
-            value={value.namaBank}
-            onChange={(e) => onChange({ ...value, namaBank: e.target.value })}
-            className="h-10 w-full rounded-xl border border-zinc-300 bg-white pl-9 pr-8 text-xs font-medium text-zinc-950 shadow-2xs outline-none focus:border-zinc-500 focus:ring-2 focus:ring-zinc-900/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:focus:border-zinc-500 dark:focus:ring-zinc-100/10 transition-all"
-          >
-            <option value="" disabled>
-              -- Pilih Bank / E-Wallet --
-            </option>
-            {BANK_OPTIONS.map((bank) => (
-              <option key={bank} value={bank}>
-                {bank}
+    <div className="space-y-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* Nama Bank */}
+        <div>
+          <label htmlFor={`${idPrefix}_nama_bank`} className={labelClass}>
+            Nama Bank / E-Wallet <span className="text-rose-500">*</span>
+          </label>
+          <div className="relative">
+            <select
+              id={`${idPrefix}_nama_bank`}
+              value={value.namaBank}
+              onChange={(e) => onChange({ ...value, namaBank: e.target.value })}
+              className={`${inputClass(Boolean(errors.namaBank))} appearance-none pr-11 cursor-pointer ${
+                value.namaBank ? "" : "text-zinc-400"
+              }`}
+            >
+              <option value="" disabled>
+                Pilih bank / e-wallet
               </option>
-            ))}
-          </select>
-          <svg className="absolute left-3 top-3 h-4 w-4 text-zinc-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-          </svg>
+              {BANK_OPTIONS.map((bank) => (
+                <option key={bank} value={bank} className="text-zinc-900">
+                  {bank}
+                </option>
+              ))}
+            </select>
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-zinc-500">
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+          {errors.namaBank && <p className={errorClass}>{errors.namaBank}</p>}
         </div>
-        {errors.namaBank && (
-          <p className="text-xs text-rose-600 dark:text-rose-400 font-medium">{errors.namaBank}</p>
-        )}
+
+        {/* Nomor Rekening */}
+        <div>
+          <label htmlFor={`${idPrefix}_no_rekening`} className={labelClass}>
+            Nomor Rekening / E-Wallet <span className="text-rose-500">*</span>
+          </label>
+          <input
+            id={`${idPrefix}_no_rekening`}
+            type="text"
+            inputMode="numeric"
+            placeholder="Contoh: 1234567890"
+            value={value.noRekening}
+            onChange={(e) => onChange({ ...value, noRekening: e.target.value })}
+            className={inputClass(Boolean(errors.noRekening))}
+          />
+          {errors.noRekening && <p className={errorClass}>{errors.noRekening}</p>}
+        </div>
       </div>
 
       {/* Nama Bank Lainnya */}
       {value.namaBank === "Lainnya" && (
-        <div className="flex flex-col gap-1.5">
-          <label
-            htmlFor={`${idPrefix}_nama_bank_lainnya`}
-            className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
-          >
+        <div>
+          <label htmlFor={`${idPrefix}_nama_bank_lainnya`} className={labelClass}>
             Sebutkan Nama Bank / Layanan Lain <span className="text-rose-500">*</span>
           </label>
           <input
@@ -71,68 +96,27 @@ export function BankFields({
             placeholder="Contoh: Bank Jatim / Seabank"
             value={value.namaBankLainnya}
             onChange={(e) => onChange({ ...value, namaBankLainnya: e.target.value })}
-            className="h-10 w-full rounded-xl border border-zinc-300 bg-white px-3.5 text-xs text-zinc-950 shadow-2xs outline-none focus:border-zinc-500 focus:ring-2 focus:ring-zinc-900/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:focus:border-zinc-500 transition-all"
+            className={inputClass(Boolean(errors.namaBankLainnya))}
           />
-          {errors.namaBankLainnya && (
-            <p className="text-xs text-rose-600 dark:text-rose-400 font-medium">
-              {errors.namaBankLainnya}
-            </p>
-          )}
+          {errors.namaBankLainnya && <p className={errorClass}>{errors.namaBankLainnya}</p>}
         </div>
       )}
 
-      {/* Nomor Rekening */}
-      <div className="flex flex-col gap-1.5">
-        <label
-          htmlFor={`${idPrefix}_no_rekening`}
-          className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
-        >
-          Nomor Rekening / No. HP E-Wallet <span className="text-rose-500">*</span>
-        </label>
-        <div className="relative">
-          <input
-            id={`${idPrefix}_no_rekening`}
-            type="text"
-            inputMode="numeric"
-            placeholder="1234567890"
-            value={value.noRekening}
-            onChange={(e) => onChange({ ...value, noRekening: e.target.value })}
-            className="h-10 w-full rounded-xl border border-zinc-300 bg-white pl-9 pr-3.5 text-xs font-mono text-zinc-950 shadow-2xs outline-none focus:border-zinc-500 focus:ring-2 focus:ring-zinc-900/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:focus:border-zinc-500 transition-all"
-          />
-          <svg className="absolute left-3 top-3 h-4 w-4 text-zinc-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
-          </svg>
-        </div>
-        {errors.noRekening && (
-          <p className="text-xs text-rose-600 dark:text-rose-400 font-medium">{errors.noRekening}</p>
-        )}
-      </div>
-
       {/* Nama Pemilik Rekening */}
-      <div className="flex flex-col gap-1.5">
-        <label
-          htmlFor={`${idPrefix}_nama_pemilik_rekening`}
-          className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
-        >
-          Nama Pemilik Rekening (Sesuai Buku Tabungan/Akun) <span className="text-rose-500">*</span>
+      <div>
+        <label htmlFor={`${idPrefix}_nama_pemilik_rekening`} className={labelClass}>
+          Nama Pemilik Rekening <span className="text-rose-500">*</span>
         </label>
-        <div className="relative">
-          <input
-            id={`${idPrefix}_nama_pemilik_rekening`}
-            type="text"
-            placeholder="Contoh: Budi Santoso"
-            value={value.namaPemilikRekening}
-            onChange={(e) => onChange({ ...value, namaPemilikRekening: e.target.value })}
-            className="h-10 w-full rounded-xl border border-zinc-300 bg-white pl-9 pr-3.5 text-xs text-zinc-950 shadow-2xs outline-none focus:border-zinc-500 focus:ring-2 focus:ring-zinc-900/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:focus:border-zinc-500 transition-all"
-          />
-          <svg className="absolute left-3 top-3 h-4 w-4 text-zinc-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-          </svg>
-        </div>
+        <input
+          id={`${idPrefix}_nama_pemilik_rekening`}
+          type="text"
+          placeholder="Sesuai buku tabungan / akun e-wallet"
+          value={value.namaPemilikRekening}
+          onChange={(e) => onChange({ ...value, namaPemilikRekening: e.target.value })}
+          className={inputClass(Boolean(errors.namaPemilikRekening))}
+        />
         {errors.namaPemilikRekening && (
-          <p className="text-xs text-rose-600 dark:text-rose-400 font-medium">
-            {errors.namaPemilikRekening}
-          </p>
+          <p className={errorClass}>{errors.namaPemilikRekening}</p>
         )}
       </div>
     </div>

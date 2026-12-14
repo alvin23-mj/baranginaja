@@ -33,277 +33,280 @@ export function ProfileTabsClient({
         .toUpperCase()
     : "US";
 
+  const accountSummary = [
+    {
+      number: "01",
+      title: "Kecamatan Domisili",
+      desc: districtName !== "-" ? `Kec. ${districtName}, Surabaya` : "Belum diatur",
+    },
+    {
+      number: "02",
+      title: "Produk Dagangan",
+      desc: `${productCount} barang terdaftar di katalog`,
+    },
+    {
+      number: "03",
+      title: "Kontak WhatsApp",
+      desc: user.no_hp || "Belum diatur",
+    },
+  ];
+
+  const verifLabel =
+    user.status_verifikasi === "verified"
+      ? "Terverifikasi"
+      : user.status_verifikasi === "pending"
+        ? "Menunggu Verifikasi"
+        : "Verifikasi Ditolak";
+
+  const verifBadgeClass =
+    user.status_verifikasi === "verified"
+      ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+      : user.status_verifikasi === "pending"
+        ? "border-amber-400 bg-amber-100 text-amber-800"
+        : "border-rose-300 bg-rose-50 text-rose-700";
+
   return (
-    <div className="space-y-6">
-      {/* ========================================================================= */}
-      {/* 1. HERO PROFILE BANNER CARD (BLACK BACKGROUND WITH CUT-OFF WATERMARK)    */}
-      {/* ========================================================================= */}
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-800 bg-[#141416] p-5 sm:p-8 text-white shadow-xl">
-        {/* Watermark Logo BaranginAja (Diturunkan Kebawah & Digeser Kanan ke Pinggir Card) */}
-        <div
-          aria-hidden="true"
-          className="absolute -bottom-3 right-1 sm:-bottom-4 sm:right-2 lg:-bottom-5 lg:right-3 select-none pointer-events-none z-0"
-        >
-          <span className="text-3xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[96px] font-black tracking-tighter leading-none text-zinc-700/20">
-            barangin<span className="text-zinc-600/25">aja</span>
-          </span>
-        </div>
+    <div>
+      {/* Header (Senada dengan Jual Barang) */}
+      <Link
+        href="/jual"
+        className="mb-5 inline-flex items-center gap-1.5 text-sm text-zinc-500 transition-colors hover:text-zinc-900"
+      >
+        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        Kembali ke Akun Saya
+      </Link>
 
-        <div className="relative z-10 space-y-6">
-          {/* Subtitle Accent Tag */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-500">
-              AKUN RESMI KAMPUS &amp; WARGA SURABAYA
-            </span>
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-                user.status_verifikasi === "verified"
-                  ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
-                  : user.status_verifikasi === "pending"
-                  ? "bg-amber-500/10 text-amber-400 border border-amber-500/30"
-                  : "bg-rose-500/10 text-rose-400 border border-rose-500/30"
-              }`}
-            >
-              <span className={`h-2 w-2 rounded-full ${user.status_verifikasi === "verified" ? "bg-emerald-400" : user.status_verifikasi === "pending" ? "bg-amber-400 animate-pulse" : "bg-rose-400"}`} />
-              Status: {user.status_verifikasi === "verified" ? "Terverifikasi" : user.status_verifikasi === "pending" ? "Menunggu Verifikasi" : "Ditolak"}
-            </span>
-          </div>
-
-          {/* User Main Info & Actions */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="flex items-center gap-4">
-              {/* Avatar Circle */}
-              <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-zinc-800 to-zinc-950 font-black text-2xl text-white shadow-xl border-2 border-zinc-700">
-                {initials}
-                {user.status_verifikasi === "verified" && (
-                  <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white shadow-md border-2 border-[#141416] text-xs" title="Terverifikasi">
-                    ✓
-                  </span>
-                )}
-              </div>
-
-              {/* User Info */}
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                    {user.nama_lengkap}
-                  </h1>
-                  {user.role === "admin" && (
-                    <span className="rounded-full bg-purple-500/20 border border-purple-500/40 px-2.5 py-0.5 text-xs font-bold text-purple-300">
-                      👑 Admin
-                    </span>
-                  )}
-                  {user.is_seller && (
-                    <span className="rounded-full bg-emerald-500/20 border border-emerald-500/40 px-2.5 py-0.5 text-xs font-bold text-emerald-300">
-                      Penjual Aktif
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs text-zinc-400 font-mono">{user.email}</p>
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto shrink-0">
-              <Link
-                href="/pesanan-saya"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-zinc-950 hover:bg-zinc-200 transition-colors shadow-xs cursor-pointer flex-1 sm:flex-initial"
-              >
-                Pesanan Saya
-              </Link>
-              {user.is_seller ? (
-                <Link
-                  href="/jual"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800/80 hover:bg-zinc-700 text-white px-4 py-2.5 text-xs font-bold transition-colors cursor-pointer flex-1 sm:flex-initial"
-                >
-                  + Jual Barang
-                </Link>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("penjual")}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800/80 hover:bg-zinc-700 text-white px-4 py-2.5 text-xs font-bold transition-colors cursor-pointer flex-1 sm:flex-initial"
-                >
-                  Daftar Akun Penjual
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Quick Info Pills */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-4 border-t border-zinc-800/80 text-xs">
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3">
-              <span className="text-[11px] font-medium text-zinc-400 block">Kecamatan Domisili</span>
-              <span className="font-semibold text-white truncate block mt-0.5">
-                {districtName !== "-" ? `Kec. ${districtName}` : "Belum Diatur"}
-              </span>
-            </div>
-
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3">
-              <span className="text-[11px] font-medium text-zinc-400 block">Produk Dagangan Saya</span>
-              <span className="font-bold text-emerald-400 mt-0.5 block">
-                {productCount} Barang Katalog
-              </span>
-            </div>
-
-            <div className="col-span-1 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3">
-              <span className="text-[11px] font-medium text-zinc-400 block">Nomor Kontak WhatsApp</span>
-              <span className="font-mono font-semibold text-white mt-0.5 block">
-                {user.no_hp || "-"}
-              </span>
-            </div>
-          </div>
-        </div>
+      <div className="mb-6 sm:mb-8">
+        <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
+          Profil Pengguna
+        </p>
+        <h1 className="mt-1 text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight text-zinc-950">
+          Pengaturan Profil &amp; Akun
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm sm:text-base text-zinc-500 leading-relaxed">
+          Kelola data diri, alamat domisili Surabaya, dan pengaturan rekening pencairan penjual di BaranginAja.
+        </p>
       </div>
 
-      {/* ========================================================================= */}
-      {/* 2. TABBED NAVIGATION BAR                                                 */}
-      {/* ========================================================================= */}
-      <div className="flex items-center gap-1.5 border-b border-zinc-200 dark:border-zinc-800 overflow-x-auto scrollbar-none pb-0.5">
+      {/* Tab Navigation Bar */}
+      <div className="mb-8 flex items-center gap-1 border-b border-zinc-200/90 overflow-x-auto scrollbar-hide">
         <button
           type="button"
           onClick={() => setActiveTab("profil")}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+          className={`-mb-px flex items-center gap-2 border-b-2 px-3 sm:px-4 py-3 text-xs sm:text-sm font-normal transition-colors whitespace-nowrap cursor-pointer ${
             activeTab === "profil"
-              ? "border-zinc-950 text-zinc-950 dark:border-white dark:text-white"
-              : "border-transparent text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
+              ? "border-zinc-950 text-zinc-950"
+              : "border-transparent text-zinc-500 hover:text-zinc-900 hover:border-zinc-300"
           }`}
         >
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
           </svg>
-          Data Diri &amp; Lokasi
+          <span>Data Diri &amp; Lokasi</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab("penjual")}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+          className={`-mb-px flex items-center gap-2 border-b-2 px-3 sm:px-4 py-3 text-xs sm:text-sm font-normal transition-colors whitespace-nowrap cursor-pointer ${
             activeTab === "penjual"
-              ? "border-zinc-950 text-zinc-950 dark:border-white dark:text-white"
-              : "border-transparent text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
+              ? "border-zinc-950 text-zinc-950"
+              : "border-transparent text-zinc-500 hover:text-zinc-900 hover:border-zinc-300"
           }`}
         >
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
-          Fitur &amp; Rekening Penjual
+          <span>Fitur &amp; Rekening Penjual</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab("keamanan")}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+          className={`-mb-px flex items-center gap-2 border-b-2 px-3 sm:px-4 py-3 text-xs sm:text-sm font-normal transition-colors whitespace-nowrap cursor-pointer ${
             activeTab === "keamanan"
-              ? "border-zinc-950 text-zinc-950 dark:border-white dark:text-white"
-              : "border-transparent text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
+              ? "border-zinc-950 text-zinc-950"
+              : "border-transparent text-zinc-500 hover:text-zinc-900 hover:border-zinc-300"
           }`}
         >
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
           </svg>
-          Ringkasan Akses &amp; Bantuan
+          <span>Ringkasan Akses &amp; Bantuan</span>
         </button>
       </div>
 
-      {/* ========================================================================= */}
-      {/* 3. TAB CONTENT VIEWS                                                     */}
-      {/* ========================================================================= */}
-      {activeTab === "profil" && (
-        <div className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-5 animate-in fade-in duration-200">
-          <div>
-            <h2 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
-              Edit Data Diri &amp; Domisili
-            </h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-              Perbarui nama lengkap, nomor telepon WhatsApp, lokasi kecamatan, dan titik pin lokasi Anda.
+      {/* Main 2-Column Grid (Sama persis seperti Halaman Jual Barang) */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        {/* Kolom Kiri: Konten Form / Tab */}
+        <div className="lg:col-span-8">
+          {activeTab === "profil" && (
+            <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-6 sm:p-10">
+              <div className="mb-6">
+                <h2 className="text-xl sm:text-2xl font-normal text-zinc-900 tracking-tight">
+                  Edit Data Diri &amp; Domisili
+                </h2>
+                <p className="text-sm text-zinc-500 mt-1">
+                  Perbarui nama lengkap, nomor WhatsApp, lokasi kecamatan, dan titik pin lokasi Anda.
+                </p>
+              </div>
+
+              <ProfileForm user={user} districts={districts} campuses={campuses} />
+            </div>
+          )}
+
+          {activeTab === "penjual" && <SellerSection user={user} />}
+
+          {activeTab === "keamanan" && (
+            <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-6 sm:p-10 space-y-6">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-normal text-zinc-900 tracking-tight">
+                  Status Otorisasi &amp; Akses Akun
+                </h2>
+                <p className="text-sm text-zinc-500 mt-1">
+                  Informasi hak akses sistem dan status verifikasi akun kampus kamu di BaranginAja.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-5 space-y-1.5">
+                  <span className="text-xs font-medium text-zinc-500">Role Hak Akses Sistem</span>
+                  <p className="text-base font-semibold uppercase font-mono text-zinc-950">
+                    {user.role}
+                  </p>
+                  <p className="text-xs text-zinc-500 leading-relaxed">
+                    {user.role === "admin"
+                      ? "Akses penuh ke dashboard manajemen admin."
+                      : "Pengguna terdaftar platform BaranginAja."}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-5 space-y-1.5">
+                  <span className="text-xs font-medium text-zinc-500">Status Verifikasi Kampus</span>
+                  <p className="text-base font-semibold uppercase font-mono text-zinc-950">
+                    {user.status_verifikasi}
+                  </p>
+                  <p className="text-xs text-zinc-500 leading-relaxed">
+                    Status verifikasi identitas domisili &amp; mahasiswa Surabaya.
+                  </p>
+                </div>
+              </div>
+
+              <div className="border-t border-zinc-100 pt-5 space-y-3">
+                <h3 className="text-sm font-medium text-zinc-700">Pintasan Menu Pengguna</h3>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/pesanan-saya"
+                    className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium text-zinc-800 hover:bg-zinc-100 transition-colors"
+                  >
+                    <span>Lihat Pesanan Saya</span>
+                  </Link>
+
+                  {user.is_seller && (
+                    <Link
+                      href="/jual/tambah"
+                      className="inline-flex items-center gap-2 rounded-xl bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800 transition-colors"
+                    >
+                      <span>Pasang Barang Baru</span>
+                    </Link>
+                  )}
+
+                  {user.role === "admin" && (
+                    <Link
+                      href="/admin"
+                      className="inline-flex items-center gap-2 rounded-xl border border-amber-400 bg-amber-100 px-5 py-2.5 text-sm font-medium text-amber-900 hover:bg-amber-200/70 transition-colors"
+                    >
+                      <span>Buka Dashboard Admin</span>
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Kolom Kanan: Sidebar Kartu Putih (Sama persis seperti Halaman Jual Barang) */}
+        <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+          <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-6 sm:p-8">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-zinc-200 bg-zinc-100 text-base font-semibold text-zinc-900">
+                {initials}
+              </div>
+              <div className="min-w-0">
+                <h2 className="truncate text-lg font-normal text-zinc-900 tracking-tight">
+                  {user.nama_lengkap}
+                </h2>
+                <p className="truncate text-xs text-zinc-500">{user.email}</p>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              <span className={`inline-flex items-center rounded-lg border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${verifBadgeClass}`}>
+                {verifLabel}
+              </span>
+              {user.is_seller && (
+                <span className="inline-flex items-center rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-700">
+                  Penjual Aktif
+                </span>
+              )}
+              {user.role === "admin" && (
+                <span className="inline-flex items-center rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-700">
+                  Admin
+                </span>
+              )}
+            </div>
+
+            <div className="mt-6 space-y-4 border-t border-zinc-100 pt-5">
+              {accountSummary.map((item) => (
+                <div key={item.number} className="flex gap-3.5">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-amber-400 bg-amber-100 text-[11px] font-bold text-amber-800">
+                    {item.number}
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-medium text-zinc-900">{item.title}</h3>
+                    <p className="mt-0.5 text-xs leading-relaxed text-zinc-500">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-6 sm:p-8">
+            <h3 className="text-lg font-normal text-zinc-900 tracking-tight">
+              Kelola Toko &amp; Pesanan
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-500">
+              {user.is_seller
+                ? "Pantau daftar produk jualanmu, cek pesanan pembelian, atau pasang barang bekas baru di katalog."
+                : "Ingin mulai berjualan? Buka tab Fitur & Rekening Penjual untuk mengaktifkan mode penjual."}
             </p>
+            {user.is_seller ? (
+              <Link
+                href="/jual/tambah"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-100"
+              >
+                <span>Jual Barang Baru</span>
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setActiveTab("penjual")}
+                className="mt-5 inline-flex items-center gap-2 rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-100 cursor-pointer"
+              >
+                <span>Daftar Akun Penjual</span>
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            )}
           </div>
-
-          <ProfileForm user={user} districts={districts} campuses={campuses} />
-        </div>
-      )}
-
-      {activeTab === "penjual" && (
-        <div className="space-y-5 animate-in fade-in duration-200">
-          <SellerSection user={user} />
-        </div>
-      )}
-
-      {activeTab === "keamanan" && (
-        <div className="space-y-5 animate-in fade-in duration-200">
-          {/* Card Status Keamanan Akun */}
-          <div className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
-            <h2 className="text-base font-bold text-zinc-950 dark:text-zinc-50 flex items-center gap-2">
-              <svg className="h-4 w-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-              Status Otorisasi &amp; Akses Akun
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-800/50 space-y-1">
-                <span className="text-zinc-500 dark:text-zinc-400 font-medium">Role Hak Akses System</span>
-                <p className="font-bold text-zinc-900 dark:text-zinc-100 uppercase font-mono">
-                  {user.role}
-                </p>
-                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                  {user.role === "admin" ? "Akses penuh ke dashboard manajemen admin" : "Pengguna terdaftar platform BaranginAja"}
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-800/50 space-y-1">
-                <span className="text-zinc-500 dark:text-zinc-400 font-medium">Status Verifikasi Kampus</span>
-                <p className="font-bold text-zinc-900 dark:text-zinc-100 uppercase font-mono">
-                  {user.status_verifikasi}
-                </p>
-                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                  Status verifikasi identitas domisili &amp; mahasiswa Surabaya
-                </p>
-              </div>
-            </div>
-
-            {/* Quick Links Menu */}
-            <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
-              <h3 className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                Pintasan Menu Pengguna
-              </h3>
-              <div className="flex flex-wrap gap-2 text-xs">
-                <Link
-                  href="/pesanan-saya"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-3.5 py-2 font-semibold text-zinc-800 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700 transition-colors"
-                >
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                  </svg>
-                  Lihat Pesanan Saya
-                </Link>
-
-                {user.is_seller && (
-                  <Link
-                    href="/jual"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 px-3.5 py-2 font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
-                  >
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-                    </svg>
-                    Jual Barang Baru
-                  </Link>
-                )}
-
-                {user.role === "admin" && (
-                  <Link
-                    href="/admin"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-purple-300 bg-purple-50 px-3.5 py-2 font-semibold text-purple-700 hover:bg-purple-100 dark:border-purple-800 dark:bg-purple-950/40 dark:text-purple-300 dark:hover:bg-purple-900/50 transition-colors"
-                  >
-                    👑 Buka Dashboard Admin
-                  </Link>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+        </aside>
+      </div>
     </div>
   );
 }
