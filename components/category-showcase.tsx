@@ -14,7 +14,6 @@ interface ShowcaseItem {
   keyword: string;
   fallbackSlug: string;
   title: string;
-  objectsCount: string;
   description: string;
   ctaText: string;
   imageUrl: string;
@@ -27,7 +26,6 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
     keyword: "perabot",
     fallbackSlug: "perabot",
     title: "Perabot & Kamar Kost",
-    objectsCount: "18 Barang",
     description: "Meja belajar, kursi, lemari, dan perlengkapan kos siap pakai.",
     ctaText: "JELAJAHI PERABOT",
     imageUrl:
@@ -39,7 +37,6 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
     keyword: "elektronik",
     fallbackSlug: "elektronik",
     title: "Elektronik & Gadget",
-    objectsCount: "12 Barang",
     description: "Monitor, keyboard, audio, dan periferal penunjang studi.",
     ctaText: "JELAJAHI ELEKTRONIK",
     imageUrl:
@@ -51,7 +48,6 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
     keyword: "buku",
     fallbackSlug: "buku",
     title: "Buku & Diktat Kuliah",
-    objectsCount: "09 Barang",
     description: "Buku teks kuliah, diktat, dan materi catatan mahasiswa.",
     ctaText: "JELAJAHI BUKU",
     imageUrl:
@@ -63,7 +59,6 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
     keyword: "transportasi",
     fallbackSlug: "transportasi",
     title: "Transportasi & Hobi",
-    objectsCount: "07 Barang",
     description: "Sepeda kampus, helm SNI, dan perlengkapan hobi mahasiswa.",
     ctaText: "JELAJAHI HOBI",
     imageUrl:
@@ -118,11 +113,6 @@ export function CategoryShowcase({ categories = [] }: CategoryShowcaseProps) {
                   {/* Top-Left Number Tag */}
                   <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 rounded bg-white/95 px-1.5 py-0.5 sm:px-2 text-[10px] sm:text-xs font-bold text-zinc-900 shadow-xs backdrop-blur-xs">
                     {item.number}
-                  </div>
-
-                  {/* Bottom-Right Count Badge */}
-                  <div className="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 rounded bg-zinc-950/85 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-medium text-white shadow-xs backdrop-blur-xs tracking-wide">
-                    {item.objectsCount}
                   </div>
                 </div>
 
