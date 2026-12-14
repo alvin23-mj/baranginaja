@@ -73,11 +73,11 @@ export function UserDashboardView({
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex w-full sm:w-auto flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
             {isSeller && (
               <Link
                 href="/jual/tambah"
-                className="inline-flex items-center gap-2 rounded-xl bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-zinc-800"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-zinc-800"
               >
                 <span>Pasang Barang</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={2} />
@@ -85,7 +85,7 @@ export function UserDashboardView({
             )}
             <Link
               href="/profil"
-              className="inline-flex items-center justify-center rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-100"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-100"
             >
               Pengaturan Profil
             </Link>

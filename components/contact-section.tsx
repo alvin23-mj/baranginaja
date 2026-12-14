@@ -245,7 +245,7 @@ export function ContactSection() {
                       )}
                     </button>
 
-                    <div className="relative w-full sm:w-auto">
+                    <div className="relative mt-2 sm:mt-0 w-full sm:w-auto">
                       {/* Label Rekomendasi di atas tombol WhatsApp (Warna kuning muda / light amber) */}
                       <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg border border-amber-400 bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider shadow-xs whitespace-nowrap pointer-events-none z-10">
                         <svg className="w-2.5 h-2.5 fill-none stroke-current stroke-[2]" viewBox="0 0 24 24">
