@@ -17,9 +17,9 @@ export const metadata: Metadata = {
   description:
     "Platform jual beli barang bekas terpercaya antar warga dan mahasiswa di 31 kecamatan Kota Surabaya",
   icons: {
-    icon: "/logo-white.png",
-    shortcut: "/logo-white.png",
-    apple: "/logo-white.png",
+    icon: "/logo-black.png",
+    shortcut: "/logo-black.png",
+    apple: "/logo-black.png",
   },
 };
 
