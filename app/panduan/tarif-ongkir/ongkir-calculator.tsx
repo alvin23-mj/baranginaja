@@ -12,15 +12,12 @@ export function OngkirCalculator() {
   const roundedTotal = Math.ceil(rawTotal / 5000) * 5000;
 
   return (
-    <div className="bg-white p-7 sm:p-9 rounded-2xl sm:rounded-3xl shadow-md space-y-6">
+    <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-6 sm:p-10 space-y-6">
       <div>
-        <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
-          Simulasi Mandiri
-        </span>
-        <h3 className="text-xl sm:text-2xl font-normal text-zinc-900 leading-snug mt-1">
+        <h2 className="text-xl sm:text-2xl font-normal text-zinc-900 tracking-tight">
           Kalkulator Estimasi Ongkos Kirim
-        </h3>
-        <p className="text-sm text-zinc-600 mt-1 leading-relaxed">
+        </h2>
+        <p className="text-sm text-zinc-500 mt-1">
           Geser perkiraan jarak dan berat untuk melihat estimasi ongkir otomatis di Surabaya.
         </p>
       </div>
@@ -29,8 +26,8 @@ export function OngkirCalculator() {
         {/* Input Jarak */}
         <div className="space-y-2">
           <div className="flex justify-between text-sm">
-            <span className="font-semibold text-zinc-700">Perkiraan Jarak</span>
-            <span className="font-mono font-bold text-zinc-950">{distanceKm} km</span>
+            <span className="font-medium text-zinc-700">Perkiraan Jarak</span>
+            <span className="font-semibold text-zinc-950">{distanceKm} km</span>
           </div>
           <input
             type="range"
@@ -51,8 +48,8 @@ export function OngkirCalculator() {
         {/* Input Berat */}
         <div className="space-y-2">
           <div className="flex justify-between text-sm">
-            <span className="font-semibold text-zinc-700">Perkiraan Berat Barang</span>
-            <span className="font-mono font-bold text-zinc-950">{weightKg} kg</span>
+            <span className="font-medium text-zinc-700">Perkiraan Berat Barang</span>
+            <span className="font-semibold text-zinc-950">{weightKg} kg</span>
           </div>
           <input
             type="range"
@@ -72,23 +69,23 @@ export function OngkirCalculator() {
       </div>
 
       {/* Hasil Perhitungan */}
-      <div className="rounded-2xl bg-zinc-50 p-5 sm:p-6 space-y-3">
+      <div className="rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-5 sm:p-6 space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-3 border-b border-zinc-200/80 text-xs sm:text-sm">
           <div>
-            <span className="text-zinc-500 block">Biaya Jarak:</span>
-            <span className="font-semibold text-zinc-800">
+            <span className="text-zinc-500 block">Biaya Jarak</span>
+            <span className="font-medium text-zinc-800">
               {distanceKm} km × Rp 2.500 = Rp {baseJarak.toLocaleString("id-ID")}
             </span>
           </div>
           <div>
-            <span className="text-zinc-500 block">Biaya Berat:</span>
-            <span className="font-semibold text-zinc-800">
+            <span className="text-zinc-500 block">Biaya Berat</span>
+            <span className="font-medium text-zinc-800">
               {weightKg} kg × Rp 5.000 = Rp {baseBerat.toLocaleString("id-ID")}
             </span>
           </div>
           <div>
-            <span className="text-zinc-500 block">Subtotal Dasar:</span>
-            <span className="font-semibold text-zinc-800">
+            <span className="text-zinc-500 block">Subtotal Dasar</span>
+            <span className="font-medium text-zinc-800">
               Rp {rawTotal.toLocaleString("id-ID")}
             </span>
           </div>
@@ -100,10 +97,10 @@ export function OngkirCalculator() {
               Total Tarif Ongkir Kurir
             </span>
             <p className="text-xs text-zinc-500">
-              (Setelah pembulatan ke kelipatan Rp 5.000 terdekat)
+              Setelah pembulatan ke kelipatan Rp 5.000 terdekat
             </p>
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-zinc-950">
+          <div className="text-2xl sm:text-3xl font-semibold text-zinc-950">
             Rp {roundedTotal.toLocaleString("id-ID")}
           </div>
         </div>

@@ -7,107 +7,154 @@ export const metadata = {
     "Rincian tarif jarak dan berat serta rumus perhitungan ongkos kirim transparan di BaranginAja Surabaya.",
 };
 
+const TARIFF_RULES = [
+  {
+    number: "01",
+    title: "Tarif Jarak Rp 2.500 / km",
+    desc: "Dihitung otomatis dari estimasi rute titik penjemputan penjual menuju alamat pembeli di Surabaya.",
+  },
+  {
+    number: "02",
+    title: "Tarif Berat Rp 5.000 / kg",
+    desc: "Dihitung berdasarkan berat paket pesanan per kilogram agar penanganan kurir tetap aman.",
+  },
+  {
+    number: "03",
+    title: "Opsi Hemat COD Rp 0",
+    desc: "Bertemu langsung di titik temu publik Surabaya (kampus, minimarket, taman kota) bebas ongkir.",
+  },
+];
+
 export default function TarifOngkirPage() {
   return (
-    <main className="flex-1 bg-[#f0f0f0] text-zinc-900">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-20 lg:py-28 space-y-12 sm:space-y-24 lg:space-y-32">
-        {/* Header Editorial Title */}
-        <section className="text-center max-w-4xl lg:max-w-5xl mx-auto space-y-6 sm:space-y-8">
-          <h1
-            className="text-2xl sm:text-4xl lg:text-5xl tracking-normal text-[#1C1819] dark:text-zinc-50 leading-[1.25] text-balance"
-            style={{
-              fontFamily: '"Reckless Neue", Didot, "Bodoni MT", serif',
-              fontWeight: 300,
-            }}
-          >
-            Ketentuan Tarif & Ongkos Kirim
-          </h1>
+    <div className="w-full bg-[#f0f0f0] text-zinc-900">
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
+        <Link
+          href="/bantuan"
+          className="mb-5 inline-flex items-center gap-1.5 text-sm text-zinc-500 transition-colors hover:text-zinc-900"
+        >
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          Kembali ke Pusat Bantuan
+        </Link>
 
-          <p className="text-zinc-600 text-base sm:text-lg leading-relaxed sm:leading-loose max-w-3xl mx-auto">
+        <div className="mb-8 sm:mb-10">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
+            Pengiriman &amp; Ongkir
+          </p>
+          <h1 className="mt-1 text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight text-zinc-950">
+            Ketentuan Tarif &amp; Ongkos Kirim
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm sm:text-base text-zinc-500 leading-relaxed">
             Biaya pengiriman dihitung secara adil berdasarkan jarak tempuh rute dan berat barang pesanan antar kecamatan di Kota Surabaya.
           </p>
-        </section>
+        </div>
 
-        {/* 2 Komponen Tarif Dasar & Opsi COD Gratis */}
-        <section className="space-y-8 max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-10">
-            <div className="bg-white p-7 sm:p-9 rounded-2xl sm:rounded-3xl shadow-md space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                Tarif Jarak Rute
-              </span>
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-3xl sm:text-4xl font-normal text-zinc-950">Rp 2.500</span>
-                <span className="text-sm font-normal text-zinc-500">/ kilometer</span>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+          {/* Kolom Kiri: Kalkulator & Rincian Tarif */}
+          <div className="lg:col-span-8 space-y-6">
+            <OngkirCalculator />
+
+            <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-6 sm:p-10 space-y-6">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-normal text-zinc-900 tracking-tight">
+                  Komponen &amp; Rumus Tarif
+                </h2>
+                <p className="text-sm text-zinc-500 mt-1">
+                  Perhitungan transparan tanpa biaya tersembunyi untuk pengiriman area Surabaya.
+                </p>
               </div>
-              <p className="text-sm sm:text-base text-zinc-600 leading-relaxed pt-1">
-                Dihitung otomatis dari estimasi rute titik penjemputan penjual menuju alamat penerima di wilayah Surabaya.
-              </p>
-            </div>
 
-            <div className="bg-white p-7 sm:p-9 rounded-2xl sm:rounded-3xl shadow-md space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                Tarif Berat Barang
-              </span>
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-3xl sm:text-4xl font-normal text-zinc-950">Rp 5.000</span>
-                <span className="text-sm font-normal text-zinc-500">/ kilogram</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-5 space-y-1.5">
+                  <span className="text-xs font-medium text-zinc-500">Tarif Jarak Rute</span>
+                  <p className="text-2xl font-semibold text-zinc-950">
+                    Rp 2.500 <span className="text-sm font-normal text-zinc-500">/ km</span>
+                  </p>
+                  <p className="text-xs text-zinc-500 leading-relaxed">
+                    Mengikuti jarak antar titik koordinat penjual dan alamat penerima.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-5 space-y-1.5">
+                  <span className="text-xs font-medium text-zinc-500">Tarif Berat Barang</span>
+                  <p className="text-2xl font-semibold text-zinc-950">
+                    Rp 5.000 <span className="text-sm font-normal text-zinc-500">/ kg</span>
+                  </p>
+                  <p className="text-xs text-zinc-500 leading-relaxed">
+                    Dihitung dari berat produk yang dicantumkan penjual di katalog.
+                  </p>
+                </div>
               </div>
-              <p className="text-sm sm:text-base text-zinc-600 leading-relaxed pt-1">
-                Dihitung berdasarkan berat paket barang pesanan per kilogram untuk menjaga kelayakan penanganan kurir.
+
+              <div className="rounded-2xl border border-zinc-200/90 bg-zinc-950 p-5 text-white space-y-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                  Rumus Perhitungan
+                </p>
+                <p className="text-sm sm:text-base font-medium">
+                  Ongkir = (Jarak × Rp 2.500) + (Berat × Rp 5.000)
+                </p>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  *Total hasil penjumlahan dibulatkan ke atas ke kelipatan Rp 5.000 terdekat demi kemudahan pembayaran kurir lokal Surabaya.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Kolom Kanan: Sidebar Sticky */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+            <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-6 sm:p-8">
+              <h2 className="text-xl font-normal text-zinc-900 tracking-tight">
+                Ringkasan Tarif
+              </h2>
+              <p className="mt-1 text-sm text-zinc-500">
+                Poin penting biaya kirim BaranginAja.
               </p>
+
+              <div className="mt-5 space-y-4">
+                {TARIFF_RULES.map((item) => (
+                  <div key={item.number} className="flex gap-3.5">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-amber-400 bg-amber-100 text-[11px] font-bold text-amber-800">
+                      {item.number}
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-medium text-zinc-900">{item.title}</h3>
+                      <p className="mt-0.5 text-xs leading-relaxed text-zinc-500">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* Opsi COD Gratis */}
-          <div className="bg-white p-7 sm:p-9 rounded-2xl sm:rounded-3xl shadow-md space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-              Opsi Hemat COD: Rp 0 (Bebas Ongkir)
-            </span>
-            <h3 className="text-xl sm:text-2xl font-normal text-zinc-900 leading-snug">
-              Gratis Ongkir Jika Bertemu Langsung di Titik Temu
-            </h3>
-            <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
-              Jika Anda dan penjual memilih metode COD (Cash on Delivery) di area Surabaya seperti perpustakaan kampus, lobi fakultas, kantin, minimarket 24 jam, atau taman kota Surabaya, tidak dikenakan biaya pengiriman sepeser pun.
-            </p>
-          </div>
-        </section>
-
-        {/* Kalkulator Simulasi Interaktif & Rumus */}
-        <section className="space-y-8 max-w-5xl mx-auto">
-          <OngkirCalculator />
-
-          {/* Rumus & Aturan Pembulatan */}
-          <div className="bg-white p-7 sm:p-9 rounded-2xl sm:rounded-3xl shadow-md space-y-4">
-            <h3 className="text-xl sm:text-2xl font-normal text-zinc-900 leading-snug">
-              Rumus & Ketentuan Pembulatan
-            </h3>
-            <div className="p-4 sm:p-5 rounded-2xl bg-zinc-950 text-white font-mono text-sm sm:text-base">
-              Ongkir = (Jarak × Rp 2.500) + (Berat × Rp 5.000)
+            <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm p-6 sm:p-8">
+              <h3 className="text-lg font-normal text-zinc-900 tracking-tight">
+                Pilih COD Bebas Ongkir
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-500">
+                Pelajari cara menentukan titik temu publik yang aman dan nyaman bersama penjual.
+              </p>
+              <div className="mt-5 flex flex-col gap-2.5">
+                <Link
+                  href="/panduan/keamanan-cod"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
+                >
+                  <span>Keamanan &amp; Titik COD</span>
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </Link>
+                <Link
+                  href="/faq"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-100"
+                >
+                  Pertanyaan Umum (FAQ)
+                </Link>
+              </div>
             </div>
-            <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
-              *Semua hasil penjumlahan tarif kurir dibulatkan ke atas (round up) ke kelipatan <strong>Rp 5.000</strong> terdekat demi kemudahan pembayaran dan penyesuaian operasional kurir lokal Surabaya.
-            </p>
-          </div>
-        </section>
-
-        {/* Footer CTA */}
-        <section className="text-center pt-2">
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/panduan/keamanan-cod"
-              className="px-6 py-3.5 rounded-xl bg-zinc-900 text-white text-sm font-semibold hover:bg-zinc-800 transition-colors shadow-sm"
-            >
-              Pelajari Keamanan & Titik Temu COD &rarr;
-            </Link>
-            <Link
-              href="/faq"
-              className="px-6 py-3.5 rounded-xl bg-white text-zinc-800 text-sm font-semibold hover:bg-zinc-100 transition-colors shadow-sm"
-            >
-              Pertanyaan Umum (FAQ)
-            </Link>
-          </div>
-        </section>
-      </div>
-    </main>
+          </aside>
+        </div>
+      </section>
+    </div>
   );
 }
