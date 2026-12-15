@@ -1,6 +1,8 @@
 import { formatRupiah } from "@/lib/pricing";
 import type { ShippingOption } from "@/lib/types/database";
 
+export const ADMIN_WHATSAPP_NUMBER = "085730221385";
+
 export function normalizeIndonesianPhoneForWhatsApp(rawPhone: string): string {
   const digits = rawPhone.replace(/[^0-9]/g, "");
   if (digits.startsWith("62")) return digits;
@@ -14,7 +16,6 @@ const OPSI_PENGIRIMAN_LABEL: Record<ShippingOption, string> = {
 };
 
 export function buildOrderWhatsAppLink({
-  sellerPhone,
   namaBarang,
   productId,
   namaPenjual,
@@ -22,7 +23,7 @@ export function buildOrderWhatsAppLink({
   totalHarga,
   orderId,
 }: {
-  sellerPhone: string;
+  sellerPhone?: string | null;
   namaBarang: string;
   productId: string;
   namaPenjual: string;
@@ -31,9 +32,10 @@ export function buildOrderWhatsAppLink({
   orderId: string;
 }): string {
   const message = [
-    `Halo ${namaPenjual}, saya mau konfirmasi pesanan di BaranginAja:`,
+    `Halo Admin BaranginAja, saya mau konfirmasi pesanan:`,
     "",
     `Barang: ${namaBarang} (ID: ${productId})`,
+    `Penjual: ${namaPenjual}`,
     `Opsi pengiriman: ${OPSI_PENGIRIMAN_LABEL[opsiPengiriman]}`,
     `Total: ${formatRupiah(totalHarga)}`,
     `ID Pesanan: ${orderId}`,
@@ -41,6 +43,23 @@ export function buildOrderWhatsAppLink({
     "Mohon konfirmasi ya, terima kasih.",
   ].join("\n");
 
-  const phone = normalizeIndonesianPhoneForWhatsApp(sellerPhone);
+  const adminPhone = normalizeIndonesianPhoneForWhatsApp(ADMIN_WHATSAPP_NUMBER);
+  return `https://wa.me/${adminPhone}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildAdminToBuyerWhatsAppLink({
+  buyerPhone,
+  buyerName,
+  namaBarang,
+  orderId,
+}: {
+  buyerPhone: string;
+  buyerName?: string | null;
+  namaBarang?: string | null;
+  orderId: string;
+}): string {
+  const itemText = namaBarang ? ` untuk barang "${namaBarang}"` : "";
+  const message = `Halo ${buyerName || "Kak"}, mengenai pesanan #${orderId.slice(0, 8)}${itemText} di BaranginAja:`;
+  const phone = normalizeIndonesianPhoneForWhatsApp(buyerPhone);
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }

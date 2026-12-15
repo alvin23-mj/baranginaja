@@ -140,3 +140,60 @@ export function nextShippingStatus(status: OrderStatus): OrderStatus | null {
   }
   return SHIPPING_PROGRESSION[index + 1];
 }
+
+/**
+ * Keeps `products.status` synchronized whenever an order changes status.
+ * Restores product to "Tersedia" on cancellation only if no other active/completed
+ * order exists for the same product.
+ */
+export async function syncProductStatusForOrder(
+  supabase: SupabaseClient,
+  {
+    productId,
+    orderId,
+    newOrderStatus,
+  }: {
+    productId: string | null | undefined;
+    orderId: string;
+    newOrderStatus: OrderStatus;
+  }
+): Promise<{ error: string | null }> {
+  if (!productId) {
+    return { error: null };
+  }
+
+  if (newOrderStatus === "Dibatalkan") {
+    const { data: otherNonCancelled, error: checkError } = await supabase
+      .from("orders")
+      .select("id")
+      .eq("product_id", productId)
+      .neq("id", orderId)
+      .neq("status", "Dibatalkan")
+      .limit(1);
+
+    if (checkError) {
+      return { error: checkError.message };
+    }
+
+    if (otherNonCancelled && otherNonCancelled.length > 0) {
+      return { error: null };
+    }
+
+    const { error: updateError } = await supabase
+      .from("products")
+      .update({ status: "Tersedia" })
+      .eq("id", productId);
+
+    return { error: updateError ? updateError.message : null };
+  }
+
+  const targetProductStatus =
+    newOrderStatus === "Selesai" ? "Terjual" : "Dipesan";
+
+  const { error: updateError } = await supabase
+    .from("products")
+    .update({ status: targetProductStatus })
+    .eq("id", productId);
+
+  return { error: updateError ? updateError.message : null };
+}

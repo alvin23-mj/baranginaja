@@ -39,12 +39,11 @@ export function OrderDetailModal({ order, onClose }: OrderDetailModalProps) {
   const isCancelled = order.status === "Dibatalkan";
 
   const waLink =
-    isPendingPayment && product?.seller?.no_hp
+    isPendingPayment && product
       ? buildOrderWhatsAppLink({
-          sellerPhone: product.seller.no_hp,
           namaBarang: product.nama_barang,
           productId: product.id,
-          namaPenjual: product.seller.nama_lengkap,
+          namaPenjual: product.seller?.nama_lengkap ?? "Penjual",
           opsiPengiriman: order.opsi_pengiriman,
           totalHarga: order.total_harga,
           orderId: order.id,

@@ -8,7 +8,7 @@ import {
 } from "./order-management-view";
 
 const ORDER_SELECT =
-  "*, product:products(id, nama_barang, foto_urls, berat_kg, harga_input, harga_jual, kondisi, seller:users(id, nama_lengkap, no_hp, alamat_kos)), buyer:users!buyer_id(id, nama_lengkap, no_hp, alamat_kos)";
+  "*, product:products(id, nama_barang, foto_urls, berat_kg, harga_input, harga_jual, kondisi, status, seller:users(id, nama_lengkap, no_hp, alamat_kos)), buyer:users!buyer_id(id, nama_lengkap, no_hp, alamat_kos)";
 
 export default async function AdminOrderManagementPage() {
   const supabase = await createClient();
@@ -40,10 +40,43 @@ export default async function AdminOrderManagementPage() {
   const pendingHoldOrders = rawOrders.filter(
     (o) => o.status === "Menunggu Pembayaran"
   );
-  if (pendingHoldOrders.length > 0) {
-    await Promise.all(
-      pendingHoldOrders.map((order) => expireHoldIfNeeded(supabase, order))
-    );
+  const reconciledOrders =
+    pendingHoldOrders.length > 0
+      ? await Promise.all(
+          pendingHoldOrders.map((order) => expireHoldIfNeeded(supabase, order))
+        )
+      : [];
+
+  const reconciledMap = new Map(reconciledOrders.map((o) => [o.id, o]));
+  const orders = rawOrders.map((o) => reconciledMap.get(o.id) ?? o);
+
+  // Heal any products still stuck in "Dipesan" when all of their orders are "Dibatalkan"
+  const activeProductIds = new Set(
+    orders
+      .filter((o) => o.status !== "Dibatalkan" && o.product_id)
+      .map((o) => o.product_id)
+  );
+  const stuckProductIds = Array.from(
+    new Set(
+      orders
+        .filter((o) => {
+          const productStatus = (o.product as { status?: string } | null)?.status;
+          return (
+            o.status === "Dibatalkan" &&
+            o.product_id &&
+            productStatus === "Dipesan" &&
+            !activeProductIds.has(o.product_id)
+          );
+        })
+        .map((o) => o.product_id)
+    )
+  );
+  if (stuckProductIds.length > 0) {
+    await supabase
+      .from("products")
+      .update({ status: "Tersedia" })
+      .in("id", stuckProductIds)
+      .eq("status", "Dipesan");
   }
 
   const initialCouriers =
@@ -51,7 +84,7 @@ export default async function AdminOrderManagementPage() {
 
   return (
     <OrderManagementView
-      initialOrders={rawOrders}
+      initialOrders={orders}
       initialCouriers={initialCouriers}
       initialCourierTableMissing={tableMissing}
       adminId={user.id}

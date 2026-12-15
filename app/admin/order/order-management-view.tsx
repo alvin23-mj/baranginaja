@@ -4,11 +4,16 @@ import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { formatRupiah, calculateHargaJual } from "@/lib/pricing";
-import { ORDER_STATUS_LABEL, ORDER_STATUS_CLASS } from "@/lib/orders";
+import {
+  ORDER_STATUS_LABEL,
+  ORDER_STATUS_CLASS,
+  syncProductStatusForOrder,
+} from "@/lib/orders";
 import type { CourierRow, OrderStatus } from "@/lib/types/database";
 import { createClient } from "@/lib/supabase/client";
 import { createPayoutIfNeeded } from "@/lib/payouts";
 import { OrderCountdownBadge } from "@/components/order-countdown-badge";
+import { buildAdminToBuyerWhatsAppLink } from "@/lib/whatsapp";
 import { Toast } from "@/components/toast";
 import { CourierAssignBox } from "./courier-assign-box";
 import { CourierManagementModal } from "./courier-management-modal";
@@ -286,7 +291,10 @@ export function OrderManagementView({
     const supabase = createClient();
     const targetOrder = orders.find((o) => o.id === orderId);
 
-    if (!targetOrder) return;
+    if (!targetOrder) {
+      setUpdatingOrderId(null);
+      return;
+    }
 
     const updates: Partial<AdminOrderListItemFull> = {
       status: newStatus,
@@ -310,6 +318,13 @@ export function OrderManagementView({
       return;
     }
 
+    // Sync product availability ("Dibatalkan" -> "Tersedia", "Selesai" -> "Terjual", active -> "Dipesan")
+    const { error: productSyncError } = await syncProductStatusForOrder(supabase, {
+      productId: targetOrder.product_id,
+      orderId,
+      newOrderStatus: newStatus,
+    });
+
     // Log activity
     await supabase.from("activity_logs").insert({
       admin_id: adminId,
@@ -318,23 +333,14 @@ export function OrderManagementView({
       timestamp: new Date().toISOString(),
     });
 
-    // If marked Selesai, payout & product status teruji
-    if (newStatus === "Selesai") {
-      if (targetOrder.product_id) {
-        await supabase
-          .from("products")
-          .update({ status: "Terjual" })
-          .eq("id", targetOrder.product_id);
-      }
-
-      if (targetOrder.product?.seller?.id) {
-        const nominalPayout = targetOrder.product.harga_input ?? 0;
-        await createPayoutIfNeeded(supabase, {
-          orderId,
-          sellerId: targetOrder.product.seller.id,
-          nominal: nominalPayout,
-        });
-      }
+    // If marked Selesai, create seller payout
+    if (newStatus === "Selesai" && targetOrder.product?.seller?.id) {
+      const nominalPayout = targetOrder.product.harga_input ?? 0;
+      await createPayoutIfNeeded(supabase, {
+        orderId,
+        sellerId: targetOrder.product.seller.id,
+        nominal: nominalPayout,
+      });
     }
 
     // Update local state
@@ -342,21 +348,34 @@ export function OrderManagementView({
       prev.map((o) => (o.id === orderId ? { ...o, ...updates } : o))
     );
     setUpdatingOrderId(null);
+    if (productSyncError) {
+      alert(`Status order diperbarui, tetapi gagal sinkron status produk: ${productSyncError}`);
+    } else if (newStatus === "Dibatalkan") {
+      setToastMessage("Order dibatalkan dan produk dikembalikan ke katalog.");
+    } else {
+      setToastMessage(`Status order berhasil diubah menjadi "${newStatus}".`);
+    }
     router.refresh();
   };
 
-  // WhatsApp Handler
-  const handleOpenWhatsApp = (phone?: string, name?: string, orderId?: string) => {
-    if (!phone) {
-      alert("Nomor telepon tidak tersedia.");
+  // WhatsApp Handler (to Buyer)
+  const handleOpenWhatsApp = (
+    phone?: string,
+    name?: string,
+    orderId?: string,
+    namaBarang?: string
+  ) => {
+    if (!phone || !orderId) {
+      alert("Nomor telepon pembeli tidak tersedia.");
       return;
     }
-    let formattedPhone = phone.replace(/[^0-9]/g, "");
-    if (formattedPhone.startsWith("0")) {
-      formattedPhone = "62" + formattedPhone.slice(1);
-    }
-    const msg = `Halo ${name || "Kak"}, mengenai pesanan #${orderId?.slice(0, 8)} di BaranginAja:`;
-    window.open(`https://wa.me/${formattedPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+    const url = buildAdminToBuyerWhatsAppLink({
+      buyerPhone: phone,
+      buyerName: name,
+      namaBarang,
+      orderId,
+    });
+    window.open(url, "_blank");
   };
 
   // Export CSV Handler
@@ -1082,7 +1101,12 @@ export function OrderManagementView({
                       suppressHydrationWarning
                       type="button"
                       onClick={() =>
-                        handleOpenWhatsApp(buyer?.no_hp, buyer?.nama_lengkap, order.id)
+                        handleOpenWhatsApp(
+                          buyer?.no_hp,
+                          buyer?.nama_lengkap,
+                          order.id,
+                          product?.nama_barang
+                        )
                       }
                       className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 transition-colors"
                     >

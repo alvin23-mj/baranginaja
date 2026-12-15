@@ -7,7 +7,11 @@ import {
   BUKTI_PEMBAYARAN_BUCKET,
   isValidBuktiBayarFile,
 } from "@/lib/supabase/storage";
-import { ORDER_STATUS_LABEL, nextShippingStatus } from "@/lib/orders";
+import {
+  ORDER_STATUS_LABEL,
+  nextShippingStatus,
+  syncProductStatusForOrder,
+} from "@/lib/orders";
 import { createPayoutIfNeeded } from "@/lib/payouts";
 import type { AdminOrderDetail, CourierRow } from "@/lib/types/database";
 import { Toast } from "@/components/toast";
@@ -247,16 +251,20 @@ export function AdminOrderActions({
       return;
     }
 
-    await supabase
-      .from("products")
-      .update({ status: "Tersedia" })
-      .eq("id", order.product_id)
-      .eq("status", "Dipesan");
+    const { error: productError } = await syncProductStatusForOrder(supabase, {
+      productId: order.product_id,
+      orderId: order.id,
+      newOrderStatus: "Dibatalkan",
+    });
 
     await logActivity("Batalkan Order oleh Admin", now);
 
     setLoading(false);
-    setToastMessage("Order berhasil dibatalkan.");
+    setToastMessage(
+      productError
+        ? `Order dibatalkan, tapi gagal mengembalikan produk ke katalog: ${productError}`
+        : "Order berhasil dibatalkan dan produk kembali tersedia di katalog."
+    );
     router.refresh();
   }
 
