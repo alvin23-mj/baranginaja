@@ -67,12 +67,7 @@ export function UserManagementView({
     kecamatan_id: "",
   });
 
-  const [visiblePasswords, setVisiblePasswords] = useState<Record<string, boolean>>({});
   const [showFormPassword, setShowFormPassword] = useState(false);
-
-  const togglePasswordVisibility = (userId: string) => {
-    setVisiblePasswords((prev) => ({ ...prev, [userId]: !prev[userId] }));
-  };
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -124,7 +119,7 @@ export function UserManagementView({
     setFormData({
       nama_lengkap: user.nama_lengkap || "",
       email: user.email || "",
-      password: user.password || "",
+      password: "",
       no_hp: user.no_hp || "",
       role: user.role || "buyer",
       is_seller: user.is_seller || false,
@@ -141,49 +136,41 @@ export function UserManagementView({
   // Submit Create Account
   const handleCreateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    const supabase = createClient();
-
-    const payload = {
-      nama_lengkap: formData.nama_lengkap,
-      email: formData.email,
-      password: formData.password || null,
-      no_hp: formData.no_hp,
-      role: formData.role,
-      is_seller: formData.is_seller || formData.role === "seller",
-      status_verifikasi: formData.status_verifikasi,
-      no_rekening: formData.no_rekening || null,
-      nama_bank: formData.nama_bank || null,
-      nama_pemilik_rekening: formData.nama_pemilik_rekening || null,
-      alamat_kos: formData.alamat_kos || null,
-      kecamatan_id: formData.kecamatan_id || null,
-    };
-
-    const { data, error } = await supabase
-      .from("users")
-      .insert(payload)
-      .select("*, kecamatan:districts(id, nama_kecamatan)")
-      .single();
-
-    if (error) {
-      alert(`Gagal membuat akun: ${error.message}`);
-      setIsSubmitting(false);
+    if (formData.password.length < 6) {
+      alert("Password minimal 6 karakter.");
       return;
     }
 
-    // Log Activity
-    await supabase.from("activity_logs").insert({
-      admin_id: adminId,
-      order_id: null,
-      aksi: `Membuat Akun Baru: ${formData.nama_lengkap} (${formData.role})`,
-      timestamp: new Date().toISOString(),
-    });
+    setIsSubmitting(true);
 
-    setUsers((prev) => [data as ExtendedUserItem, ...prev]);
-    setCreateModalOpen(false);
-    setIsSubmitting(false);
-    setToast(`Akun "${formData.nama_lengkap}" berhasil dibuat.`);
-    router.refresh();
+    try {
+      const response = await fetch("/api/admin/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const result = (await response.json()) as {
+        user?: ExtendedUserItem;
+        error?: string;
+      };
+
+      if (!response.ok || !result.user) {
+        alert(`Gagal membuat akun: ${result.error || "Terjadi kesalahan"}`);
+        setIsSubmitting(false);
+        return;
+      }
+
+      setUsers((prev) => [result.user as ExtendedUserItem, ...prev]);
+      setCreateModalOpen(false);
+      setIsSubmitting(false);
+      setToast(`Akun "${formData.nama_lengkap}" berhasil dibuat.`);
+      router.refresh();
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Gagal terhubung ke server.";
+      alert(`Gagal membuat akun: ${msg}`);
+      setIsSubmitting(false);
+    }
   };
 
   // Submit Edit Account & RBAC
@@ -193,10 +180,15 @@ export function UserManagementView({
     setIsSubmitting(true);
     const supabase = createClient();
 
+    const parsedKecamatanId = formData.kecamatan_id.trim()
+      ? isNaN(Number(formData.kecamatan_id))
+        ? formData.kecamatan_id
+        : Number(formData.kecamatan_id)
+      : null;
+
     const payload = {
       nama_lengkap: formData.nama_lengkap,
       email: formData.email,
-      password: formData.password || null,
       no_hp: formData.no_hp,
       role: formData.role,
       is_seller: formData.is_seller || formData.role === "seller",
@@ -205,7 +197,7 @@ export function UserManagementView({
       nama_bank: formData.nama_bank || null,
       nama_pemilik_rekening: formData.nama_pemilik_rekening || null,
       alamat_kos: formData.alamat_kos || null,
-      kecamatan_id: formData.kecamatan_id || null,
+      kecamatan_id: parsedKecamatanId,
     };
 
     const { error } = await supabase
@@ -415,7 +407,6 @@ export function UserManagementView({
             <thead className="border-b border-zinc-200 bg-zinc-50 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:border-zinc-800 dark:bg-zinc-800/60 dark:text-zinc-300">
               <tr>
                 <th className="px-4 py-3">Nama &amp; Email</th>
-                <th className="px-4 py-3">Password / Sandi</th>
                 <th className="px-4 py-3">No. HP</th>
                 <th className="px-4 py-3">Lokasi / Kecamatan</th>
                 <th className="px-4 py-3">Role (RBAC)</th>
@@ -441,32 +432,6 @@ export function UserManagementView({
                       <p className="text-xs text-zinc-500 font-mono dark:text-zinc-400">
                         {user.email}
                       </p>
-                    </td>
-
-                    {/* Password / Sandi */}
-                    <td className="px-4 py-3 font-mono text-xs text-zinc-700 dark:text-zinc-300">
-                      <div className="flex items-center gap-1.5">
-                        {user.password ? (
-                          <>
-                            <span>{visiblePasswords[user.id] ? user.password : "••••••••"}</span>
-                            <button
-                              suppressHydrationWarning
-                              type="button"
-                              onClick={() => togglePasswordVisibility(user.id)}
-                              className="rounded p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
-                              title={visiblePasswords[user.id] ? "Sembunyikan Password" : "Tampilkan Password"}
-                            >
-                              {visiblePasswords[user.id] ? (
-                                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a8.96 8.96 0 013.682-.788c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21M3 3l18 18" /></svg>
-                              ) : (
-                                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-                              )}
-                            </button>
-                          </>
-                        ) : (
-                          <span className="text-zinc-400 italic dark:text-zinc-500">-</span>
-                        )}
-                      </div>
                     </td>
 
                     {/* No HP */}
@@ -632,10 +597,11 @@ export function UserManagementView({
                     <input
                       suppressHydrationWarning
                       required
+                      minLength={6}
                       type={showFormPassword ? "text" : "password"}
                       value={formData.password}
                       onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                      placeholder="Password6..."
+                      placeholder="Minimal 6 karakter"
                       className="w-full rounded-lg border border-zinc-300 px-3 py-2 pr-8 text-xs text-zinc-950 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
                     />
                     <button
@@ -861,47 +827,18 @@ export function UserManagementView({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-semibold text-zinc-700 dark:text-zinc-300 block mb-1">
-                    Email *
-                  </label>
-                  <input
-                    suppressHydrationWarning
-                    required
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full rounded-lg border border-zinc-300 px-3 py-2 text-xs text-zinc-950 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
-                  />
-                </div>
-                <div>
-                  <label className="font-semibold text-zinc-700 dark:text-zinc-300 block mb-1">
-                    Password / Sandi Akun
-                  </label>
-                  <div className="relative">
-                    <input
-                      suppressHydrationWarning
-                      type={showFormPassword ? "text" : "password"}
-                      value={formData.password}
-                      onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                      placeholder="Password baru..."
-                      className="w-full rounded-lg border border-zinc-300 px-3 py-2 pr-8 text-xs text-zinc-950 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowFormPassword((prev) => !prev)}
-                      className="absolute right-2 top-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 text-xs p-0.5 rounded"
-                      title={showFormPassword ? "Sembunyikan Password" : "Tampilkan Password"}
-                    >
-                      {showFormPassword ? (
-                        <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a8.96 8.96 0 013.682-.788c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21M3 3l18 18" /></svg>
-                      ) : (
-                        <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-                      )}
-                    </button>
-                  </div>
-                </div>
+              <div>
+                <label className="font-semibold text-zinc-700 dark:text-zinc-300 block mb-1">
+                  Email *
+                </label>
+                <input
+                  suppressHydrationWarning
+                  required
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="w-full rounded-lg border border-zinc-300 px-3 py-2 text-xs text-zinc-950 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+                />
               </div>
 
               <div>
