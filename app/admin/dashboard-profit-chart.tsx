@@ -19,6 +19,7 @@ export interface DashboardOrderProfitData {
 
 interface DashboardProfitChartProps {
   completedOrders: DashboardOrderProfitData[];
+  headerExtra?: React.ReactNode;
 }
 
 const MONTH_NAMES = [
@@ -36,7 +37,10 @@ const MONTH_NAMES = [
   "Desember",
 ];
 
-export function DashboardProfitChart({ completedOrders }: DashboardProfitChartProps) {
+export function DashboardProfitChart({
+  completedOrders,
+  headerExtra,
+}: DashboardProfitChartProps) {
   const currentDate = new Date();
   const [selectedMonth, setSelectedMonth] = useState<number>(currentDate.getMonth());
   const [selectedYear, setSelectedYear] = useState<number>(currentDate.getFullYear());
@@ -133,7 +137,8 @@ export function DashboardProfitChart({ completedOrders }: DashboardProfitChartPr
         </div>
 
         {/* Dropdown Filters */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {headerExtra}
           <select
             suppressHydrationWarning
             value={selectedMonth}
